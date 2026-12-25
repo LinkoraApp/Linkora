@@ -47,9 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.sakethh.linkora.domain.asUnifiedLazyState
 import com.sakethh.linkora.domain.model.tag.Tag
@@ -127,8 +125,7 @@ fun TagSelectionComponent(
                     Spacer(Modifier.width(5.dp))
                     Text(
                         text = localizedStrings.CreateANewTag,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLarge,
                     )
                 }
             }
@@ -157,8 +154,7 @@ fun TagSelectionComponent(
                 AnimatedVisibility(!allTags.isRetrieving && isTagsEmpty) {
                     Text(
                         text = localizedStrings.NoTagsFound,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 18.sp,
+                        style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.padding(end = 75.dp, bottom = 10.dp),
                         color = MaterialTheme.colorScheme.secondary,
                     )
@@ -211,9 +207,9 @@ fun TagSelectionComponent(
                                     } else {
                                         MaterialTheme.colorScheme.secondary
                                     },
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight =
-                                    if (isTagSelected) FontWeight.SemiBold else FontWeight.Normal,
+                                style =
+                                    if (isTagSelected) MaterialTheme.typography.labelLargeEmphasized
+                                    else MaterialTheme.typography.labelLarge,
                             )
                         },
                         leadingIcon = {

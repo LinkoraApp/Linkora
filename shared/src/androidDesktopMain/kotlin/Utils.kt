@@ -3,6 +3,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey as dsBooleanKey
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey as dsFloatKey
 import androidx.datastore.preferences.core.intPreferencesKey as dsIntKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey as dsLongKey
@@ -229,6 +230,7 @@ suspend fun readAllPreferences(
         suggestLastSavedFolderWhenSavingLink =
             prefs[dsBooleanKey(AppPreferences.SUGGEST_LAST_SAVED_FOLDER_WHEN_SAVING_LINK.key)]
                 ?: false,
+        fontScale = prefs[dsFloatKey(AppPreferences.FONT_SCALE.key)] ?: 1f,
     )
 
 suspend fun <T> writePreferenceToDisk(
@@ -253,6 +255,10 @@ suspend fun <T> writePreferenceToDisk(
             is Preference.IntKey -> {
                 preferences[intPreferencesKey(preference.key)] = newValue as Int
             }
+
+            is Preference.FloatKey -> {
+                preferences[dsFloatKey(preference.key)] = newValue as Float
+            }
         }
     }
 }
@@ -268,6 +274,7 @@ suspend fun <T> readPreferenceFromDisk(
         is Preference.LongKey -> preferences[dsLongKey(preference.key)]
         is Preference.StringKey -> preferences[dsStringKey(preference.key)]
         is Preference.IntKey -> preferences[dsIntKey(preference.key)]
+        is Preference.FloatKey -> preferences[dsFloatKey(preference.key)]
     }
         as T?
 }

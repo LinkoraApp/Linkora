@@ -40,6 +40,7 @@ import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
@@ -83,7 +84,6 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -127,6 +127,7 @@ import kotlinx.coroutines.launch
     ExperimentalMaterial3Api::class,
     ExperimentalFoundationApi::class,
     ExperimentalMaterial3AdaptiveApi::class,
+    ExperimentalMaterial3ExpressiveApi::class,
 )
 @Composable
 fun CollectionsScreen(
@@ -257,8 +258,7 @@ fun CollectionsScreen(
                         Text(
                             text = localizedStrings.Collections,
                             color = MaterialTheme.colorScheme.onSurface,
-                            style = MaterialTheme.typography.titleLarge,
-                            fontSize = 22.sp,
+                            style = MaterialTheme.typography.titleLargeEmphasized,
                         )
                     },
                 )
@@ -443,7 +443,10 @@ fun CollectionsScreen(
                                     ) {
                                         Text(
                                             text = collectionType,
-                                            style = MaterialTheme.typography.titleMedium,
+                                            style =
+                                                if (isSelected)
+                                                    MaterialTheme.typography.titleMediumEmphasized
+                                                else MaterialTheme.typography.titleMedium,
                                             modifier =
                                                 Modifier.onGloballyPositioned { layoutCoordinates ->
                                                     txtWidth =
@@ -454,7 +457,6 @@ fun CollectionsScreen(
                                             color =
                                                 if (isSelected) MaterialTheme.colorScheme.primary
                                                 else MaterialTheme.colorScheme.secondary,
-                                            fontSize = if (isSelected) 20.sp else 14.sp,
                                         )
                                         Spacer(modifier = Modifier.height(5.dp))
                                         AnimatedVisibility(
@@ -812,7 +814,7 @@ fun CollectionsScreen(
                                 ) {
                                     Text(
                                         text = localizedStrings.SelectACollection,
-                                        style = MaterialTheme.typography.titleMedium,
+                                        style = MaterialTheme.typography.bodyLarge,
                                     )
                                 }
                             }
@@ -912,6 +914,7 @@ private val PaneExpansionAnchors =
         PaneExpansionAnchor.Proportion(0.6f),
     )
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun DefaultFolderComponent(
     name: String,
@@ -961,8 +964,9 @@ private fun DefaultFolderComponent(
             )
             Text(
                 text = name,
-                style = MaterialTheme.typography.titleSmall,
-                fontSize = 16.sp,
+                style =
+                    if (isSelected) MaterialTheme.typography.bodyLargeEmphasized
+                    else MaterialTheme.typography.bodyLarge,
             )
         }
     }

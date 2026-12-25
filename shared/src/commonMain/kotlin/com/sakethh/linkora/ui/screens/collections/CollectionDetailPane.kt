@@ -49,7 +49,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -223,8 +222,7 @@ fun CollectionDetailPane(
                                         collectionDetailPaneInfo.currentFolder?.name ?: ""
                                     },
                                 color = MaterialTheme.colorScheme.onSurface,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontSize = 18.sp,
+                                style = MaterialTheme.typography.titleLargeEmphasized,
                             )
                         }
                     },
@@ -256,8 +254,10 @@ fun CollectionDetailPane(
                             ) {
                                 Text(
                                     text = screenName,
-                                    style = MaterialTheme.typography.titleLarge,
-                                    fontSize = 18.sp,
+                                    style =
+                                        if (pagerState.currentPage == index)
+                                            MaterialTheme.typography.titleMediumEmphasized
+                                        else MaterialTheme.typography.titleMedium,
                                     modifier = Modifier.padding(15.dp),
                                     color =
                                         if (pagerState.currentPage == index) {

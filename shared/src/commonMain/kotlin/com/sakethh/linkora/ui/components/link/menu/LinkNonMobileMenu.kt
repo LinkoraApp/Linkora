@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.ComposableContent
 import com.sakethh.linkora.ui.LocalizedStrings
@@ -60,8 +59,7 @@ fun LinkNonMobileMenu(
             Spacer(Modifier.height(10.dp))
             Text(
                 text = currentLinkTagsPair.link.title,
-                style = MaterialTheme.typography.titleLarge,
-                fontSize = 18.sp,
+                style = MaterialTheme.typography.titleMedium,
             )
             if (currentLinkTagsPair.tags.isNotEmpty()) {
                 TagsRow(
@@ -72,7 +70,7 @@ fun LinkNonMobileMenu(
             Spacer(Modifier.height(5.dp))
             Text(
                 text = currentLinkTagsPair.link.host,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
                 modifier =
                     Modifier.clip(RoundedCornerShape(5.dp))
@@ -85,13 +83,13 @@ fun LinkNonMobileMenu(
             if (currentLinkTagsPair.link.note.isNotBlank()) {
                 Text(
                     text = localizedStrings.SavedNote,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
                 Spacer(Modifier.height(5.dp))
                 Text(
                     text = currentLinkTagsPair.link.note,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.bodyMedium,
                 )
             } else {
                 HorizontalInfoCard(

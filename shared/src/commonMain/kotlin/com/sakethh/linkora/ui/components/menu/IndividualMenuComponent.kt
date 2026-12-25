@@ -12,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DriveFileRenameOutline
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -29,11 +30,11 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.Platform
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.highlightOnFocused
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun IndividualMenuComponent(
     onClick: () -> Unit,
@@ -89,8 +90,9 @@ fun IndividualMenuComponent(
             }
             Text(
                 text = elementName,
-                style = MaterialTheme.typography.titleSmall,
-                fontSize = 16.sp,
+                style =
+                    if (isSelected) MaterialTheme.typography.bodyLargeEmphasized
+                    else MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.fillMaxWidth(if (inPanelsScreen) 0.4f else 1f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

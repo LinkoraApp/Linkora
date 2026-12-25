@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.ComposableContent
 import com.sakethh.linkora.domain.model.Folder
@@ -50,8 +49,7 @@ fun FolderNonMobileMenu(
             Spacer(Modifier.height(10.dp))
             Text(
                 text = currentFolder.name,
-                style = MaterialTheme.typography.titleLarge,
-                fontSize = 18.sp,
+                style = MaterialTheme.typography.titleMedium,
             )
             HorizontalDivider(
                 modifier = Modifier.fillMaxWidth().padding(end = 5.dp, top = 15.dp, bottom = 12.dp),
@@ -59,11 +57,11 @@ fun FolderNonMobileMenu(
             if (currentFolder.note.isNotBlank()) {
                 Text(
                     text = localizedStrings.SavedNote,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
                 Spacer(Modifier.height(5.dp))
-                Text(text = currentFolder.note, style = MaterialTheme.typography.titleMedium)
+                Text(text = currentFolder.note, style = MaterialTheme.typography.bodyMedium)
             } else {
                 HorizontalInfoCard(
                     info = localizedStrings.NoNoteAdded,

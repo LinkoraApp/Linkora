@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.ui.LocalNavController
 import com.sakethh.linkora.ui.LocalizedStrings
@@ -67,7 +66,6 @@ fun ServerManagementBottomSheet(
                     Text(
                         text = localizedStrings.ManageConnectedServer,
                         style = MaterialTheme.typography.titleMedium,
-                        fontSize = 18.sp,
                         modifier = Modifier.fillMaxWidth().padding(end = 25.dp, start = 15.dp),
                     )
                 }
@@ -85,7 +83,6 @@ fun ServerManagementBottomSheet(
                             Text(
                                 text = localizedStrings.CurrentlyConnectedTo,
                                 style = MaterialTheme.typography.titleSmall,
-                                fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.secondary,
                             )
                             Spacer(Modifier.height(2.dp))
@@ -108,7 +105,6 @@ fun ServerManagementBottomSheet(
                             Text(
                                 text = localizedStrings.SyncType,
                                 style = MaterialTheme.typography.titleSmall,
-                                fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.secondary,
                             )
                             Spacer(Modifier.height(2.dp))

@@ -27,7 +27,6 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.highlightOnFocused
 
@@ -44,10 +43,8 @@ fun SettingsAppInfoComponent(
     if (hasDescription) {
         Text(
             text = description,
-            style = MaterialTheme.typography.titleSmall,
-            fontSize = 16.sp,
+            style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Start,
-            lineHeight = 20.sp,
             modifier = Modifier.padding(start = 15.dp, end = 15.dp),
         )
     }
@@ -82,9 +79,7 @@ fun SettingsAppInfoComponent(
             }
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleSmall,
-                fontSize = 16.sp,
-                lineHeight = 20.sp,
+                style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.padding(end = 15.dp),
             )
         }

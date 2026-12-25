@@ -142,6 +142,7 @@ class ShareToSaveActivity : ComponentActivity() {
                     }
                 val collectionsScreenVM: CollectionsScreenVM = linkoraViewModel()
                 LinkoraTheme(
+                    fontScale = preferences.fontScale,
                     colorScheme = colorScheme,
                     preferredFont = preferences.selectedFont,
                 ) {

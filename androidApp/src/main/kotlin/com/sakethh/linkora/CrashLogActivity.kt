@@ -34,7 +34,6 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.di.DependencyContainer
@@ -73,6 +72,7 @@ class CrashLogActivity : ComponentActivity() {
                     getAppColorScheme(preferences, context, isSystemInDarkTheme)
                 }
             LinkoraTheme(
+                fontScale = preferences.fontScale,
                 colorScheme = colorScheme,
                 preferredFont = preferences.selectedFont,
             ) {
@@ -95,7 +95,6 @@ class CrashLogActivity : ComponentActivity() {
                                 ) {
                                     Text(
                                         style = MaterialTheme.typography.titleMedium,
-                                        fontSize = 16.sp,
                                         text = localizedStrings.CopyCrashLog,
                                     )
                                 }
@@ -135,7 +134,6 @@ class CrashLogActivity : ComponentActivity() {
                                 ) {
                                     Text(
                                         style = MaterialTheme.typography.titleMedium,
-                                        fontSize = 16.sp,
                                         text = localizedStrings.ReportCrash,
                                     )
                                 }
@@ -153,13 +151,11 @@ class CrashLogActivity : ComponentActivity() {
                             verticalArrangement = Arrangement.Center,
                         ) {
                             Text(
-                                fontSize = 24.sp,
                                 style = MaterialTheme.typography.titleLarge,
                                 text = localizedStrings.LinkoraCrashed,
                                 modifier = Modifier.padding(top = 25.dp),
                             )
                             Text(
-                                fontSize = 16.sp,
                                 style = MaterialTheme.typography.titleMedium,
                                 text = crashLogs,
                                 softWrap = false,

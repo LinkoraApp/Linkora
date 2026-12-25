@@ -48,7 +48,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.di.linkoraViewModel
 import com.sakethh.linkora.domain.AppPreferences
@@ -236,13 +235,11 @@ fun WebPageCaptureScreen() {
                             Text(
                                 text = localizedStrings.SelectiveAssetStrippingLabel,
                                 style = MaterialTheme.typography.titleMedium,
-                                fontSize = 16.sp,
                             )
                             Text(
                                 text = localizedStrings.SelectiveAssetStrippingDesc,
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                lineHeight = 20.sp,
                             )
                         }
                         Column(
@@ -489,8 +486,6 @@ fun WebPageCaptureScreen() {
                             Text(
                                 text = localizedStrings.WebCaptureRetainMaxVersionsPerPageDesc,
                                 style = MaterialTheme.typography.titleSmall,
-                                fontSize = 14.sp,
-                                lineHeight = 20.sp,
                                 textAlign = TextAlign.Start,
                                 modifier = Modifier.padding(horizontal = 15.dp).padding(top = 5.dp),
                             )

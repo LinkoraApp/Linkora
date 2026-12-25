@@ -29,7 +29,6 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.shared.generated.resources.LOLCATpl_logo
 import com.sakethh.linkora.shared.generated.resources.Res
 import com.sakethh.linkora.shared.generated.resources.mondstern_logo
@@ -127,9 +126,7 @@ private fun AcknowledgeComponent(
         )
         Text(
             text = text,
-            style = MaterialTheme.typography.titleSmall,
-            fontSize = 15.sp,
-            lineHeight = 22.sp,
+            style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Start,
             modifier = Modifier.padding(start = 15.dp, end = 15.dp),
             softWrap = true,
@@ -149,7 +146,7 @@ private fun AcknowledgeComponent(
         ) {
             Text(
                 text = btnText,
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.labelLarge,
             )
         }
         Spacer(modifier = Modifier.height(15.dp))

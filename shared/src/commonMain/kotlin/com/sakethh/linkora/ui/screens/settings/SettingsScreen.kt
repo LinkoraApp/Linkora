@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -48,7 +49,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.navigation.NavController
 import com.sakethh.linkora.shared.generated.resources.Res
@@ -62,6 +62,7 @@ import com.sakethh.linkora.ui.domain.CurrentFABContext
 import com.sakethh.linkora.ui.domain.FABContext
 import com.sakethh.linkora.ui.navigation.Navigation
 import com.sakethh.linkora.ui.screens.collections.components.ItemDivider
+import com.sakethh.linkora.ui.theme.wordmarkStyle
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.Constants
 import com.sakethh.linkora.utils.addEdgeToEdgeScaffoldPadding
@@ -70,7 +71,7 @@ import com.sakethh.linkora.utils.openUriOrNotify
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SettingsScreen() {
     val localizedStrings = LocalizedStrings.current
@@ -92,8 +93,7 @@ fun SettingsScreen() {
                         Text(
                             text = localizedStrings.Settings,
                             color = MaterialTheme.colorScheme.onSurface,
-                            style = MaterialTheme.typography.titleLarge,
-                            fontSize = 22.sp,
+                            style = MaterialTheme.typography.titleLargeEmphasized,
                         )
                     },
                 )
@@ -217,8 +217,7 @@ fun SettingsScreen() {
                         Spacer(modifier = Modifier.width(6.5.dp))
                         Text(
                             text = localizedStrings.Translate,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontSize = 16.5.sp,
+                            style = MaterialTheme.typography.labelLarge,
                         )
                     }
                     Button(
@@ -240,8 +239,7 @@ fun SettingsScreen() {
                         Spacer(modifier = Modifier.width(6.5.dp))
                         Text(
                             text = localizedStrings.BuyMeACoffee,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontSize = 16.5.sp,
+                            style = MaterialTheme.typography.labelLarge,
                         )
                     }
                     Button(
@@ -263,8 +261,7 @@ fun SettingsScreen() {
                         Spacer(modifier = Modifier.width(6.5.dp))
                         Text(
                             text = localizedStrings.RateOnPlayLabel,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontSize = 16.5.sp,
+                            style = MaterialTheme.typography.labelLarge,
                         )
                     }
                 }
@@ -292,15 +289,13 @@ fun AppVersionLabel(modifier: Modifier = Modifier.padding(top = 7.5.dp, start = 
     Row(modifier) {
         Text(
             text = localizedStrings.Linkora,
-            style = MaterialTheme.typography.labelSmall,
-            fontSize = 22.sp,
+            style = MaterialTheme.wordmarkStyle,
             modifier = Modifier.alignByBaseline(),
             color = MaterialTheme.colorScheme.onPrimaryContainer,
         )
         Text(
             text = Constants.APP_VERSION_NAME,
-            style = MaterialTheme.typography.labelSmall,
-            fontSize = 12.5.sp,
+            style = MaterialTheme.typography.labelMedium,
             modifier = Modifier.alignByBaseline().padding(start = 2.5.dp),
             color = MaterialTheme.colorScheme.onPrimaryContainer,
         )

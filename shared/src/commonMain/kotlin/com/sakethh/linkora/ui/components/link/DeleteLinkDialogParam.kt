@@ -4,6 +4,7 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -16,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 
@@ -25,6 +25,7 @@ data class DeleteLinkDialogParam(
     val onDeleteClick: (onCompletion: () -> Unit) -> Unit,
 )
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DeleteLinkDialog(deleteLinkDialogParam: DeleteLinkDialogParam) {
     val localizedStrings = LocalizedStrings.current
@@ -49,8 +50,7 @@ fun DeleteLinkDialog(deleteLinkDialogParam: DeleteLinkDialogParam) {
                 ) {
                     Text(
                         text = localizedStrings.Delete,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
                     )
                 }
             }
@@ -66,8 +66,7 @@ fun DeleteLinkDialog(deleteLinkDialogParam: DeleteLinkDialogParam) {
                 ) {
                     Text(
                         text = localizedStrings.Cancel,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLarge,
                     )
                 }
             }
@@ -80,9 +79,7 @@ fun DeleteLinkDialog(deleteLinkDialogParam: DeleteLinkDialogParam) {
                     } else {
                         localizedStrings.AreYouSureDeleteLink
                     },
-                style = MaterialTheme.typography.titleMedium,
-                fontSize = 22.sp,
-                lineHeight = 27.sp,
+                style = MaterialTheme.typography.titleLarge,
                 textAlign = TextAlign.Start,
             )
         },

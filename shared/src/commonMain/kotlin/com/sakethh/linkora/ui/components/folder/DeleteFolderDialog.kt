@@ -4,6 +4,7 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -17,7 +18,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 
@@ -27,6 +27,7 @@ data class DeleteFolderDialogParam(
     val isBulk: Boolean = false,
 )
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DeleteFolderDialog(deleteFolderDialogParam: DeleteFolderDialogParam) {
     val localizedStrings = LocalizedStrings.current
@@ -51,8 +52,7 @@ fun DeleteFolderDialog(deleteFolderDialogParam: DeleteFolderDialogParam) {
                 ) {
                     Text(
                         text = localizedStrings.Delete,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
                     )
                 }
             }
@@ -68,8 +68,7 @@ fun DeleteFolderDialog(deleteFolderDialogParam: DeleteFolderDialogParam) {
                 ) {
                     Text(
                         text = localizedStrings.Cancel,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLarge,
                     )
                 }
             }
@@ -84,9 +83,7 @@ fun DeleteFolderDialog(deleteFolderDialogParam: DeleteFolderDialogParam) {
                             localizedStrings.AreYouSureDeleteSelectedFolders
                         else localizedStrings.AreYouSureDeleteFolder
                     },
-                style = MaterialTheme.typography.titleMedium,
-                fontSize = 22.sp,
-                lineHeight = 27.sp,
+                style = MaterialTheme.typography.titleLarge,
                 textAlign = TextAlign.Start,
             )
         },
@@ -94,9 +91,7 @@ fun DeleteFolderDialog(deleteFolderDialogParam: DeleteFolderDialogParam) {
             if (!isDeletionInProgress.value && !deleteFolderDialogParam.isBulk) {
                 Text(
                     text = localizedStrings.FolderDeletionLabel,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 14.sp,
-                    lineHeight = 18.sp,
+                    style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Start,
                     overflow = TextOverflow.Ellipsis,
                 )

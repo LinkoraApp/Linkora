@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -26,16 +27,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.Platform
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.bottomNavPaddingAcrossPlatforms
 import com.sakethh.linkora.utils.highlightOnFocused
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CreateATagBtmSheet(
     sheetState: SheetState,
@@ -68,8 +67,7 @@ fun CreateATagBtmSheet(
             Column(modifier = Modifier.fillMaxWidth().animateContentSize()) {
                 Text(
                     text = localizedStrings.CreateANewTag,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontSize = 22.sp,
+                    style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(start = 15.dp),
                 )
                 TextField(
@@ -77,10 +75,10 @@ fun CreateATagBtmSheet(
                     label = {
                         Text(
                             text = localizedStrings.TagName,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.bodyMedium,
                         )
                     },
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     value = newTag,
                     onValueChange = {
                         newTag = it
@@ -116,7 +114,7 @@ fun CreateATagBtmSheet(
                 ) {
                     Text(
                         text = localizedStrings.Cancel,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.labelLarge,
                     )
                 }
                 Button(
@@ -134,8 +132,7 @@ fun CreateATagBtmSheet(
                 ) {
                     Text(
                         text = localizedStrings.Create,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Medium,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
                     )
                 }
             }

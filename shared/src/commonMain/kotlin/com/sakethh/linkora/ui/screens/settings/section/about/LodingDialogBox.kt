@@ -26,7 +26,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -59,9 +58,7 @@ fun LodingDialogBox(
                 Text(
                     text = text,
                     color = AlertDialogDefaults.textContentColor,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 20.sp,
-                    lineHeight = 28.sp,
+                    style = MaterialTheme.typography.titleLarge,
                     textAlign = TextAlign.Start,
                     modifier = Modifier.fillMaxWidth().then(Modifier.padding(20.dp)).fillMaxWidth(),
                 )

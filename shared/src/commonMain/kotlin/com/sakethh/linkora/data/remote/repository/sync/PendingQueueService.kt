@@ -347,7 +347,7 @@ class PendingQueueService(
                         send(
                             Loading(
                                 message =
-                                    "[FOLDER] Marking folder as regular from queue item (ID: ${queueItem.id})",
+                                    "[FOLDER] Marking folder as `poppins-regular` from queue item (ID: ${queueItem.id})",
                             ),
                         )
                         val idBasedDTO = Json.decodeFromString<IDBasedDTO>(queueItem.payload)
@@ -360,7 +360,7 @@ class PendingQueueService(
                         send(
                             Loading(
                                 message =
-                                    "[FOLDER] Removed queue item (ID: ${queueItem.id}) after marking folder as regular",
+                                    "[FOLDER] Removed queue item (ID: ${queueItem.id}) after marking folder as `poppins-regular`",
                             ),
                         )
                     }

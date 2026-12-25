@@ -46,7 +46,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.domain.Platform
 import com.sakethh.linkora.domain.model.panel.PanelFolder
@@ -94,7 +93,6 @@ fun SpecificPanelManagerScreen(specificPanelManagerScreenParam: SpecificPanelMan
                 title = {
                     Text(
                         text = SpecificPanelManagerScreenVM.selectedPanel.value.panelName,
-                        fontSize = 18.sp,
                         style = MaterialTheme.typography.titleMedium,
                     )
                 },
@@ -122,7 +120,7 @@ fun SpecificPanelManagerScreen(specificPanelManagerScreenParam: SpecificPanelMan
                             }
                         }
                     },
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     shape = RoundedCornerShape(15.dp),
                     value = specificPanelManagerScreenParam.foldersSearchQuery,
                     onValueChange = {
@@ -137,7 +135,7 @@ fun SpecificPanelManagerScreen(specificPanelManagerScreenParam: SpecificPanelMan
                     placeholder = {
                         Text(
                             text = localizedStrings.SearchFoldersToAdd,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.bodyLarge,
                             modifier = Modifier.basicMarquee(),
                         )
                     },
@@ -168,8 +166,7 @@ fun SpecificPanelManagerScreen(specificPanelManagerScreenParam: SpecificPanelMan
                 ) {
                     Text(
                         text = localizedStrings.Panels,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.titleMedium,
                         modifier =
                             Modifier.pointerHoverIcon(icon = PointerIcon.Hand).clickable {
                                 navController.navigateUp()
@@ -182,7 +179,6 @@ fun SpecificPanelManagerScreen(specificPanelManagerScreenParam: SpecificPanelMan
                     Text(
                         text = SpecificPanelManagerScreenVM.selectedPanel.value.panelName,
                         style = MaterialTheme.typography.titleMedium,
-                        fontSize = 16.sp,
                     )
                 }
                 HorizontalDivider(color = LocalContentColor.current.copy(0.25f))
@@ -192,9 +188,8 @@ fun SpecificPanelManagerScreen(specificPanelManagerScreenParam: SpecificPanelMan
                     Spacer(modifier = Modifier.height(15.dp))
                     Text(
                         text = localizedStrings.FoldersInThisPanel,
-                        fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(start = 10.dp, end = 15.dp),
                     )
                 }
@@ -229,8 +224,7 @@ fun SpecificPanelManagerScreen(specificPanelManagerScreenParam: SpecificPanelMan
                         Spacer(Modifier.width(5.dp))
                         Text(
                             text = folderItem.folderName,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 16.sp,
+                            style = MaterialTheme.typography.bodyLarge,
                         )
                     }
                 }
@@ -240,9 +234,8 @@ fun SpecificPanelManagerScreen(specificPanelManagerScreenParam: SpecificPanelMan
                     Spacer(modifier = Modifier.height(15.dp))
                     Text(
                         text = localizedStrings.FoldersThatCanBeAddedToThisPanel,
-                        fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(start = 10.dp, end = 15.dp),
                     )
                 }
@@ -284,8 +277,7 @@ fun SpecificPanelManagerScreen(specificPanelManagerScreenParam: SpecificPanelMan
                         Spacer(Modifier.width(5.dp))
                         Text(
                             text = folderToIncludeInPanel.name,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 16.sp,
+                            style = MaterialTheme.typography.bodyLarge,
                         )
                     }
                 }

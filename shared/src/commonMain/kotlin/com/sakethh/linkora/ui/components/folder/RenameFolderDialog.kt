@@ -21,6 +21,7 @@ import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -44,7 +45,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import com.sakethh.linkora.domain.ComposableContent
 import com.sakethh.linkora.domain.Platform
@@ -70,7 +70,7 @@ constructor(
     val existingNote: String,
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun RenameFolderDialog(renameFolderDialogParam: RenameFolderDialogParam) {
     val localizedStrings = LocalizedStrings.current
@@ -107,9 +107,7 @@ fun RenameFolderDialog(renameFolderDialogParam: RenameFolderDialogParam) {
                             localizedStrings.RenameFolder.replaceActual(
                                 renameFolderDialogParam.existingFolderName,
                             ),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontSize = 22.sp,
-                        lineHeight = 27.sp,
+                        style = MaterialTheme.typography.titleLarge,
                         textAlign = TextAlign.Start,
                         modifier =
                             Modifier.fillMaxWidth(if (!Platform.Android.onMobile()) 0.85f else 1f),
@@ -128,11 +126,10 @@ fun RenameFolderDialog(renameFolderDialogParam: RenameFolderDialogParam) {
                     label = {
                         Text(
                             text = localizedStrings.NewName,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 12.sp,
+                            style = MaterialTheme.typography.labelMedium,
                         )
                     },
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     value = newFolderName,
                     onValueChange = { newFolderName = it },
                     modifier = Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp),
@@ -143,11 +140,10 @@ fun RenameFolderDialog(renameFolderDialogParam: RenameFolderDialogParam) {
                     label = {
                         Text(
                             text = localizedStrings.NewNote,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 12.sp,
+                            style = MaterialTheme.typography.labelMedium,
                         )
                     },
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     value = newNote,
                     onValueChange = { newNote = it },
                     modifier = Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp),
@@ -181,8 +177,7 @@ fun RenameFolderDialog(renameFolderDialogParam: RenameFolderDialogParam) {
                 ) {
                     Text(
                         text = localizedStrings.Save,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
                     )
                 }
                 Spacer(modifier = Modifier.height(2.dp))
@@ -197,8 +192,7 @@ fun RenameFolderDialog(renameFolderDialogParam: RenameFolderDialogParam) {
                 ) {
                     Text(
                         text = localizedStrings.Cancel,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLarge,
                     )
                 }
             }

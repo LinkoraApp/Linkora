@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -23,7 +24,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.utils.pressScaleEffect
@@ -34,6 +34,7 @@ data class DeleteAllDataDialogParam(
     val onDeleteClick: (onCompletion: () -> Unit, deleteEverythingFromRemote: Boolean) -> Unit,
 )
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DeleteAllDataDialog(
     preferences: AppPreferences,
@@ -65,8 +66,7 @@ fun DeleteAllDataDialog(
                 ) {
                     Text(
                         text = localizedStrings.Delete,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
                     )
                 }
             }
@@ -82,8 +82,7 @@ fun DeleteAllDataDialog(
                 ) {
                     Text(
                         text = localizedStrings.Cancel,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLarge,
                     )
                 }
             }
@@ -93,9 +92,7 @@ fun DeleteAllDataDialog(
                 text =
                     if (isDeletionInProgress.value) localizedStrings.DeletionInProgress
                     else localizedStrings.AreYouSureDeleteEverything,
-                style = MaterialTheme.typography.titleMedium,
-                fontSize = 22.sp,
-                lineHeight = 27.sp,
+                style = MaterialTheme.typography.titleLarge,
                 textAlign = TextAlign.Start,
             )
         },
@@ -120,7 +117,7 @@ fun DeleteAllDataDialog(
                     Spacer(modifier = Modifier.width(5.dp))
                     Text(
                         text = localizedStrings.DeleteEverythingFromRemoteDatabaseLabel,
-                        style = MaterialTheme.typography.titleLarge,
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                 }
             }

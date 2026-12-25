@@ -22,7 +22,6 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.Constants
@@ -47,10 +46,8 @@ fun NewVersionUpdateBtmContent(
         item {
             Text(
                 text = localizedStrings.NewUpdateIsAvailable,
-                style = MaterialTheme.typography.titleLarge,
-                fontSize = 24.sp,
+                style = MaterialTheme.typography.headlineSmall,
                 textAlign = TextAlign.Start,
-                lineHeight = 32.sp,
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp),
             )
         }
@@ -96,10 +93,8 @@ fun NewVersionUpdateBtmContent(
             ) {
                 Text(
                     text = localizedStrings.RedirectToLatestReleasePage,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 16.sp,
+                    style = MaterialTheme.typography.labelLarge,
                     textAlign = TextAlign.Center,
-                    lineHeight = 18.sp,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -118,16 +113,13 @@ private fun VersionCardForBtmSheetContent(title: String, value: String) {
     ) {
         Text(
             text = title,
-            style = MaterialTheme.typography.titleSmall,
-            fontSize = 16.sp,
+            style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Start,
-            lineHeight = 18.sp,
             modifier = Modifier.padding(20.dp),
         )
         Text(
             text = value,
             style = MaterialTheme.typography.titleMedium,
-            fontSize = 18.sp,
             textAlign = TextAlign.Start,
             modifier = Modifier.padding(start = 20.dp, bottom = 20.dp, end = 20.dp),
         )

@@ -30,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.utils.highlightOnFocused
 
@@ -56,13 +55,10 @@ fun LogsScreen(
                     Text(
                         text = operationTitle,
                         style = MaterialTheme.typography.titleLarge,
-                        fontSize = 18.sp,
                     )
                     Spacer(Modifier.height(5.dp))
                     Text(
                         text = operationDesc,
-                        fontSize = 14.sp,
-                        lineHeight = 20.sp,
                         style = MaterialTheme.typography.titleSmall,
                     )
                     HorizontalDivider(

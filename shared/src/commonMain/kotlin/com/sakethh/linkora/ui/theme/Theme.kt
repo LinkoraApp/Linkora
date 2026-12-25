@@ -87,6 +87,7 @@ val DarkColors =
 
 @Composable
 fun LinkoraTheme(
+    fontScale: Float,
     colorScheme: ColorScheme,
     preferredFont: Font,
     content: ComposableContent,
@@ -94,13 +95,14 @@ fun LinkoraTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         content = content,
-        typography = LinkoraTypography(preferredFont),
+        typography = linkoraTypography(preferredFont, fontScale),
     )
 }
 
 @Composable
 fun PreviewTheme(platform: Platform, composableContent: ComposableContent) {
     LinkoraTheme(
+        fontScale = 1f,
         colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme(),
         preferredFont = Font.POPPINS,
     ) {

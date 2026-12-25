@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,7 +43,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.di.linkoraViewModel
@@ -111,7 +111,7 @@ fun SearchScreen(
     val searchResultsState by searchScreenVM.searchResultsState.collectAsStateWithLifecycle()
 
     Column(modifier = Modifier.fillMaxSize()) {
-        ProvideTextStyle(MaterialTheme.typography.titleSmall) {
+        ProvideTextStyle(MaterialTheme.typography.bodyLarge) {
             SearchBar(
                 query = searchScreenVM.searchQuery.value,
                 onQueryChange = {
@@ -123,7 +123,7 @@ fun SearchScreen(
                 placeholder = {
                     Text(
                         text = localizedStrings.SearchTitlesToFindLinksAndFolders,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.basicMarquee(),
                         maxLines = 1,
                     )
@@ -300,8 +300,7 @@ fun SearchScreen(
             Text(
                 text = localizedStrings.History,
                 color = MaterialTheme.colorScheme.primary,
-                style = MaterialTheme.typography.titleMedium,
-                fontSize = 20.sp,
+                style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(start = 15.dp),
             )
             Row {
@@ -362,6 +361,7 @@ fun SearchScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun FilterChip(text: String, isSelected: Boolean, onClick: () -> Unit) {
     Row(modifier = Modifier.animateContentSize()) {
@@ -373,7 +373,9 @@ fun FilterChip(text: String, isSelected: Boolean, onClick: () -> Unit) {
             label = {
                 Text(
                     text = text,
-                    style = MaterialTheme.typography.titleSmall,
+                    style =
+                        if (isSelected) MaterialTheme.typography.labelLargeEmphasized
+                        else MaterialTheme.typography.labelLarge,
                 )
             },
             leadingIcon = {

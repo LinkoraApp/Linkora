@@ -57,7 +57,6 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.ComposableContent
 import com.sakethh.linkora.domain.LinkType
@@ -269,8 +268,7 @@ fun LinkMenuBtmSheet(
                 }
                 Text(
                     text = localizedStrings.Refresh,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 16.sp,
+                    style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.fillMaxWidth(),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -409,7 +407,7 @@ fun LinkMenuBtmSheet(
                 Spacer(modifier = Modifier.height(15.dp))
                 Text(
                     text = localizedStrings.UpdatingChangesOnRemoteServer,
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleMedium,
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth())

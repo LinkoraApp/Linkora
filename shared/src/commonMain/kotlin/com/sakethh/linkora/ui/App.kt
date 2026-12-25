@@ -61,7 +61,6 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -347,9 +346,8 @@ fun App(modifier: Modifier = Modifier) {
                             Spacer(Modifier.width(10.dp))
                             Text(
                                 text = snackbarData.visuals.message,
-                                style = MaterialTheme.typography.titleSmall,
+                                style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSecondary,
-                                fontSize = 18.sp,
                                 maxLines = 3,
                             )
                         }
@@ -982,8 +980,7 @@ fun App(modifier: Modifier = Modifier) {
                         Spacer(modifier = Modifier.height(7.5.dp))
                         Text(
                             text = localizedStrings.RSyncServerSurveyDesc,
-                            fontSize = 16.sp,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.bodyLarge,
                         )
                         Spacer(modifier = Modifier.height(5.dp))
                         Button(
@@ -1015,7 +1012,7 @@ fun App(modifier: Modifier = Modifier) {
                         ) {
                             Text(
                                 text = localizedStrings.RSyncServerSurveyTake,
-                                style = MaterialTheme.typography.titleMedium,
+                                style = MaterialTheme.typography.labelLarge,
                             )
                         }
                         OutlinedButton(
@@ -1041,7 +1038,7 @@ fun App(modifier: Modifier = Modifier) {
                         ) {
                             Text(
                                 text = localizedStrings.NotInterested,
-                                style = MaterialTheme.typography.titleMedium,
+                                style = MaterialTheme.typography.labelLarge,
                             )
                         }
                     }

@@ -33,6 +33,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -54,9 +55,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.sakethh.linkora.di.LinkoraSDK
@@ -90,6 +89,7 @@ import org.jetbrains.compose.resources.painterResource
 
 data class OnboardingSlide(val screen: @Composable () -> Unit)
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun OnboardingSlidesScreen(onOnboardingComplete: () -> Unit) {
     val localizedStrings = LocalizedStrings.current
@@ -164,7 +164,7 @@ fun OnboardingSlidesScreen(onOnboardingComplete: () -> Unit) {
                     ) {
                         Text(
                             text = localizedStrings.PreviousPage,
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.labelLarge,
                         )
                     }
                 }
@@ -207,7 +207,13 @@ fun OnboardingSlidesScreen(onOnboardingComplete: () -> Unit) {
                             fadeIn() togetherWith fadeOut()
                         },
                     ) {
-                        Text(text = it, style = MaterialTheme.typography.titleLarge)
+                        Text(
+                            text = it,
+                            style =
+                                if (pagerState.currentPage == pagerState.pageCount - 1)
+                                    MaterialTheme.typography.labelLargeEmphasized
+                                else MaterialTheme.typography.labelLarge,
+                        )
                     }
                 }
             }
@@ -254,8 +260,7 @@ fun Slide1() {
         SlideTitle(localizedStrings.Linkora)
         Text(
             text = localizedStrings.AppIntroSlide1Label,
-            style = MaterialTheme.typography.titleSmall,
-            fontSize = 18.sp,
+            style = MaterialTheme.typography.bodyLarge,
         )
         Spacer(modifier = Modifier.height(15.dp))
         SlideDesc(localizedStrings.AppIntroSlide1SwipeLabel)
@@ -264,11 +269,10 @@ fun Slide1() {
 }
 
 @Composable
-private fun SlideTitle(string: String, modifier: Modifier = Modifier, fontSize: TextUnit = 24.sp) {
+private fun SlideTitle(string: String, modifier: Modifier = Modifier) {
     Text(
         text = string,
-        style = MaterialTheme.typography.titleLarge,
-        fontSize = fontSize,
+        style = MaterialTheme.typography.headlineSmall,
         color = MaterialTheme.colorScheme.primary,
         modifier = modifier,
     )
@@ -278,8 +282,7 @@ private fun SlideTitle(string: String, modifier: Modifier = Modifier, fontSize: 
 private fun SlideDesc(string: String, modifier: Modifier = Modifier) {
     Text(
         text = string,
-        style = MaterialTheme.typography.titleMedium,
-        fontSize = 16.sp,
+        style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurface.copy(0.85f),
         modifier = modifier,
     )
@@ -437,6 +440,7 @@ fun Slide2() {
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun Slide3() {
     val localizedStrings = LocalizedStrings.current
@@ -447,7 +451,7 @@ fun Slide3() {
         Text(
             text = localizedStrings.SelectedPanel,
             color = MaterialTheme.colorScheme.primary.copy(0.9f),
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.labelLarge,
             modifier = Modifier.padding(start = 10.dp, bottom = 5.dp),
         )
 
@@ -466,8 +470,7 @@ fun Slide3() {
             Text(
                 text = localizedStrings.AppIntroSlide3PanelName,
                 color = MaterialTheme.colorScheme.primary,
-                style = MaterialTheme.typography.titleLarge,
-                fontSize = 20.sp,
+                style = MaterialTheme.typography.titleLargeEmphasized,
                 modifier = Modifier.fillMaxWidth(0.8f),
             )
         }
@@ -496,8 +499,10 @@ fun Slide3() {
                                 } else {
                                     localizedStrings.AppIntroSlide3Folder2Name
                                 },
-                            style = MaterialTheme.typography.titleLarge,
-                            fontSize = 18.sp,
+                            style =
+                                if (pagerState.currentPage == it)
+                                    MaterialTheme.typography.titleMediumEmphasized
+                                else MaterialTheme.typography.titleMedium,
                             modifier = Modifier.padding(15.dp),
                             color =
                                 if (pagerState.currentPage == it) {

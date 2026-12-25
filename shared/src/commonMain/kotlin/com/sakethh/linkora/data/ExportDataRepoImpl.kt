@@ -173,7 +173,9 @@ class ExportDataRepoImpl(
                     }
 
                     send(
-                        Result.Loading(message = "Processing regular folders and respective links"),
+                        Result.Loading(
+                            message = "Processing `poppins-regular` folders and respective links",
+                        ),
                     )
                     val deferredRegularFoldersAndRespectiveLinks = async {
                         dtH3(LinkoraExports.REGULAR_FOLDERS__LINKORA_EXPORT.name) +

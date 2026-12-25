@@ -12,7 +12,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 @Composable
 fun DataEmptyScreen(
@@ -26,8 +25,7 @@ fun DataEmptyScreen(
         Column {
             Text(
                 text = text,
-                style = MaterialTheme.typography.titleMedium,
-                fontSize = 32.sp,
+                style = MaterialTheme.typography.headlineLarge,
                 textAlign = TextAlign.Start,
                 modifier = Modifier.fillMaxSize().padding(end = 50.dp),
             )

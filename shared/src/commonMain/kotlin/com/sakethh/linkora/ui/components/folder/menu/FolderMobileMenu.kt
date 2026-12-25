@@ -27,7 +27,6 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.ComposableContent
 import com.sakethh.linkora.domain.model.Folder
@@ -71,15 +70,13 @@ fun FolderMobileMenu(
             if (note.isNotEmpty()) {
                 Text(
                     text = localizedStrings.SavedNote,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary,
-                    fontSize = 16.sp,
                     modifier = Modifier.padding(20.dp),
                 )
                 Text(
                     text = note,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 20.sp,
+                    style = MaterialTheme.typography.bodyLarge,
                     modifier =
                         Modifier.fillMaxWidth()
                             .pointerHoverIcon(icon = PointerIcon.Hand)
@@ -96,7 +93,6 @@ fun FolderMobileMenu(
                             )
                             .padding(start = 20.dp, end = 25.dp),
                     textAlign = TextAlign.Start,
-                    lineHeight = 24.sp,
                 )
                 Spacer(modifier = Modifier.height(20.dp))
             } else {
@@ -104,10 +100,8 @@ fun FolderMobileMenu(
                 Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     Text(
                         text = localizedStrings.NoNoteAdded,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 15.sp,
+                        style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Start,
-                        lineHeight = 24.sp,
                     )
                 }
                 Spacer(modifier = Modifier.height(20.dp))

@@ -34,7 +34,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -108,8 +107,7 @@ fun PanelsManagerScreen(
                 ) {
                     Text(
                         text = localizedStrings.AddANewPanel,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLarge,
                     )
                 }
             }
@@ -134,7 +132,6 @@ fun PanelsManagerScreen(
                     title = {
                         Text(
                             text = localizedStrings.Panels,
-                            fontSize = 18.sp,
                             style = MaterialTheme.typography.titleMedium,
                         )
                     },
@@ -188,7 +185,7 @@ fun PanelsManagerScreen(
                 ) {
                     Text(
                         text = localizedStrings.SelectAPanel,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.bodyLarge,
                     )
                 }
             } else {

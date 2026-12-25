@@ -37,7 +37,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.highlightOnFocused
@@ -112,7 +111,6 @@ fun AddItemFab(addItemFABParam: AddItemFABParam) {
                     text = localizedStrings.CreateANewTag,
                     color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.titleMedium,
-                    fontSize = 20.sp,
                     modifier = Modifier.padding(end = 15.dp),
                 )
             }
@@ -156,7 +154,6 @@ fun AddItemFab(addItemFABParam: AddItemFABParam) {
                     text = localizedStrings.CreateANewFolder,
                     color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.titleMedium,
-                    fontSize = 20.sp,
                     modifier = Modifier.padding(end = 15.dp),
                 )
             }
@@ -201,7 +198,6 @@ fun AddItemFab(addItemFABParam: AddItemFABParam) {
                     text = localizedStrings.AddANewLink,
                     color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.titleMedium,
-                    fontSize = 20.sp,
                     modifier = Modifier.padding(end = 15.dp),
                 )
             }

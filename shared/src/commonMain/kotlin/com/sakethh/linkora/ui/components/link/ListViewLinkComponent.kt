@@ -62,7 +62,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.Platform
 import com.sakethh.linkora.domain.model.Folder
@@ -157,8 +156,7 @@ fun ListViewLinkComponent(
             ) {
                 Text(
                     text = linkComponentParam.link.title,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 16.sp,
+                    style = MaterialTheme.typography.bodyLarge,
                     modifier =
                         Modifier.fillMaxWidth(
                                 if (
@@ -172,7 +170,6 @@ fun ListViewLinkComponent(
                             )
                             .padding(end = 15.dp),
                     maxLines = 4,
-                    lineHeight = 20.sp,
                     textAlign = TextAlign.Start,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -229,11 +226,10 @@ fun ListViewLinkComponent(
                 Text(
                     modifier = Modifier.padding(top = 10.dp),
                     text = linkComponentParam.link.note,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.bodySmall,
                     maxLines = 3,
                     textAlign = TextAlign.Start,
                     overflow = TextOverflow.Ellipsis,
-                    fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurface.copy(0.75f),
                 )
             }
@@ -247,11 +243,10 @@ fun ListViewLinkComponent(
                         top = 10.dp,
                     ),
                 text = linkComponentParam.link.date,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.labelMedium,
                 maxLines = 1,
                 textAlign = TextAlign.Start,
                 overflow = TextOverflow.Ellipsis,
-                fontSize = 12.45.sp,
                 color = MaterialTheme.colorScheme.onSurface.copy(0.65f),
             )
         }
@@ -285,11 +280,10 @@ fun ListViewLinkComponent(
                         .replace("www.", "")
                         .replace("http://", "")
                         .replace("https://", ""),
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.labelMedium,
                 maxLines = 1,
                 textAlign = TextAlign.Start,
                 overflow = TextOverflow.Ellipsis,
-                fontSize = 12.sp,
             )
         } else {
             Spacer(modifier = Modifier.height(10.dp))
@@ -302,7 +296,7 @@ fun ListViewLinkComponent(
         if (!foldersPath.isNullOrEmpty() && linkComponentParam.showPath) {
             Text(
                 text = localizedStrings.FolderPathLabel,
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.secondary,
                 modifier = Modifier.padding(top = 15.dp),
             )

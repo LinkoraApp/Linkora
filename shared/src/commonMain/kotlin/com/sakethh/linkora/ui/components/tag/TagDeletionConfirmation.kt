@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -22,11 +23,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.Platform
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun TagDeletionConfirmation(
     showConfirmation: Boolean,
@@ -56,7 +57,7 @@ fun TagDeletionConfirmation(
                     ) {
                         Text(
                             text = localizedStrings.Delete,
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.labelLargeEmphasized,
                         )
                     }
                 }
@@ -72,7 +73,7 @@ fun TagDeletionConfirmation(
                     ) {
                         Text(
                             text = localizedStrings.Cancel,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.labelLarge,
                         )
                     }
                 }
@@ -87,8 +88,7 @@ fun TagDeletionConfirmation(
             title = {
                 Text(
                     text = localizedStrings.TagDeletionConfirmation,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontSize = 24.sp,
+                    style = MaterialTheme.typography.headlineSmall,
                 )
             },
             text = {

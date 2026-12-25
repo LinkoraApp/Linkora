@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -26,13 +27,12 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.Platform
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun RenameTagComponent(
     showComponent: Boolean,
@@ -72,14 +72,13 @@ fun RenameTagComponent(
             Column(modifier = Modifier.fillMaxWidth().animateContentSize()) {
                 Text(
                     text = localizedStrings.RenameTagName,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontSize = 24.sp,
+                    style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.padding(start = 15.dp),
                 )
                 TextField(
                     enabled = !showLinearProgressBar,
                     value = newTagName,
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     onValueChange = {
                         newTagName = it
                     },
@@ -90,7 +89,7 @@ fun RenameTagComponent(
                     label = {
                         Text(
                             text = localizedStrings.NewTagName,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.bodyMedium,
                         )
                     },
                 )
@@ -118,7 +117,7 @@ fun RenameTagComponent(
                 ) {
                     Text(
                         text = localizedStrings.Update,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
                     )
                 }
             }

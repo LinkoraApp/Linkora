@@ -22,6 +22,7 @@ import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -47,7 +48,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import com.sakethh.linkora.domain.ComposableContent
 import com.sakethh.linkora.domain.Platform
@@ -89,7 +89,7 @@ constructor(
     val onFirstVisibleIndexChange: (Long) -> Unit,
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun RenameLinkDialog(renameLinkDialogParam: RenameLinkDialogParam) {
     val localizedStrings = LocalizedStrings.current
@@ -135,9 +135,7 @@ fun RenameLinkDialog(renameLinkDialogParam: RenameLinkDialogParam) {
                 ) {
                     Text(
                         text = localizedStrings.ChangeLinkData,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontSize = 22.sp,
-                        lineHeight = 27.sp,
+                        style = MaterialTheme.typography.titleLarge,
                         textAlign = TextAlign.Start,
                         modifier =
                             Modifier.fillMaxWidth(if (!Platform.Android.onMobile()) 0.85f else 1f),
@@ -156,11 +154,10 @@ fun RenameLinkDialog(renameLinkDialogParam: RenameLinkDialogParam) {
                     label = {
                         Text(
                             text = localizedStrings.NewTitle,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 12.sp,
+                            style = MaterialTheme.typography.labelMedium,
                         )
                     },
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     value = newTitle,
                     onValueChange = { newTitle = it },
                     modifier = Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp),
@@ -171,11 +168,10 @@ fun RenameLinkDialog(renameLinkDialogParam: RenameLinkDialogParam) {
                     label = {
                         Text(
                             text = localizedStrings.NewNote,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 12.sp,
+                            style = MaterialTheme.typography.labelMedium,
                         )
                     },
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     value = newNote,
                     onValueChange = { newNote = it },
                     modifier = Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp),
@@ -186,11 +182,10 @@ fun RenameLinkDialog(renameLinkDialogParam: RenameLinkDialogParam) {
                     label = {
                         Text(
                             text = localizedStrings.NewImgURLLabel,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 12.sp,
+                            style = MaterialTheme.typography.labelMedium,
                         )
                     },
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     value = newImageURL,
                     onValueChange = { newImageURL = it },
                     modifier = Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp),
@@ -201,11 +196,10 @@ fun RenameLinkDialog(renameLinkDialogParam: RenameLinkDialogParam) {
                     label = {
                         Text(
                             text = localizedStrings.NewURLLabel,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 12.sp,
+                            style = MaterialTheme.typography.labelMedium,
                         )
                     },
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     value = newUrl,
                     onValueChange = { newUrl = it },
                     modifier = Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp),
@@ -216,8 +210,7 @@ fun RenameLinkDialog(renameLinkDialogParam: RenameLinkDialogParam) {
                     Text(
                         text = localizedStrings.AttachTags,
                         color = MaterialTheme.colorScheme.secondary,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 18.sp,
+                        style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(start = 15.dp, top = 15.dp, bottom = 10.dp),
                     )
                     TagSelectionComponent(
@@ -273,8 +266,7 @@ fun RenameLinkDialog(renameLinkDialogParam: RenameLinkDialogParam) {
                 ) {
                     Text(
                         text = localizedStrings.Save,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
                     )
                 }
                 Spacer(modifier = Modifier.height(2.dp))
@@ -289,8 +281,7 @@ fun RenameLinkDialog(renameLinkDialogParam: RenameLinkDialogParam) {
                 ) {
                     Text(
                         text = localizedStrings.Cancel,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLarge,
                     )
                 }
             }

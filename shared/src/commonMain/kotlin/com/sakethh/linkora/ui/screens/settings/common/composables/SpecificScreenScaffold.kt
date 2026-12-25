@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -23,12 +24,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.ComposableContent
 import com.sakethh.linkora.ui.LocalNavController
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SettingsSectionScaffold(
     topAppBarText: String,
@@ -74,8 +74,7 @@ fun SettingsSectionScaffold(
                     title = {
                         Text(
                             text = topAppBarText,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontSize = 18.sp,
+                            style = MaterialTheme.typography.titleLargeEmphasized,
                             modifier = Modifier.fillMaxWidth().padding(end = 25.dp),
                         )
                     },

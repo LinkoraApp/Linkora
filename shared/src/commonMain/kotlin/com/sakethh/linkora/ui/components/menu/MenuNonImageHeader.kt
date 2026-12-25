@@ -19,7 +19,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 
 @ExperimentalFoundationApi
@@ -49,12 +48,10 @@ fun MenuNonImageHeader(
         Text(
             text = text,
             color = MaterialTheme.colorScheme.onSurface,
-            style = MaterialTheme.typography.titleSmall,
-            fontSize = 16.sp,
+            style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.padding(end = 20.dp),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            lineHeight = 20.sp,
         )
     }
 }

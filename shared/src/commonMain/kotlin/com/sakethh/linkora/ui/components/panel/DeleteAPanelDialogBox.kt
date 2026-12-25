@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -14,7 +15,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.highlightOnFocused
@@ -26,6 +26,7 @@ data class DeleteAPanelDialogBoxParam(
     val panelName: String,
 )
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DeleteAPanelDialogBox(deleteAPanelDialogBoxParam: DeleteAPanelDialogBoxParam) {
     val localizedStrings = LocalizedStrings.current
@@ -53,8 +54,7 @@ fun DeleteAPanelDialogBox(deleteAPanelDialogBoxParam: DeleteAPanelDialogBoxParam
                 ) {
                     Text(
                         text = localizedStrings.PermanentlyDeleteThePanel,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
                     )
                 }
             },
@@ -71,8 +71,7 @@ fun DeleteAPanelDialogBox(deleteAPanelDialogBoxParam: DeleteAPanelDialogBoxParam
                     ) {
                         Text(
                             text = localizedStrings.Cancel,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 16.sp,
+                            style = MaterialTheme.typography.labelLarge,
                         )
                     }
                 } else {
@@ -85,18 +84,14 @@ fun DeleteAPanelDialogBox(deleteAPanelDialogBoxParam: DeleteAPanelDialogBoxParam
                         localizedStrings.AreYouSureWantToDeleteThePanel.replaceActual(
                             deleteAPanelDialogBoxParam.panelName,
                         ),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontSize = 22.sp,
-                    lineHeight = 28.sp,
+                    style = MaterialTheme.typography.titleLarge,
                     textAlign = TextAlign.Start,
                 )
             },
             text = {
                 Text(
                     text = localizedStrings.OnceDeletedThisPanelCannotBeRestored,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 14.sp,
-                    lineHeight = 18.sp,
+                    style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Start,
                 )
             },

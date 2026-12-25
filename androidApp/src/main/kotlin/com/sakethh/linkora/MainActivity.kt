@@ -185,6 +185,7 @@ class MainActivity : ComponentActivity() {
                     }
 
                 LinkoraTheme(
+                    fontScale = preferences.fontScale,
                     colorScheme = colorScheme,
                     preferredFont = preferences.selectedFont,
                 ) {

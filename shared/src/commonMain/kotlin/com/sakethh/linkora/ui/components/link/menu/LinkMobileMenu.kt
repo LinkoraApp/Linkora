@@ -34,7 +34,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.ComposableContent
 import com.sakethh.linkora.ui.LocalizedStrings
@@ -88,13 +87,10 @@ fun LinkMobileMenu(
                     .replace("www.", "")
                     .replace("http://", "")
                     .replace("https://", ""),
-            style =
-                if (!showTags) MaterialTheme.typography.titleLarge
-                else MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.labelMedium,
             maxLines = 1,
             textAlign = TextAlign.Start,
             overflow = TextOverflow.Ellipsis,
-            fontSize = 12.sp,
             color = MaterialTheme.colorScheme.onSecondaryContainer,
         )
     }
@@ -124,11 +120,10 @@ fun LinkMobileMenu(
                 ) {
                     Text(
                         text = currentLinkTagsPair.link.title,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.bodyLarge,
                         maxLines = 3,
                         textAlign = TextAlign.Start,
                         overflow = TextOverflow.Ellipsis,
-                        fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier =
                             Modifier.pointerHoverIcon(icon = PointerIcon.Hand)
@@ -177,7 +172,7 @@ fun LinkMobileMenu(
             if (showTags) {
                 Text(
                     text = localizedStrings.AssociatedTags,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.secondary,
                     modifier =
                         commonModifier.padding(
@@ -191,7 +186,6 @@ fun LinkMobileMenu(
                                     0.dp
                                 },
                         ),
-                    fontSize = 12.sp,
                 )
                 TagsRow(
                     modifier = commonModifier,
@@ -208,15 +202,13 @@ fun LinkMobileMenu(
             if (note.isNotEmpty()) {
                 Text(
                     text = localizedStrings.SavedNote,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary,
-                    fontSize = 16.sp,
                     modifier = Modifier.padding(20.dp),
                 )
                 Text(
                     text = note,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 20.sp,
+                    style = MaterialTheme.typography.bodyLarge,
                     modifier =
                         Modifier.fillMaxWidth()
                             .pointerHoverIcon(icon = PointerIcon.Hand)
@@ -233,7 +225,6 @@ fun LinkMobileMenu(
                             )
                             .padding(start = 20.dp, end = 25.dp),
                     textAlign = TextAlign.Start,
-                    lineHeight = 24.sp,
                 )
                 Spacer(modifier = Modifier.height(20.dp))
             } else {
@@ -241,10 +232,8 @@ fun LinkMobileMenu(
                 Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     Text(
                         text = localizedStrings.NoNoteAdded,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 15.sp,
+                        style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Start,
-                        lineHeight = 24.sp,
                     )
                 }
                 Spacer(modifier = Modifier.height(20.dp))

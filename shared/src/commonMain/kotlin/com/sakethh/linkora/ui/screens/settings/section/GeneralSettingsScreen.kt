@@ -26,23 +26,24 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Start
-import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.VideoLabel
-import androidx.compose.material.icons.outlined.PresentToAll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.retain.retain
@@ -56,7 +57,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.di.linkoraViewModel
 import com.sakethh.linkora.domain.AppPreferences
@@ -68,7 +68,6 @@ import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.HorizontalInfoCard
 import com.sakethh.linkora.ui.domain.AppIconCode
 import com.sakethh.linkora.ui.domain.Font
-import com.sakethh.linkora.ui.navigation.Navigation
 import com.sakethh.linkora.ui.screens.settings.SettingsScreenViewModel
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingComponent
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingsSectionScaffold
@@ -81,7 +80,7 @@ import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.toPersistentList
 import org.jetbrains.compose.resources.painterResource
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun GeneralSettingsScreen() {
     val localizedStrings = LocalizedStrings.current
@@ -89,9 +88,6 @@ fun GeneralSettingsScreen() {
     val settingsScreenViewModel: SettingsScreenViewModel = linkoraViewModel()
     val preferences by settingsScreenViewModel.preferencesAsFlow.collectAsStateWithLifecycle()
     var showInitialNavigationChangerDialogBox by rememberSaveable {
-        mutableStateOf(false)
-    }
-    var showFontFamilySwitcherDialogBox by rememberSaveable {
         mutableStateOf(false)
     }
     val platform = LocalPlatform.current
@@ -107,9 +103,9 @@ fun GeneralSettingsScreen() {
             )
         }
     val isLinkoraTopAppBarEnabled by
-        rememberSaveable(preferences.useLinkoraTopDecoratorOnDesktop) {
-            mutableStateOf(preferences.useLinkoraTopDecoratorOnDesktop)
-        }
+    rememberSaveable(preferences.useLinkoraTopDecoratorOnDesktop) {
+        mutableStateOf(preferences.useLinkoraTopDecoratorOnDesktop)
+    }
     var tempSelectedAppIcon by rememberSaveable {
         mutableStateOf(preferences.selectedAppIcon)
     }
@@ -123,6 +119,7 @@ fun GeneralSettingsScreen() {
         retain(localizedStrings) {
             initialRoutePairs(localizedStrings)
         }
+    var fontScale by rememberSaveable { mutableFloatStateOf(preferences.fontScale) }
     SettingsSectionScaffold(
         topAppBarText = localizedStrings.General,
     ) { paddingValues, topAppBarScrollBehaviour ->
@@ -184,36 +181,36 @@ fun GeneralSettingsScreen() {
             }
 
             item {
-                SettingComponent(
-                    SettingComponentParam(
-                        title = localizedStrings.ChangeFontLabel,
-                        doesDescriptionExists = false,
-                        description = "",
-                        isSwitchNeeded = false,
-                        isSwitchEnabled = true,
-                        onSwitchStateChange = {
-                            showFontFamilySwitcherDialogBox = true
+                Column(
+                    modifier =
+                        Modifier.padding(
+                            start = 25.dp,
+                            end = 25.dp,
+                            bottom = 15.dp,
+                        )
+                            .fillMaxWidth(),
+                ) {
+                    Text(text = "Font Scale", style = MaterialTheme.typography.titleMedium)
+                    Spacer(modifier = Modifier.height(2.5.dp))
+                    Text(
+                        text = "Current Scale - ${fontScale}x",
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Slider(
+                        modifier = Modifier.fillMaxWidth(),
+                        value = fontScale,
+                        onValueChange = { fontScale = it },
+                        valueRange = 1f..5f,
+                        onValueChangeFinished = {
+                            settingsScreenViewModel.changeSettingPreferenceValue(
+                                preference = AppPreferences.FONT_SCALE,
+                                newValue = fontScale,
+                                onCompletion = {},
+                            )
                         },
-                        isIconNeeded = true,
-                        icon = Icons.Default.TextFields,
-                    ),
-                )
-            }
-            item {
-                SettingComponent(
-                    SettingComponentParam(
-                        title = localizedStrings.ShowOnboardingSlides,
-                        doesDescriptionExists = false,
-                        description = "",
-                        isSwitchNeeded = false,
-                        isSwitchEnabled = true,
-                        onSwitchStateChange = {
-                            navController.navigate(Navigation.Root.OnboardingSlidesScreen)
-                        },
-                        icon = Icons.Outlined.PresentToAll,
-                        isIconNeeded = true,
-                    ),
-                )
+                    )
+                }
             }
             if (platform is Platform.Android) {
                 item {
@@ -226,7 +223,6 @@ fun GeneralSettingsScreen() {
                         text = localizedStrings.SelectAnAppIcon,
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(start = 15.dp, end = 15.dp, bottom = 15.dp),
-                        fontSize = 16.sp,
                     )
                     FlowRow(
                         modifier = Modifier.padding(start = 15.dp, end = 15.dp),
@@ -279,7 +275,7 @@ fun GeneralSettingsScreen() {
                     }
                     Text(
                         text = localizedStrings.AppIconCurrentlyInUse,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.labelLarge,
                         modifier =
                             Modifier.padding(
                                 start = 15.dp,
@@ -298,7 +294,6 @@ fun GeneralSettingsScreen() {
                                 end = 15.dp,
                                 bottom = 15.dp,
                             ),
-                        fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.secondary,
                     )
                 }
@@ -339,7 +334,7 @@ fun GeneralSettingsScreen() {
                     ) {
                         Text(
                             text = localizedStrings.Confirm,
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.labelLargeEmphasized,
                         )
                     }
                 } else {
@@ -360,7 +355,7 @@ fun GeneralSettingsScreen() {
                     ) {
                         Text(
                             text = localizedStrings.Cancel,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.labelLarge,
                         )
                     }
                 }
@@ -388,8 +383,7 @@ fun GeneralSettingsScreen() {
                         }
                     Text(
                         text = localizedStrings.ChangeAppIcon,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontSize = 22.sp,
+                        style = MaterialTheme.typography.titleLarge,
                     )
                 }
             },
@@ -397,8 +391,7 @@ fun GeneralSettingsScreen() {
                 Column {
                     Text(
                         text = localizedStrings.ChangeAppIconDesc,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 18.sp,
+                        style = MaterialTheme.typography.bodyLarge,
                     )
                     if (tempSelectedAppIcon == AppIconCode.must_be_weather.name) {
                         HorizontalInfoCard(
@@ -412,9 +405,9 @@ fun GeneralSettingsScreen() {
     }
     if (showInitialNavigationChangerDialogBox) {
         var selectedRoute by
-            rememberSerializable(preferences.initialRouteId) {
-                mutableStateOf(preferences.initialRouteId.toInitialRoutePair(localizedStrings))
-            }
+        rememberSerializable(preferences.initialRouteId) {
+            mutableStateOf(preferences.initialRouteId.toInitialRoutePair(localizedStrings))
+        }
 
         SwitchDialogBox(
             title = localizedStrings.SelectTheInitialScreen,
@@ -440,33 +433,9 @@ fun GeneralSettingsScreen() {
             },
         )
     }
-    if (showFontFamilySwitcherDialogBox) {
-        var tempSelectedFont by rememberSaveable {
-            mutableStateOf(preferences.selectedFont.name)
-        }
-        SwitchDialogBox(
-            title = localizedStrings.SelectAFontLabel,
-            entries = fontsEntries,
-            selected = {
-                tempSelectedFont == it.name
-            },
-            onEntryClick = {
-                tempSelectedFont = it.name
-            },
-            onDismissRequest = {
-                showFontFamilySwitcherDialogBox = false
-            },
-            onConfirm = {
-                settingsScreenViewModel.changeSettingPreferenceValue(
-                    AppPreferences.FONT_TYPE,
-                    tempSelectedFont,
-                )
-                showFontFamilySwitcherDialogBox = false
-            },
-        )
-    }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun <T> SwitchDialogBox(
     title: String,
@@ -490,7 +459,7 @@ private fun <T> SwitchDialogBox(
             ) {
                 Text(
                     text = localizedStrings.Confirm,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.labelLargeEmphasized,
                 )
             }
         },
@@ -504,7 +473,7 @@ private fun <T> SwitchDialogBox(
             ) {
                 Text(
                     text = localizedStrings.Cancel,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.labelLarge,
                 )
             }
         },
@@ -536,9 +505,9 @@ private fun <T> SwitchDialogBox(
                         Text(
                             style =
                                 if (selected(it)) {
-                                    MaterialTheme.typography.titleLarge
+                                    MaterialTheme.typography.titleMediumEmphasized
                                 } else {
-                                    MaterialTheme.typography.titleSmall
+                                    MaterialTheme.typography.titleMedium
                                 },
                             text = entryLabel(it),
                             color =
@@ -547,7 +516,6 @@ private fun <T> SwitchDialogBox(
                                 } else {
                                     LocalContentColor.current
                                 },
-                            fontSize = 16.sp,
                         )
                     }
                 }
@@ -556,8 +524,7 @@ private fun <T> SwitchDialogBox(
         title = {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleLarge,
-                fontSize = 24.sp,
+                style = MaterialTheme.typography.headlineSmall,
             )
         },
     )

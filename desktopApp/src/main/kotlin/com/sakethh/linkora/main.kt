@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
@@ -52,6 +53,7 @@ import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.theme.DarkColors
 import com.sakethh.linkora.ui.theme.LightColors
 import com.sakethh.linkora.ui.theme.LinkoraTheme
+import com.sakethh.linkora.ui.theme.wordmarkStyle
 import com.sakethh.linkora.ui.utils.linkoraLog
 import com.sakethh.linkora.utils.Icons
 import com.sakethh.linkora.utils.collectIndefinitelyAndReportToUI
@@ -184,6 +186,7 @@ suspend fun main() {
                 LocalizedStrings provides localizedStrings,
             ) {
                 LinkoraTheme(
+                    fontScale = preferences.fontScale,
                     colorScheme = if (preferences.useDarkTheme) DarkColors else LightColors,
                     preferredFont = preferences.selectedFont,
                 ) {
@@ -246,7 +249,8 @@ private fun ApplicationScope.TopDecorator(
                 )
                 Text(
                     text = localizedStrings.Linkora,
-                    style = MaterialTheme.typography.labelSmall,
+                    style = MaterialTheme.wordmarkStyle,
+                    fontSize = 16.sp
                 )
             }
             Row(verticalAlignment = Alignment.CenterVertically) {

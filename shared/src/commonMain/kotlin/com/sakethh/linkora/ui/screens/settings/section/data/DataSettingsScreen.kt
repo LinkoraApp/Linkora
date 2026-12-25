@@ -48,6 +48,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -83,7 +84,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.ImageLoader
 import coil3.compose.LocalPlatformContext
@@ -98,8 +98,6 @@ import com.sakethh.linkora.platform.PlatformSpecificBackHandler
 import com.sakethh.linkora.ui.LocalNavController
 import com.sakethh.linkora.ui.LocalPlatform
 import com.sakethh.linkora.ui.LocalizedStrings
-import com.sakethh.linkora.ui.components.DeleteAllDataDialog
-import com.sakethh.linkora.ui.components.DeleteAllDataDialogParam
 import com.sakethh.linkora.ui.components.HorizontalInfoCard
 import com.sakethh.linkora.ui.domain.ImportFileSelectionMethod
 import com.sakethh.linkora.ui.navigation.Navigation
@@ -108,7 +106,6 @@ import com.sakethh.linkora.ui.screens.settings.SettingSectionComponentParam
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingComponent
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingsSectionScaffold
 import com.sakethh.linkora.ui.screens.settings.section.data.capture.WorkerState
-import com.sakethh.linkora.ui.screens.settings.section.data.sync.ServerManagementBottomSheet
 import com.sakethh.linkora.ui.screens.settings.section.data.sync.ServerManagementViewModel
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.addEdgeToEdgeScaffoldPadding
@@ -120,7 +117,7 @@ import com.sakethh.linkora.utils.lastSyncedLocally
 import com.sakethh.linkora.utils.replaceActual
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DataSettingsScreen() {
     val localizedStrings = LocalizedStrings.current
@@ -195,8 +192,6 @@ fun DataSettingsScreen() {
                     Text(
                         text = localizedStrings.ImportLabel,
                         style = MaterialTheme.typography.titleMedium,
-                        fontSize = 16.sp,
-                        lineHeight = 20.sp,
                         textAlign = TextAlign.Start,
                         modifier = Modifier.padding(start = 15.dp, end = 15.dp),
                     )
@@ -220,7 +215,7 @@ fun DataSettingsScreen() {
                                     } else {
                                         localizedStrings.FilePickerLabel
                                     },
-                                style = MaterialTheme.typography.titleLarge,
+                                style = MaterialTheme.typography.titleMediumEmphasized,
                             )
                             Spacer(modifier = Modifier.width(5.dp))
                             FilledTonalIconButton(
@@ -261,8 +256,7 @@ fun DataSettingsScreen() {
                     if (preferences.isServerConfigured()) {
                         Text(
                             text = localizedStrings.ImportLabelDesc,
-                            style = MaterialTheme.typography.titleSmall,
-                            lineHeight = 20.sp,
+                            style = MaterialTheme.typography.bodyMedium,
                             textAlign = TextAlign.Start,
                             modifier = Modifier.padding(start = 15.dp, end = 15.dp, top = 5.dp),
                         )
@@ -347,16 +341,13 @@ fun DataSettingsScreen() {
                     Text(
                         text = localizedStrings.ExportLabel,
                         style = MaterialTheme.typography.titleMedium,
-                        fontSize = 16.sp,
-                        lineHeight = 20.sp,
                         textAlign = TextAlign.Start,
                         modifier = Modifier.padding(start = 15.dp, end = 15.dp),
                     )
                     if (preferences.isServerConfigured()) {
                         Text(
                             text = localizedStrings.ExportLabelDesc,
-                            style = MaterialTheme.typography.titleSmall,
-                            lineHeight = 20.sp,
+                            style = MaterialTheme.typography.bodyMedium,
                             textAlign = TextAlign.Start,
                             modifier = Modifier.padding(start = 15.dp, end = 15.dp, top = 5.dp),
                         )
@@ -380,7 +371,7 @@ fun DataSettingsScreen() {
                                     style = MaterialTheme.typography.titleSmall,
                                 )
                             },
-                            textStyle = MaterialTheme.typography.titleSmall,
+                            textStyle = MaterialTheme.typography.bodyLarge,
                             trailingIcon = {
                                 if (!isOnTV) {
                                     FilledTonalIconButton(
@@ -412,7 +403,7 @@ fun DataSettingsScreen() {
                             label = {
                                 Text(
                                     text = localizedStrings.CurrentExportLocation,
-                                    style = MaterialTheme.typography.titleMedium,
+                                    style = MaterialTheme.typography.bodyMedium,
                                     textAlign = TextAlign.Start,
                                 )
                             },
@@ -503,8 +494,8 @@ fun DataSettingsScreen() {
                             },
                             sectionTitle = localizedStrings.Snapshots,
                             sectionIcon = Icons.Default.BackupTable,
+                            textStyle = { MaterialTheme.typography.titleMedium },
                             shouldArrowIconAppear = true,
-                            fontSize = 16.sp,
                             bottomSpacing = 0.dp,
                         ),
                     )
@@ -519,8 +510,8 @@ fun DataSettingsScreen() {
                                 },
                                 sectionTitle = localizedStrings.WebPageCaptures,
                                 sectionIcon = Icons.Default.Web,
+                                textStyle = { MaterialTheme.typography.titleMedium },
                                 shouldArrowIconAppear = true,
-                                fontSize = 16.sp,
                                 bottomSpacing = 0.dp,
                             ),
                         )
@@ -532,8 +523,6 @@ fun DataSettingsScreen() {
                 Text(
                     text = localizedStrings.Sync,
                     style = MaterialTheme.typography.titleMedium,
-                    fontSize = 16.sp,
-                    lineHeight = 20.sp,
                     textAlign = TextAlign.Start,
                     modifier = Modifier.padding(start = 15.dp, end = 15.dp),
                 )
@@ -743,8 +732,6 @@ fun DataSettingsScreen() {
                 Text(
                     text = localizedStrings.Refresh,
                     style = MaterialTheme.typography.titleMedium,
-                    fontSize = 16.sp,
-                    lineHeight = 20.sp,
                     textAlign = TextAlign.Start,
                     modifier =
                         Modifier.padding(
@@ -819,9 +806,8 @@ fun DataSettingsScreen() {
                                             DataSettingsScreenVM.refreshLinksState.value.total
                                                 .toString(),
                                         ),
-                                    style = MaterialTheme.typography.titleSmall,
+                                    style = MaterialTheme.typography.bodyMedium,
                                     modifier = Modifier.padding(start = 15.dp, end = 15.dp),
-                                    lineHeight = 18.sp,
                                 )
                                 Card(
                                     border =
@@ -856,8 +842,7 @@ fun DataSettingsScreen() {
                                                 } else {
                                                     localizedStrings.RefreshingLinksDesktopDesc
                                                 },
-                                            style = MaterialTheme.typography.titleSmall,
-                                            lineHeight = 18.sp,
+                                            style = MaterialTheme.typography.bodyMedium,
                                             modifier = Modifier.padding(end = 15.dp),
                                         )
                                     }
@@ -884,8 +869,7 @@ fun DataSettingsScreen() {
                                 ) {
                                     Text(
                                         text = localizedStrings.RefreshType,
-                                        style = MaterialTheme.typography.titleSmall,
-                                        lineHeight = 20.sp,
+                                        style = MaterialTheme.typography.labelLarge,
                                         textAlign = TextAlign.Start,
                                         modifier = Modifier.padding(start = 15.dp, top = 15.dp),
                                         color = MaterialTheme.colorScheme.secondary,
@@ -935,8 +919,9 @@ fun DataSettingsScreen() {
                                                     else LocalContentColor.current,
                                                 style =
                                                     if (isSelected)
-                                                        MaterialTheme.typography.titleLarge
-                                                    else MaterialTheme.typography.titleSmall,
+                                                        MaterialTheme.typography
+                                                            .titleMediumEmphasized
+                                                    else MaterialTheme.typography.titleMedium,
                                             )
                                         }
                                     }
@@ -960,7 +945,7 @@ fun DataSettingsScreen() {
                                                 keyboardType = KeyboardType.Number,
                                                 imeAction = ImeAction.Done,
                                             ),
-                                        textStyle = MaterialTheme.typography.titleSmall,
+                                        textStyle = MaterialTheme.typography.bodyLarge,
                                         trailingIcon = {
                                             if (!Platform.Android.onTV()) {
                                                 FilledTonalIconButton(
@@ -1075,7 +1060,7 @@ fun DataSettingsScreen() {
                 ) {
                     Text(
                         text = localizedStrings.ImportLabel,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
                     )
                 }
             },
@@ -1088,7 +1073,7 @@ fun DataSettingsScreen() {
                 ) {
                     Text(
                         text = localizedStrings.Cancel,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.labelLarge,
                     )
                 }
             },
@@ -1097,7 +1082,7 @@ fun DataSettingsScreen() {
                     label = {
                         Text(
                             text = localizedStrings.FileLocationLabel,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             maxLines = 1,
                         )
                     },
@@ -1105,61 +1090,16 @@ fun DataSettingsScreen() {
                     onValueChange = {
                         fileLocation.value = it
                     },
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.fillMaxWidth(),
                 )
             },
             title = {
                 Text(
                     text = localizedStrings.ProvideAValidFileLocation,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontSize = 18.sp,
+                    style = MaterialTheme.typography.titleMedium,
                 )
             },
-        )
-    }
-    ServerManagementBottomSheet(
-        sheetState = serverInfoBtmSheetState,
-        isVisible = shouldServerInfoBtmSheetBeVisible,
-        removeTheConnection = { onDeletion ->
-            serverManagementViewModel.deleteTheConnection(onDeletion)
-        },
-        preferences = preferences,
-    )
-    LogsScreen(
-        isVisible = isImportExportProgressUIVisible,
-        onCancel = {
-            dataSettingsScreenVM.cancelImportExportJob()
-        },
-        logs = dataSettingsScreenVM.importExportProgressLogs,
-        operationTitle = dataOperationTitle.value,
-        operationDesc = localizedStrings.ImportExportScreenTopAppBarDesc,
-    )
-    LogsScreen(
-        isVisible = isForcePushAndPullProgressUIVisible,
-        onCancel = {
-            serverManagementViewModel.cancelServerConnectionAndSync(removeConnection = false)
-            isForcePushAndPullProgressUIVisible = false
-        },
-        logs = serverManagementViewModel.dataSyncLogs,
-        operationTitle = localizedStrings.SyncingDataLabel,
-        operationDesc = localizedStrings.InitiateManualSyncDescAlt,
-    )
-    if (shouldDeleteEntireDialogBoxAppear.value) {
-        DeleteAllDataDialog(
-            preferences = preferences,
-            deleteAllDataDialogParam =
-                DeleteAllDataDialogParam(
-                    onDismiss = {
-                        shouldDeleteEntireDialogBoxAppear.value = false
-                    },
-                    onDeleteClick = { onCompletion, deleteEverythingFromRemote ->
-                        dataSettingsScreenVM.deleteEntireDatabase(
-                            deleteEverythingFromRemote,
-                            onCompletion,
-                        )
-                    },
-                ),
         )
     }
 
@@ -1176,8 +1116,7 @@ fun DataSettingsScreen() {
                 ) {
                     Text(
                         text = labelForAlertDialogWithProgress,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontSize = 18.sp,
+                        style = MaterialTheme.typography.titleMedium,
                     )
                     LinearProgressIndicator()
                 }

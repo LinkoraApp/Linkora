@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -26,10 +27,10 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.highlightOnFocused
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SelectableFolderUIComponent(
     onClick: () -> Unit,
@@ -81,9 +82,9 @@ fun SelectableFolderUIComponent(
                     } else {
                         LocalContentColor.current
                     },
-                style = MaterialTheme.typography.titleSmall,
-                fontSize = 16.sp,
-                lineHeight = 20.sp,
+                style =
+                    if (isComponentSelected) MaterialTheme.typography.bodyLargeEmphasized
+                    else MaterialTheme.typography.bodyLarge,
                 maxLines = if (forBtmSheetUI) 6 else 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier =

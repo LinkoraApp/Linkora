@@ -249,6 +249,12 @@ fun booleanPreference(
     writeToCurrentState: (AppPreferences, Boolean) -> AppPreferences,
 ) = Preference.BooleanKey(key, readFromCurrentState, writeToCurrentState)
 
+fun floatPreference(
+    key: String,
+    readFromCurrentState: (AppPreferences) -> Float,
+    writeToCurrentState: (AppPreferences, Float) -> AppPreferences,
+) = Preference.FloatKey(key, readFromCurrentState, writeToCurrentState)
+
 @Composable
 fun supportsWideDisplay(): Boolean =
     with(LocalDensity.current) {

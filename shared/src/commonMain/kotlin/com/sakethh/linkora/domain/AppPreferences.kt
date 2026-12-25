@@ -9,6 +9,7 @@ import com.sakethh.linkora.ui.domain.Layout
 import com.sakethh.linkora.ui.domain.SortingType
 import com.sakethh.linkora.utils.Constants
 import com.sakethh.linkora.utils.booleanPreference
+import com.sakethh.linkora.utils.floatPreference
 import com.sakethh.linkora.utils.intPreference
 import com.sakethh.linkora.utils.longPreference
 import com.sakethh.linkora.utils.stringPreference
@@ -89,8 +90,18 @@ data class AppPreferences(
     val webCaptureMaxConcurrency: Int = 15,
     val captureWhenRefreshAllLink: Boolean = false,
     val suggestLastSavedFolderWhenSavingLink: Boolean = false,
+    val fontScale: Float = 1f,
 ) {
     companion object {
+
+        val FONT_SCALE =
+            floatPreference(
+                key = "FONT_SCALE",
+                readFromCurrentState = AppPreferences::fontScale,
+                writeToCurrentState = { currentPreferences, newFloat ->
+                    currentPreferences.copy(fontScale = newFloat)
+                },
+            )
 
         // added in v0.23.0
         val DID_AUTO_FORCE_STRICT_FOLDER_IDS_ON_DEFAULT_FOLDERS =

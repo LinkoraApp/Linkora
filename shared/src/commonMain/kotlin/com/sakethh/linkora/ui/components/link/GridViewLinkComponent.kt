@@ -49,7 +49,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.MediaType
 import com.sakethh.linkora.domain.Platform
@@ -275,7 +274,6 @@ fun GridViewLinkComponent(
                                             .padding(5.dp)
                                             .align(Alignment.BottomStart),
                                     style = MaterialTheme.typography.titleLarge,
-                                    fontSize = 8.sp,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
@@ -292,9 +290,8 @@ fun GridViewLinkComponent(
                                     top = 10.dp,
                                     end = 10.dp,
                                 ),
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.bodyLarge,
                             overflow = TextOverflow.Ellipsis,
-                            fontSize = 15.sp,
                             maxLines = 3,
                         )
                     }
@@ -308,9 +305,8 @@ fun GridViewLinkComponent(
                                     top = 10.dp,
                                     end = 10.dp,
                                 ),
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.bodySmall,
                             overflow = TextOverflow.Ellipsis,
-                            fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurface.copy(0.75f),
                             maxLines = 3,
                         )
@@ -325,11 +321,10 @@ fun GridViewLinkComponent(
                                     start = 10.dp,
                                 ),
                             text = linkComponentParam.link.date ?: "",
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.labelMedium,
                             maxLines = 1,
                             textAlign = TextAlign.Start,
                             overflow = TextOverflow.Ellipsis,
-                            fontSize = 12.45.sp,
                             color = MaterialTheme.colorScheme.onSurface.copy(0.65f),
                         )
                     }
@@ -350,7 +345,7 @@ fun GridViewLinkComponent(
                 if (linkComponentParam.showPath && !foldersPath.isNullOrEmpty()) {
                     Text(
                         text = localizedStrings.FolderPathLabel,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.secondary,
                         modifier = Modifier.padding(top = 5.dp, start = 10.dp),
                     )
@@ -376,8 +371,7 @@ fun GridViewLinkComponent(
                                     shape = RoundedCornerShape(5.dp),
                                 )
                                 .padding(5.dp),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontSize = 10.sp,
+                        style = MaterialTheme.typography.labelMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

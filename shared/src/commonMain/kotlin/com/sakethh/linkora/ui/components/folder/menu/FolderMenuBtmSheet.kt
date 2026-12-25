@@ -231,7 +231,7 @@ fun FolderMenuBtmSheet(
                 Spacer(modifier = Modifier.height(15.dp))
                 Text(
                     text = localizedStrings.UpdatingChangesOnRemoteServer,
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleMedium,
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth())

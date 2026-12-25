@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -29,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.di.linkoraViewModel
 import com.sakethh.linkora.domain.AppPreferences
@@ -44,7 +44,11 @@ import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.highlightOnFocused
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
+@OptIn(
+    ExperimentalMaterial3Api::class,
+    ExperimentalFoundationApi::class,
+    ExperimentalMaterial3ExpressiveApi::class,
+)
 @Composable
 fun SortingBottomSheet(sortingBottomSheetParam: SortingBottomSheetParam) {
     val localizedStrings = LocalizedStrings.current
@@ -71,6 +75,9 @@ fun SortingBottomSheet(sortingBottomSheetParam: SortingBottomSheetParam) {
     }
     val sortByContent: ComposableContent = {
         sortingBtmSheetVM.sortingBtmSheetData(localizedStrings).forEach {
+            val isSelected =
+                it.sortingType == SortingType.valueOf(preferences.selectedSortingType) &&
+                    !didAnyCheckBoxStateChanged.value
             Row(
                 modifier =
                     Modifier.pointerHoverIcon(icon = PointerIcon.Hand)
@@ -95,14 +102,11 @@ fun SortingBottomSheet(sortingBottomSheetParam: SortingBottomSheetParam) {
             ) {
                 Text(
                     text = it.sortingName,
-                    fontSize = 16.sp,
-                    style = MaterialTheme.typography.titleSmall,
+                    style =
+                        if (isSelected) MaterialTheme.typography.bodyLargeEmphasized
+                        else MaterialTheme.typography.bodyLarge,
                     color =
-                        if (
-                            it.sortingType ==
-                                SortingType.valueOf(preferences.selectedSortingType) &&
-                                !didAnyCheckBoxStateChanged.value
-                        ) {
+                        if (isSelected) {
                             MaterialTheme.colorScheme.primary
                         } else {
                             LocalTextStyle.current.color
@@ -134,9 +138,8 @@ fun SortingBottomSheet(sortingBottomSheetParam: SortingBottomSheetParam) {
         Column(modifier = Modifier.animateContentSize()) {
             Text(
                 text = localizedStrings.SortBy,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
-                fontSize = 14.sp,
                 modifier = Modifier.padding(start = 15.dp),
             )
             val isFolderScreen =
@@ -153,9 +156,8 @@ fun SortingBottomSheet(sortingBottomSheetParam: SortingBottomSheetParam) {
             ) {
                 Text(
                     text = localizedStrings.SortBy,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
-                    fontSize = 14.sp,
                     modifier = Modifier.padding(start = 15.dp, top = 20.dp),
                 )
                 sortByContent()

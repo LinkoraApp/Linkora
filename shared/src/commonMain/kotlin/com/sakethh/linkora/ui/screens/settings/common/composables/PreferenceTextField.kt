@@ -27,7 +27,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.utils.highlightOnFocused
 
 @Composable
@@ -46,13 +45,12 @@ fun PreferenceTextField(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        ProvideTextStyle(value = MaterialTheme.typography.titleSmall) {
+        ProvideTextStyle(value = MaterialTheme.typography.bodyLarge) {
             OutlinedTextField(
                 supportingText = {
                     Text(
                         text = textFieldDescText,
-                        style = MaterialTheme.typography.titleSmall,
-                        lineHeight = 18.sp,
+                        style = MaterialTheme.typography.bodyMedium,
                         modifier =
                             Modifier.padding(
                                 top = 5.dp,
@@ -69,7 +67,7 @@ fun PreferenceTextField(
                 label = {
                     Text(
                         text = textFieldLabel,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                 },
             )

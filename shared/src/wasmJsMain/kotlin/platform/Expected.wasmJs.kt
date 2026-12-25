@@ -47,6 +47,7 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import org.w3c.dom.get
 import org.w3c.dom.set
 
 actual val showFollowSystemThemeOption: Boolean = true
@@ -263,6 +264,7 @@ actual object PlatformPreference {
             is Preference.LongKey -> rawValue.toLongOrNull()
             is Preference.StringKey -> rawValue
             is Preference.IntKey -> rawValue.toIntOrNull()
+            is Preference.FloatKey -> rawValue.toFloatOrNull()
         }
             as T?
     }
@@ -497,6 +499,7 @@ actual object PlatformPreference {
                     ?: 3,
             captureWhenRefreshAllLink = false,
             alwaysShowOpenWebCaptureFolderInMenu = false,
+            fontScale = localStorage.getItem(AppPreferences.FONT_SCALE.key)?.toFloatOrNull() ?: 1f,
         )
 }
 

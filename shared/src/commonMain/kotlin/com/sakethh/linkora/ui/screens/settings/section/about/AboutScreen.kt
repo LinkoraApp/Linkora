@@ -39,7 +39,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.di.linkoraViewModel
 import com.sakethh.linkora.domain.LinkType
@@ -179,9 +178,7 @@ fun AboutScreen() {
                             }
                             Text(
                                 text = localizedStrings.YouAreUsingLatestVersionOfLinkora,
-                                style = MaterialTheme.typography.titleSmall,
-                                fontSize = 14.sp,
-                                lineHeight = 18.sp,
+                                style = MaterialTheme.typography.bodyMedium,
                                 textAlign = TextAlign.Start,
                                 modifier = Modifier.padding(end = 15.dp),
                             )
@@ -199,7 +196,7 @@ fun AboutScreen() {
             item {
                 Text(
                     text = localizedStrings.Socials,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(start = 15.dp),
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -280,7 +277,7 @@ fun AboutScreen() {
             item {
                 Text(
                     text = localizedStrings.Development,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(start = 15.dp, bottom = 15.dp, top = 20.dp),
                     color = MaterialTheme.colorScheme.primary,
                 )

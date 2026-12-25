@@ -41,7 +41,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -121,8 +120,7 @@ fun BottomNavOnSelection(
                     } else {
                         localizedStrings.Moving
                     },
-                style = MaterialTheme.typography.titleMedium,
-                fontSize = 14.sp,
+                style = MaterialTheme.typography.bodyMedium,
                 modifier =
                     Modifier.padding(
                         start = 15.dp,
@@ -360,7 +358,7 @@ fun BottomNavOnSelection(
                     } else {
                         localizedStrings.NavigateAndMoveDesc
                     },
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(start = 15.dp, end = 15.dp),
             )
         }
@@ -395,7 +393,7 @@ fun BottomNavOnSelection(
             ) {
                 Text(
                     text = localizedStrings.MarkSelectedFoldersAsRoot,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.labelLarge,
                 )
             }
         }
@@ -432,7 +430,7 @@ fun BottomNavOnSelection(
             ) {
                 Text(
                     text = localizedStrings.NavigateToCollectionsScreen,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.labelLarge,
                 )
             }
         }

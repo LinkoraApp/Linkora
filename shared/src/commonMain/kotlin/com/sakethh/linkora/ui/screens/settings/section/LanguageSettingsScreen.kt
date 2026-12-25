@@ -48,7 +48,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.di.linkoraViewModel
 import com.sakethh.linkora.domain.model.localization.LocalizedLanguage
@@ -105,7 +104,7 @@ fun LanguageSettingsScreen() {
                 Spacer(modifier = Modifier.width(15.dp))
                 Text(
                     text = localizedStrings.RetrieveLanguageInfoFromServer,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(end = 5.dp),
                 )
             }
@@ -125,7 +124,7 @@ fun LanguageSettingsScreen() {
             item {
                 Text(
                     text = localizedStrings.AppLanguage,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
@@ -133,7 +132,6 @@ fun LanguageSettingsScreen() {
                 Text(
                     text = preferences.preferredAppLanguageName,
                     style = MaterialTheme.typography.titleMedium,
-                    fontSize = 18.sp,
                 )
             }
             item {
@@ -161,7 +159,7 @@ fun LanguageSettingsScreen() {
                         ) {
                             Text(
                                 text = localizedStrings.ResetAppLanguage,
-                                style = MaterialTheme.typography.titleSmall,
+                                style = MaterialTheme.typography.labelLarge,
                             )
                         }
                     }
@@ -171,7 +169,7 @@ fun LanguageSettingsScreen() {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
                         text = localizedStrings.AvailableLanguages,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
@@ -230,7 +228,6 @@ fun LanguageSettingsScreen() {
                 Text(
                     text = selectedLanguage.value.languageName,
                     style = MaterialTheme.typography.titleMedium,
-                    fontSize = 16.sp,
                     modifier = Modifier.padding(start = 15.dp, bottom = 7.5.dp),
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -272,8 +269,7 @@ fun LanguageSettingsScreen() {
                         Spacer(modifier = Modifier.width(5.dp))
                         Text(
                             text = localizedStrings.LoadServerStrings,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 16.sp,
+                            style = MaterialTheme.typography.bodyLarge,
                         )
                     }
                 }
@@ -319,8 +315,7 @@ fun LanguageSettingsScreen() {
                             } else {
                                 localizedStrings.DownloadLanguageStrings
                             },
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.bodyLarge,
                     )
                 }
                 if (doesRemoteLanguagePackExistsLocallyForTheSelectedLanguage.value) {
@@ -360,8 +355,7 @@ fun LanguageSettingsScreen() {
                         Spacer(modifier = Modifier.width(5.dp))
                         Text(
                             text = localizedStrings.RemoveLanguageStrings,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 16.sp,
+                            style = MaterialTheme.typography.bodyLarge,
                         )
                     }
                 }
@@ -416,8 +410,7 @@ private fun LanguageComponent(
                 Spacer(modifier = Modifier.width(5.dp))
                 Text(
                     text = text,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 16.sp,
+                    style = MaterialTheme.typography.bodyLarge,
                 )
             }
             LinearProgressIndicator(
@@ -426,7 +419,7 @@ private fun LanguageComponent(
             )
             Text(
                 text = localizationStatus,
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.labelMedium,
             )
         }
         Box(

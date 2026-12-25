@@ -11,7 +11,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 
 @Composable
@@ -27,9 +26,8 @@ fun RefreshMenuComponent(label: String, onClick: () -> Unit) {
         Text(
             text = label,
             modifier = Modifier.fillMaxWidth(),
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.labelLarge,
             textAlign = TextAlign.Start,
-            fontSize = 18.sp,
         )
     }
 }

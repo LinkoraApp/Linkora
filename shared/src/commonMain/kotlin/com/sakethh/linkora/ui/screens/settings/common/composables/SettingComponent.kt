@@ -30,7 +30,6 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.model.settings.SettingComponentParam
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.utils.pressScaleEffect
@@ -96,7 +95,6 @@ fun SettingComponent(settingComponentParam: SettingComponentParam) {
                         settingComponentParam.title
                     },
                 style = MaterialTheme.typography.titleMedium,
-                fontSize = 16.sp,
                 modifier =
                     Modifier.fillMaxWidth(
                             if (
@@ -112,7 +110,6 @@ fun SettingComponent(settingComponentParam: SettingComponentParam) {
                             start = if (settingComponentParam.isIconNeeded) 0.dp else 15.dp,
                             end = if (!settingComponentParam.isSwitchNeeded) 25.dp else 0.dp,
                         ),
-                lineHeight = 20.sp,
             )
             if (settingComponentParam.doesDescriptionExists) {
                 Text(
@@ -120,9 +117,7 @@ fun SettingComponent(settingComponentParam: SettingComponentParam) {
                         rememberSaveable(settingComponentParam.description) {
                             settingComponentParam.description ?: ""
                         },
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 14.sp,
-                    lineHeight = 18.sp,
+                    style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Start,
                     modifier =
                         Modifier.fillMaxWidth(

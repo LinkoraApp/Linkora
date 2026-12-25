@@ -24,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -51,7 +52,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.di.HomeScreenVMAssistedFactory
@@ -78,7 +78,7 @@ import com.sakethh.linkora.utils.openUriOrNotify
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun HomeScreen() {
     val localizedStrings = LocalizedStrings.current
@@ -123,8 +123,7 @@ fun HomeScreen() {
                     Text(
                         text = homeScreenVM.currentPhaseOfTheDay,
                         color = MaterialTheme.colorScheme.secondary,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.titleSmall,
                         modifier = Modifier.padding(start = 5.dp),
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -143,7 +142,7 @@ fun HomeScreen() {
                     Text(
                         text = localizedStrings.SelectedPanel,
                         color = MaterialTheme.colorScheme.primary.copy(0.9f),
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.titleSmallEmphasized,
                         modifier = Modifier.padding(start = 10.dp),
                     )
 
@@ -198,7 +197,6 @@ fun HomeScreen() {
                                 },
                             color = MaterialTheme.colorScheme.primary,
                             style = MaterialTheme.typography.titleLarge,
-                            fontSize = 20.sp,
                         )
                     }
                 }
@@ -244,7 +242,6 @@ fun HomeScreen() {
                                     panelFolder.folderName
                                 },
                             style = MaterialTheme.typography.titleLarge,
-                            fontSize = 18.sp,
                             modifier = Modifier.padding(15.dp),
                             color =
                                 if (pagerState.currentPage == index) {
@@ -401,7 +398,7 @@ fun HomeScreen() {
                                 else panel.panelName,
                             style =
                                 if (homeScreenVM.selectedPanelData!!.localId == panel.localId) {
-                                    MaterialTheme.typography.titleLarge
+                                    MaterialTheme.typography.titleSmallEmphasized
                                 } else {
                                     MaterialTheme.typography.titleSmall
                                 },

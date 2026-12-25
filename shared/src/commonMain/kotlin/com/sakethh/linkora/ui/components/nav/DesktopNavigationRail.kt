@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -32,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -44,6 +44,7 @@ import com.sakethh.linkora.ui.domain.AppAction
 import com.sakethh.linkora.ui.navigation.Navigation
 import com.sakethh.linkora.utils.asLocalizedString
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DesktopNavigationRail(
     preferences: AppPreferences,
@@ -119,10 +120,10 @@ fun DesktopNavigationRail(
                         label = {
                             Text(
                                 text = navRouteItem.asLocalizedString(),
-                                style = MaterialTheme.typography.titleSmall,
+                                style =
+                                    if (isSelected) MaterialTheme.typography.labelLargeEmphasized
+                                    else MaterialTheme.typography.labelLarge,
                                 maxLines = 1,
-                                fontWeight =
-                                    if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                             )
                         },
                     )

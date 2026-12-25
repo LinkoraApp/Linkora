@@ -25,6 +25,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -50,7 +51,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.di.linkoraViewModel
 import com.sakethh.linkora.domain.SyncServerRoute
@@ -72,7 +72,7 @@ import com.sakethh.linkora.utils.fillMaxWidthWithPadding
 import com.sakethh.linkora.utils.highlightOnFocused
 import com.sakethh.linkora.utils.replaceActual
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ServerSetupScreen() {
     val localizedStrings = LocalizedStrings.current
@@ -124,8 +124,6 @@ fun ServerSetupScreen() {
                 Text(
                     text = localizedStrings.Configuration,
                     style = MaterialTheme.typography.titleMedium,
-                    fontSize = 16.sp,
-                    lineHeight = 20.sp,
                     textAlign = TextAlign.Start,
                     modifier = Modifier.padding(start = 15.dp, end = 15.dp),
                     color = MaterialTheme.colorScheme.primary,
@@ -134,7 +132,7 @@ fun ServerSetupScreen() {
 
             item {
                 TextField(
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.fillMaxWidthWithPadding(),
                     value = serverUrl.value,
                     onValueChange = {
@@ -143,13 +141,13 @@ fun ServerSetupScreen() {
                     label = {
                         Text(
                             text = localizedStrings.ServerURL,
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.bodyMedium,
                         )
                     },
                     supportingText = {
                         Text(
                             text = localizedStrings.ServerSetupInstruction,
-                            style = MaterialTheme.typography.titleLarge,
+                            style = MaterialTheme.typography.bodySmall,
                         )
                     },
                     readOnly =
@@ -160,7 +158,7 @@ fun ServerSetupScreen() {
 
             item {
                 TextField(
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.fillMaxWidthWithPadding(),
                     value = securityToken.value,
                     onValueChange = { newValue ->
@@ -169,7 +167,7 @@ fun ServerSetupScreen() {
                     label = {
                         Text(
                             text = localizedStrings.SecurityToken,
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.bodyMedium,
                         )
                     },
                     readOnly =
@@ -210,7 +208,7 @@ fun ServerSetupScreen() {
                             localizedStrings.ServerCertificateAlreadyImported.replaceActual(
                                 serverManagementViewModel.existingCertificateInfo.value,
                             ),
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.bodyMedium,
                         modifier =
                             Modifier.padding(
                                 start = 15.dp,
@@ -243,7 +241,7 @@ fun ServerSetupScreen() {
                                 } else {
                                     localizedStrings.ImportServerCertificateDescription
                                 },
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.bodyMedium,
                         )
 
                         if (isCertificateInProcessing.value) {
@@ -289,7 +287,7 @@ fun ServerSetupScreen() {
                             ) {
                                 Text(
                                     text = localizedStrings.ImportServerCertificate,
-                                    style = MaterialTheme.typography.titleMedium,
+                                    style = MaterialTheme.typography.labelLarge,
                                 )
                             }
                         }
@@ -362,7 +360,7 @@ fun ServerSetupScreen() {
                     ) {
                         Text(
                             text = localizedStrings.TestServerAvailability,
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.labelLarge,
                         )
                     }
                     Spacer(Modifier.height(50.dp))
@@ -378,8 +376,6 @@ fun ServerSetupScreen() {
                 Text(
                     text = localizedStrings.SyncType,
                     style = MaterialTheme.typography.titleMedium,
-                    fontSize = 16.sp,
-                    lineHeight = 20.sp,
                     textAlign = TextAlign.Start,
                     modifier = Modifier.padding(start = 15.dp, end = 15.dp),
                     color = MaterialTheme.colorScheme.primary,
@@ -418,12 +414,15 @@ fun ServerSetupScreen() {
                             Spacer(Modifier.width(5.dp))
                             Text(
                                 text = syncType.asUIString(),
-                                style = MaterialTheme.typography.titleMedium,
+                                style =
+                                    if (syncType == selectedSyncType.value)
+                                        MaterialTheme.typography.titleMediumEmphasized
+                                    else MaterialTheme.typography.titleMedium,
                             )
                         }
                         Text(
                             text = syncType.description(),
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.padding(start = 15.dp),
                         )
                     }
@@ -462,7 +461,7 @@ fun ServerSetupScreen() {
                 ) {
                     Text(
                         text = localizedStrings.UseThisConnection,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
                     )
                 }
             }

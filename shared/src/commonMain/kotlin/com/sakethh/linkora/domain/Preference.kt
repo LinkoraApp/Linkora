@@ -17,6 +17,12 @@ sealed class Preference<T>(
         writeToCurrentState: (AppPreferences, Int) -> AppPreferences,
     ) : Preference<Int>(key, readFromCurrentState, writeToCurrentState)
 
+    class FloatKey(
+        key: String,
+        readFromCurrentState: (AppPreferences) -> Float,
+        writeToCurrentState: (AppPreferences, Float) -> AppPreferences,
+    ) : Preference<Float>(key, readFromCurrentState, writeToCurrentState)
+
     class LongKey(
         key: String,
         readFromCurrentState: (AppPreferences) -> Long,

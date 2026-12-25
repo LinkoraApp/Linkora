@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.ComposeViewport
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.ExperimentalBrowserHistoryApi
@@ -194,6 +193,7 @@ fun main() {
             LocalizedStrings provides localizedStrings,
         ) {
             LinkoraTheme(
+                fontScale = preferences.fontScale,
                 colorScheme = if (preferences.useDarkTheme) DarkColors else LightColors,
                 preferredFont = preferences.selectedFont,
             ) {
@@ -227,7 +227,6 @@ fun main() {
                                     text =
                                         "Room handles database operations on Linkora Web using OPFS, which has strict browser locking limits. " +
                                             "If something breaks, please report it on GitHub with your browser version and console logs.",
-                                    fontSize = 16.sp,
                                     style = MaterialTheme.typography.titleSmall,
                                 )
                                 Spacer(modifier = Modifier.height(15.dp))
@@ -237,7 +236,6 @@ fun main() {
                                     text =
                                         "Linkora Web relies on a dedicated proxy to fetch images and metadata. Since only one public instance is available, you may encounter issues.\n" +
                                             "To ensure reliable image display and metadata retrieval, use a self-hosted Linkora proxy. Update your proxy address in the Advanced Settings screen.",
-                                    fontSize = 16.sp,
                                     style = MaterialTheme.typography.titleSmall,
                                 )
                                 Spacer(modifier = Modifier.height(5.dp))

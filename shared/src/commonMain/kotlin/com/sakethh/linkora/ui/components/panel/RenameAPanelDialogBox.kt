@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -17,12 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.highlightOnFocused
 import com.sakethh.linkora.utils.replaceActual
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun RenameAShelfPanelDialogBox(
     isDialogBoxVisible: MutableState<Boolean>,
@@ -64,17 +65,14 @@ fun RenameAShelfPanelDialogBox(
                 ) {
                     Text(
                         text = localizedStrings.ChangePanelName,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLargeEmphasized,
                     )
                 }
             },
             title = {
                 Text(
                     text = localizedStrings.EditPanelName.replaceActual(panelName),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontSize = 22.sp,
-                    lineHeight = 27.sp,
+                    style = MaterialTheme.typography.titleLarge,
                     textAlign = TextAlign.Start,
                 )
             },
@@ -83,11 +81,10 @@ fun RenameAShelfPanelDialogBox(
                     label = {
                         Text(
                             text = localizedStrings.NewNameForPanel,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 12.sp,
+                            style = MaterialTheme.typography.labelMedium,
                         )
                     },
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     value = newShelfName.value,
                     onValueChange = {
                         newShelfName.value = it
@@ -110,8 +107,7 @@ fun RenameAShelfPanelDialogBox(
                     ) {
                         Text(
                             text = localizedStrings.Cancel,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 16.sp,
+                            style = MaterialTheme.typography.labelLarge,
                         )
                     }
                 } else {

@@ -9,7 +9,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.ui.LocalizedStrings
 
 @Composable
@@ -42,14 +41,12 @@ fun NotificationPermissionDialogBox(
                 Text(
                     text = localizedStrings.NotificationPermissionRequired,
                     style = MaterialTheme.typography.titleLarge,
-                    fontSize = 18.sp,
                 )
             },
             text = {
                 Text(
                     text = localizedStrings.NotificationPermissionDesc,
                     style = MaterialTheme.typography.titleMedium,
-                    fontSize = 15.sp,
                 )
             },
             dismissButton = {

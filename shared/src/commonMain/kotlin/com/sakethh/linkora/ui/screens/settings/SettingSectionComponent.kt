@@ -66,7 +66,6 @@ fun SettingSectionComponent(settingSectionComponentParam: SettingSectionComponen
             Text(
                 text = settingSectionComponentParam.sectionTitle,
                 style = settingSectionComponentParam.textStyle(),
-                fontSize = settingSectionComponentParam.fontSize,
             )
             if (settingSectionComponentParam.shouldArrowIconAppear) {
                 Box(

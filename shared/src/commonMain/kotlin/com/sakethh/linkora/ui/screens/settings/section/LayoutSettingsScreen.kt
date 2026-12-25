@@ -79,7 +79,7 @@ fun LayoutSettingsScreen() {
                     item {
                         Text(
                             text = localizedStrings.ChooseTheLayoutYouLikeBest,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.labelLarge,
                             modifier = Modifier.padding(15.dp),
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -173,7 +173,7 @@ fun LayoutSettingsScreen() {
                     item {
                         Text(
                             text = localizedStrings.FeedPreview,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.labelLarge,
                             modifier = Modifier.padding(15.dp),
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -212,7 +212,7 @@ fun LayoutSettingsScreen() {
                     ) {
                         Text(
                             text = localizedStrings.ChooseTheLayoutYouLikeBest,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.labelLarge,
                             modifier = Modifier.padding(top = 15.dp, bottom = 15.dp, start = 5.dp),
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -273,7 +273,7 @@ fun LayoutSettingsScreen() {
                     ) {
                         Text(
                             text = localizedStrings.FeedPreview,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.labelLarge,
                             modifier = Modifier.padding(top = 10.dp, bottom = 15.dp, start = 5.dp),
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -306,7 +306,7 @@ fun LayoutSettingsScreen() {
                     item(span = StaggeredGridItemSpan.FullLine) {
                         Text(
                             text = localizedStrings.ChooseTheLayoutYouLikeBest,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.labelLarge,
                             modifier = Modifier.padding(top = 15.dp, bottom = 15.dp, start = 5.dp),
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -358,7 +358,7 @@ fun LayoutSettingsScreen() {
                     item(span = StaggeredGridItemSpan.FullLine) {
                         Text(
                             text = localizedStrings.FeedPreview,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.labelLarge,
                             modifier = Modifier.padding(top = 10.dp, bottom = 15.dp, start = 5.dp),
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -403,7 +403,7 @@ private fun LinkViewPreferenceSwitch(
     ) {
         Text(
             title,
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.fillMaxWidth(0.75f),
         )
         Switch(
@@ -462,7 +462,7 @@ private fun LinkViewRadioButtonComponent(
 
                     Layout.STAGGERED_VIEW -> localizedStrings.StaggeredView
                 },
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.bodyMedium,
         )
     }
 }

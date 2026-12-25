@@ -36,9 +36,7 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.domain.Platform
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.link.FoldersRow
@@ -135,25 +133,20 @@ fun FolderComponent(folderComponentParam: FolderComponentParam) {
                     Text(
                         text = folderComponentParam.name,
                         color = MaterialTheme.colorScheme.onSurface,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.bodyLarge,
                         modifier =
                             Modifier.padding(
                                 end = if (folderComponentParam.showMoreIcon.value) 0.dp else 20.dp,
                             ),
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
-                        lineHeight =
-                            if (!folderComponentParam.showMoreIcon.value) 20.sp
-                            else TextUnit.Unspecified,
                     )
 
                     if (folderComponentParam.note.isNotEmpty()) {
                         Text(
                             text = folderComponentParam.note,
                             color = MaterialTheme.colorScheme.onSurface,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 12.sp,
+                            style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.padding(top = 5.dp),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -190,7 +183,7 @@ fun FolderComponent(folderComponentParam: FolderComponentParam) {
         if (!foldersPath.isNullOrEmpty() && folderComponentParam.showPath) {
             Text(
                 text = localizedStrings.FolderPathLabel,
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.secondary,
                 modifier = Modifier.padding(start = 15.dp),
             )

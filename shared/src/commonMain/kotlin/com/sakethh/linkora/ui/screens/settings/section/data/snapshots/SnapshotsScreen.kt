@@ -44,7 +44,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.di.linkoraViewModel
 import com.sakethh.linkora.domain.AppPreferences
@@ -149,11 +148,11 @@ fun SnapshotsScreen() {
                                 if (platform is Platform.Android) {
                                     Text(
                                         text = localizedStrings.SnapshotsBackupLocationWarning,
-                                        style = MaterialTheme.typography.titleSmall,
+                                        style = MaterialTheme.typography.bodySmall,
                                     )
                                 }
                             },
-                            textStyle = MaterialTheme.typography.titleSmall,
+                            textStyle = MaterialTheme.typography.bodyLarge,
                             trailingIcon = {
                                 if (platform !is Platform.Android.TV) {
                                     FilledTonalIconButton(
@@ -185,7 +184,7 @@ fun SnapshotsScreen() {
                             label = {
                                 Text(
                                     text = localizedStrings.SnapshotsBackupLocation,
-                                    style = MaterialTheme.typography.titleMedium,
+                                    style = MaterialTheme.typography.bodyMedium,
                                     textAlign = TextAlign.Start,
                                 )
                             },
@@ -250,7 +249,7 @@ fun SnapshotsScreen() {
                             supportingText = {
                                 Text(
                                     text = localizedStrings.SnapshotsFileLimitWarning,
-                                    style = MaterialTheme.typography.titleSmall,
+                                    style = MaterialTheme.typography.bodySmall,
                                 )
                             },
                             keyboardOptions =
@@ -258,7 +257,7 @@ fun SnapshotsScreen() {
                                     keyboardType = KeyboardType.Number,
                                     imeAction = ImeAction.Done,
                                 ),
-                            textStyle = MaterialTheme.typography.titleSmall,
+                            textStyle = MaterialTheme.typography.bodyLarge,
                             trailingIcon = {
                                 if (!Platform.Android.onTV()) {
                                     FilledTonalIconButton(
@@ -283,7 +282,7 @@ fun SnapshotsScreen() {
                             label = {
                                 Text(
                                     text = localizedStrings.SnapshotsFileLimit,
-                                    style = MaterialTheme.typography.titleMedium,
+                                    style = MaterialTheme.typography.bodyMedium,
                                     textAlign = TextAlign.Start,
                                 )
                             },
@@ -306,8 +305,7 @@ fun SnapshotsScreen() {
                     Column(modifier = Modifier.fillMaxWidth().padding(start = 15.dp, end = 15.dp)) {
                         Text(
                             text = localizedStrings.ExportAs,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontSize = 14.sp,
+                            style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
                         )
                         Spacer(Modifier.height(15.dp))
@@ -389,8 +387,6 @@ fun SnapshotsScreen() {
                             localizedStrings.SnapshotsExportDescriptionAndroid
                         },
                     style = MaterialTheme.typography.titleSmall,
-                    fontSize = 14.sp,
-                    lineHeight = 20.sp,
                     textAlign = TextAlign.Start,
                     modifier = Modifier.padding(start = 15.dp, end = 15.dp),
                 )

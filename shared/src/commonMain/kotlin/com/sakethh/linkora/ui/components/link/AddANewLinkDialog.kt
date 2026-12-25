@@ -107,7 +107,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.di.DependencyContainer
@@ -414,15 +413,13 @@ private fun TopPartOfAddANewLinkDialogBox(
 
                     else -> localizedStrings.AddANewLinkIn.replaceActual(currentFolder.name)
                 },
-            style = MaterialTheme.typography.titleMedium,
-            fontSize = 22.sp,
+            style = MaterialTheme.typography.titleLarge,
             modifier =
                 Modifier.padding(
                     start = 20.dp,
                     top = 30.dp,
                     end = 20.dp,
                 ),
-            lineHeight = 28.sp,
         )
 
         OutlinedTextField(
@@ -439,11 +436,10 @@ private fun TopPartOfAddANewLinkDialogBox(
                 Text(
                     text = localizedStrings.LinkAddress,
                     color = AlertDialogDefaults.textContentColor,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 12.sp,
+                    style = MaterialTheme.typography.labelMedium,
                 )
             },
-            textStyle = MaterialTheme.typography.titleSmall,
+            textStyle = MaterialTheme.typography.bodyLarge,
             singleLine = true,
             shape = RoundedCornerShape(5.dp),
             value = linkTextFieldValue.value,
@@ -467,11 +463,10 @@ private fun TopPartOfAddANewLinkDialogBox(
                         Text(
                             text = localizedStrings.TitleForTheLink,
                             color = AlertDialogDefaults.textContentColor,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontSize = 12.sp,
+                            style = MaterialTheme.typography.labelMedium,
                         )
                     },
-                    textStyle = MaterialTheme.typography.titleSmall,
+                    textStyle = MaterialTheme.typography.bodyLarge,
                     singleLine = true,
                     value = titleTextFieldValue.value,
                     onValueChange = {
@@ -493,11 +488,10 @@ private fun TopPartOfAddANewLinkDialogBox(
                 Text(
                     text = localizedStrings.NoteForSavingTheLink,
                     color = AlertDialogDefaults.textContentColor,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 12.sp,
+                    style = MaterialTheme.typography.labelMedium,
                 )
             },
-            textStyle = MaterialTheme.typography.titleSmall,
+            textStyle = MaterialTheme.typography.bodyLarge,
             singleLine = true,
             value = noteTextFieldValue.value,
             onValueChange = {
@@ -517,19 +511,17 @@ private fun TopPartOfAddANewLinkDialogBox(
                 Text(
                     text = localizedStrings.ImageURLForLinkLabel,
                     color = AlertDialogDefaults.textContentColor,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 12.sp,
+                    style = MaterialTheme.typography.labelMedium,
                 )
             },
             supportingText = {
                 Text(
                     text = localizedStrings.ImageURLForLinkDesc,
                     color = AlertDialogDefaults.textContentColor,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 12.sp,
+                    style = MaterialTheme.typography.bodySmall,
                 )
             },
-            textStyle = MaterialTheme.typography.titleSmall,
+            textStyle = MaterialTheme.typography.bodyLarge,
             singleLine = true,
             value = imgUrlTextFieldValue.value,
             onValueChange = {
@@ -592,8 +584,7 @@ private fun TopPartOfAddANewLinkDialogBox(
                     )
                     Text(
                         text = localizedStrings.ForceAutoDetectTitle,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.bodyLarge,
                     )
                 }
             }
@@ -633,8 +624,7 @@ private fun TopPartOfAddANewLinkDialogBox(
                 )
                 Text(
                     text = localizedStrings.ForceSaveWithoutRetrievingMetadata,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 16.sp,
+                    style = MaterialTheme.typography.bodyLarge,
                 )
             }
         }
@@ -856,8 +846,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
             Text(
                 text = localizedStrings.AttachTags,
                 color = MaterialTheme.colorScheme.secondary,
-                style = MaterialTheme.typography.titleSmall,
-                fontSize = 18.sp,
+                style = MaterialTheme.typography.titleMedium,
             )
         }
 
@@ -933,8 +922,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
                     Text(
                         text = localizedStrings.AddIn,
                         color = MaterialTheme.colorScheme.secondary,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 18.sp,
+                        style = MaterialTheme.typography.titleMedium,
                     )
                 }
                 if (showLastSavedFolderSuggestion && lastSavedFolder != null) {
@@ -943,9 +931,8 @@ private fun BottomPartOfAddANewLinkDialogBox(
                     )
                     Text(
                         text = localizedStrings.LastSavedInLabel,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.secondary,
-                        fontSize = 15.sp,
                         modifier = Modifier.padding(start = 10.dp, top = 5.dp),
                     )
                     Button(
@@ -975,8 +962,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
                             Spacer(Modifier.width(5.dp))
                             Text(
                                 text = lastSavedFolder?.name ?: "This should not be shown",
-                                style = MaterialTheme.typography.titleSmall,
-                                fontSize = 16.sp,
+                                style = MaterialTheme.typography.labelLarge,
                             )
                         }
                     }
@@ -1007,8 +993,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
                 ) {
                     Text(
                         text = selectedFolderForSavingTheLink.value.name,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 18.sp,
+                        style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.fillMaxWidth(),
@@ -1170,8 +1155,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
                     Spacer(Modifier.width(5.dp))
                     Text(
                         text = localizedStrings.CreateANewFolder,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontSize = 16.sp,
+                        style = MaterialTheme.typography.labelLarge,
                     )
                 }
             }
@@ -1206,8 +1190,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
         ) {
             Text(
                 text = localizedStrings.Cancel,
-                style = MaterialTheme.typography.titleSmall,
-                fontSize = 16.sp,
+                style = MaterialTheme.typography.labelLarge,
             )
         }
 
@@ -1228,8 +1211,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
         ) {
             Text(
                 text = localizedStrings.Save,
-                style = MaterialTheme.typography.titleSmall,
-                fontSize = 16.sp,
+                style = MaterialTheme.typography.labelLargeEmphasized,
             )
         }
     }
@@ -1252,8 +1234,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
                 topBar = {
                     Text(
                         text = localizedStrings.SearchForFolders,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontSize = 24.sp,
+                        style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.fillMaxWidth().padding(15.dp),
                     )
@@ -1266,7 +1247,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
                         leadingIcon = {
                             Icon(imageVector = Icons.Default.Search, contentDescription = null)
                         },
-                        textStyle = MaterialTheme.typography.titleSmall,
+                        textStyle = MaterialTheme.typography.bodyLarge,
                         value = foldersSearchQuery,
                         onValueChange = {
                             performAction(AddANewLinkDialogBoxAction.UpdateFoldersSearchQuery(it))
@@ -1275,13 +1256,13 @@ private fun BottomPartOfAddANewLinkDialogBox(
                         label = {
                             Text(
                                 text = localizedStrings.FolderName,
-                                style = MaterialTheme.typography.titleSmall,
+                                style = MaterialTheme.typography.bodyMedium,
                             )
                         },
                         placeholder = {
                             Text(
                                 text = localizedStrings.SearchForFolders,
-                                style = MaterialTheme.typography.titleSmall,
+                                style = MaterialTheme.typography.bodyLarge,
                             )
                         },
                         modifier =
@@ -1382,8 +1363,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
                                     e.printStackTrace()
                                     ""
                                 },
-                            style = MaterialTheme.typography.titleMedium,
-                            fontSize = 24.sp,
+                            style = MaterialTheme.typography.headlineSmall,
                             modifier = Modifier.padding(start = 15.dp, bottom = 5.dp),
                         )
                         LazyRow(
@@ -1400,7 +1380,6 @@ private fun BottomPartOfAddANewLinkDialogBox(
                                 Text(
                                     text = "/",
                                     style = MaterialTheme.typography.titleMedium,
-                                    fontSize = 16.sp,
                                 )
                             }
                             itemsIndexed(
@@ -1413,7 +1392,6 @@ private fun BottomPartOfAddANewLinkDialogBox(
                                 Text(
                                     text = subFolder.name,
                                     style = MaterialTheme.typography.titleMedium,
-                                    fontSize = 16.sp,
                                     modifier =
                                         Modifier.pointerHoverIcon(icon = PointerIcon.Hand)
                                             .clickable {
@@ -1506,9 +1484,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
                         Text(
                             text = localizedStrings.ThisFolderHasNoSubfolders,
                             color = MaterialTheme.colorScheme.onSurface,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontSize = 24.sp,
-                            lineHeight = 36.sp,
+                            style = MaterialTheme.typography.headlineSmall,
                             textAlign = TextAlign.Start,
                             modifier = Modifier.fillMaxSize().padding(15.dp),
                         )
@@ -1535,8 +1511,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
                                 Spacer(Modifier.width(5.dp))
                                 Text(
                                     text = localizedStrings.CreateANewFolder,
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontSize = 16.sp,
+                                    style = MaterialTheme.typography.labelLarge,
                                 )
                             }
                         }
@@ -1557,7 +1532,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
                         ) {
                             Text(
                                 text = localizedStrings.SaveInThisFolder,
-                                style = MaterialTheme.typography.titleSmall,
+                                style = MaterialTheme.typography.labelLargeEmphasized,
                             )
                         }
                     }
@@ -1589,8 +1564,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
                                 Spacer(Modifier.width(5.dp))
                                 Text(
                                     text = localizedStrings.CreateANewFolder,
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontSize = 16.sp,
+                                    style = MaterialTheme.typography.labelLarge,
                                 )
                             }
                         }
@@ -1639,6 +1613,7 @@ private fun BottomPartOfAddANewLinkDialogBox(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun FolderSelectorComponent(
     onItemClick: () -> Unit,
@@ -1698,9 +1673,10 @@ private fun FolderSelectorComponent(
                         } else {
                             LocalContentColor.current
                         },
-                    style = MaterialTheme.typography.titleSmall,
-                    fontSize = 16.sp,
-                    lineHeight = 20.sp,
+                    style =
+                        if (isCurrentFolderSelected.value)
+                            MaterialTheme.typography.bodyLargeEmphasized
+                        else MaterialTheme.typography.bodyLarge,
                     maxLines = 1,
                     modifier =
                         Modifier.padding(
