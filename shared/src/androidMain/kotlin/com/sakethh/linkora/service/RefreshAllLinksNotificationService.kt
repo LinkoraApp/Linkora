@@ -8,7 +8,7 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import com.sakethh.linkora.di.DependencyContainer
 import com.sakethh.linkora.shared.R
-import com.sakethh.linkora.ui.screens.settings.section.data.DataSettingsScreenVM
+import com.sakethh.linkora.ui.screens.settings.section.data.RefreshLinksStateObservable
 import com.sakethh.linkora.utils.replaceActual
 import com.sakethh.linkora.worker.RefreshAllLinksWorker
 
@@ -35,19 +35,20 @@ class RefreshAllLinksNotificationService(
         get() = DependencyContainer.localizationRepo.localizedStrings.value
 
     fun showNotification() {
+        val currentState = RefreshLinksStateObservable.getCurrentState()
         val notification =
             NotificationCompat.Builder(context, "1")
                 .setSmallIcon(R.drawable.notification_icon)
                 .setContentTitle(localizedStrings.RefreshingLinks)
                 .setContentText(
                     localizedStrings.NoOfLinksRefreshed.replaceActual(
-                        DataSettingsScreenVM.refreshLinksState.value.currentIteration.toString(),
-                        DataSettingsScreenVM.refreshLinksState.value.total.toString(),
+                        currentState.currentIteration.toString(),
+                        currentState.total.toString(),
                     ),
                 )
                 .setProgress(
-                    DataSettingsScreenVM.refreshLinksState.value.total,
-                    DataSettingsScreenVM.refreshLinksState.value.currentIteration,
+                    currentState.total,
+                    currentState.currentIteration,
                     false,
                 )
                 .setPriority(NotificationCompat.PRIORITY_LOW)

@@ -61,6 +61,7 @@ import com.sakethh.linkora.ui.screens.settings.common.composables.SettingCompone
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingsSectionScaffold
 import com.sakethh.linkora.ui.screens.settings.section.data.DataSettingsScreenVM
 import com.sakethh.linkora.ui.screens.settings.section.data.ExportLocationType
+import com.sakethh.linkora.ui.screens.settings.section.data.OnGoingWebCaptureStateObservable
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.addEdgeToEdgeScaffoldPadding
 import com.sakethh.linkora.utils.highlightOnFocused
@@ -94,6 +95,11 @@ fun WebPageCaptureScreen() {
     val webCaptureState by
         dataSettingsScreenVM.webCaptureAllLinksState.collectAsStateWithLifecycle()
     val localizedStrings = LocalizedStrings.current
+    val onGoingWebCaptureState by
+        OnGoingWebCaptureStateObservable.getStateAsFlow()
+            .collectAsStateWithLifecycle(
+                OnGoingWebCaptureStateObservable.getCurrentState(),
+            )
     SettingsSectionScaffold(
         topAppBarText = Navigation.Settings.Data.WebPageCapturesScreen.toString(),
     ) { paddingValues, topAppBarScrollBehaviour ->
@@ -587,13 +593,10 @@ fun WebPageCaptureScreen() {
                                         LinearProgressIndicator(
                                             modifier = Modifier.fillMaxWidth(0.85f),
                                             progress = {
-                                                val total =
-                                                    DataSettingsScreenVM.onGoingWebCaptureState
-                                                        .total
+                                                val total = onGoingWebCaptureState.total
                                                 if (total == 0) 0f
                                                 else
-                                                    DataSettingsScreenVM.onGoingWebCaptureState
-                                                        .currentIteration
+                                                    onGoingWebCaptureState.currentIteration
                                                         .toFloat() / total
                                             },
                                         )
@@ -613,11 +616,8 @@ fun WebPageCaptureScreen() {
                                     Text(
                                         text =
                                             localizedStrings.CapturedCount.replaceActual(
-                                                DataSettingsScreenVM.onGoingWebCaptureState
-                                                    .currentIteration
-                                                    .toString(),
-                                                DataSettingsScreenVM.onGoingWebCaptureState.total
-                                                    .toString(),
+                                                onGoingWebCaptureState.currentIteration.toString(),
+                                                onGoingWebCaptureState.total.toString(),
                                             ),
                                         style = MaterialTheme.typography.titleSmall,
                                     )

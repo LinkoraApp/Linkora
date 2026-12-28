@@ -7,9 +7,9 @@ import com.sakethh.linkora.domain.ExportFileType
 import com.sakethh.linkora.domain.repository.local.LocalLinksRepo
 import com.sakethh.linkora.domain.repository.local.WebCaptureRepo
 import com.sakethh.linkora.platform.PlatformIODispatcher
-import com.sakethh.linkora.ui.screens.settings.section.data.DataSettingsScreenVM
 import com.sakethh.linkora.ui.screens.settings.section.data.ExportLocationType
 import com.sakethh.linkora.ui.screens.settings.section.data.OnGoingWebCaptureState
+import com.sakethh.linkora.ui.screens.settings.section.data.OnGoingWebCaptureStateObservable
 import com.sakethh.linkora.utils.getOrCreateFolderUuid
 import getFileNameWithTimestamp
 import java.io.File
@@ -31,12 +31,7 @@ object AllLinksWebCaptureService {
 
     fun cancel() {
         captureJob?.cancel()
-        DataSettingsScreenVM.onGoingWebCaptureState =
-            OnGoingWebCaptureState(
-                isInProgress = false,
-                currentIteration = 0,
-                total = 0,
-            )
+        OnGoingWebCaptureStateObservable.resetState()
     }
 
     fun captureAllWebPages(
@@ -79,14 +74,13 @@ object AllLinksWebCaptureService {
                         .split(",")
                         .map { it.trim() }
                         .filter { it.isNotBlank() }
-
-                DataSettingsScreenVM.onGoingWebCaptureState =
+                OnGoingWebCaptureStateObservable.updateState {
                     OnGoingWebCaptureState(
                         isInProgress = true,
                         currentIteration = 0,
                         total = allLinks.size,
                     )
-
+                }
                 var processedCount = 0
                 val baseCaptureDir = File(preferences.webCapturesLocation)
 
@@ -147,20 +141,16 @@ object AllLinksWebCaptureService {
                     .catch { it.printStackTrace() }
                     .collect {
                         processedCount++
-                        DataSettingsScreenVM.onGoingWebCaptureState =
-                            DataSettingsScreenVM.onGoingWebCaptureState.copy(
+                        OnGoingWebCaptureStateObservable.updateState {
+                            it.copy(
                                 currentIteration = processedCount,
                             )
+                        }
                     }
             }
 
         captureJob?.invokeOnCompletion {
-            DataSettingsScreenVM.onGoingWebCaptureState =
-                OnGoingWebCaptureState(
-                    isInProgress = false,
-                    currentIteration = 0,
-                    total = 0,
-                )
+            OnGoingWebCaptureStateObservable.resetState()
             captureJob = null
         }
     }

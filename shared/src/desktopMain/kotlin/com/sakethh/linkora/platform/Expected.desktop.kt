@@ -4,7 +4,6 @@ import AndroidDesktopWebCapture
 import LocalizedStrings
 import RefreshAllLinksService
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.snapshotFlow
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.sakethh.linkora.AllLinksWebCaptureService
 import com.sakethh.linkora.KaptureOptions
@@ -21,7 +20,7 @@ import com.sakethh.linkora.domain.repository.local.RefreshLinksRepo
 import com.sakethh.linkora.domain.repository.local.WebCaptureRepo
 import com.sakethh.linkora.linkoraSpecificFolder
 import com.sakethh.linkora.model.WebCaptureRequest
-import com.sakethh.linkora.ui.screens.settings.section.data.DataSettingsScreenVM
+import com.sakethh.linkora.ui.screens.settings.section.data.OnGoingWebCaptureStateObservable
 import com.sakethh.linkora.ui.utils.linkoraLog
 import com.sakethh.linkora.utils.Constants
 import io.ktor.client.HttpClient
@@ -151,9 +150,7 @@ actual class NativeUtils {
         actual fun isWebCaptureWorkerEnqueued(): Flow<Boolean?> =
             combine(
                     WebCaptureService.isProcessing,
-                    snapshotFlow {
-                        DataSettingsScreenVM.onGoingWebCaptureState
-                    },
+                    OnGoingWebCaptureStateObservable.getStateAsFlow(),
                 ) { b1, b2 ->
                     b1 || b2.isInProgress
                 }

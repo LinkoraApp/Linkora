@@ -16,9 +16,8 @@ import com.sakethh.linkora.domain.ExportFileType
 import com.sakethh.linkora.domain.model.CaptureTrack
 import com.sakethh.linkora.service.WebCaptureNotificationService
 import com.sakethh.linkora.shared.R
-import com.sakethh.linkora.ui.screens.settings.section.data.DataSettingsScreenVM
 import com.sakethh.linkora.ui.screens.settings.section.data.ExportLocationType
-import com.sakethh.linkora.ui.screens.settings.section.data.OnGoingWebCaptureState
+import com.sakethh.linkora.ui.screens.settings.section.data.OnGoingWebCaptureStateObservable
 import com.sakethh.linkora.ui.utils.linkoraLog
 import com.sakethh.linkora.utils.createPOSIXOwnedFile
 import com.sakethh.linkora.utils.getDefaultFolder
@@ -52,12 +51,7 @@ class AllLinksWebCaptureWorker(
                             .allLinksWebCaptureWorkerTag,
                     ),
                 )
-            DataSettingsScreenVM.onGoingWebCaptureState =
-                OnGoingWebCaptureState(
-                    isInProgress = false,
-                    currentIteration = 0,
-                    total = 0,
-                )
+            OnGoingWebCaptureStateObservable.resetState()
         }
     }
 
@@ -119,13 +113,13 @@ class AllLinksWebCaptureWorker(
                     .split(",")
                     .map { it.trim() }
                     .filter { it.isNotBlank() }
-
-            DataSettingsScreenVM.onGoingWebCaptureState =
-                OnGoingWebCaptureState(
+            OnGoingWebCaptureStateObservable.updateState {
+                it.copy(
                     isInProgress = true,
                     currentIteration = 0,
                     total = linksToCapture.size,
                 )
+            }
 
             if (linksToCapture.isEmpty()) return@coroutineScope Result.success()
 
@@ -234,10 +228,11 @@ class AllLinksWebCaptureWorker(
                 }
                 .collect {
                     processedCount++
-                    DataSettingsScreenVM.onGoingWebCaptureState =
-                        DataSettingsScreenVM.onGoingWebCaptureState.copy(
+                    OnGoingWebCaptureStateObservable.updateState {
+                        it.copy(
                             currentIteration = processedCount,
                         )
+                    }
                     webCaptureNotificationService.showNotification()
                     linkoraLog("processedWebpagesCount = $processedCount")
                 }
@@ -251,12 +246,7 @@ class AllLinksWebCaptureWorker(
     }
 
     private fun cleanup() {
-        DataSettingsScreenVM.onGoingWebCaptureState =
-            OnGoingWebCaptureState(
-                isInProgress = false,
-                currentIteration = 0,
-                total = 0,
-            )
+        OnGoingWebCaptureStateObservable.resetState()
         webCaptureNotificationService.clearNotifications()
     }
 }

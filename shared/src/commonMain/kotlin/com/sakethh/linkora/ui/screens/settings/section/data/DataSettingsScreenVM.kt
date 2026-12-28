@@ -1,10 +1,6 @@
 package com.sakethh.linkora.ui.screens.settings.section.data
 
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.viewModelScope
 import com.sakethh.linkora.data.local.WebCaptureDatabaseManager
 import com.sakethh.linkora.domain.AppPreferences
@@ -81,9 +77,7 @@ class DataSettingsScreenVM(
 
     val refreshAllLinksState =
         combine(
-                snapshotFlow {
-                    refreshLinksState.value
-                },
+                RefreshLinksStateObservable.getStateAsFlow(),
                 nativeUtils.isAnyRefreshingEnqueued(),
             ) { onGoingRefreshLinksState, enqueued ->
                 when {
@@ -97,9 +91,7 @@ class DataSettingsScreenVM(
     // i dont think i can come up with a better name than this
     val webCaptureAllLinksState =
         combine(
-                snapshotFlow {
-                    onGoingWebCaptureState
-                },
+                OnGoingWebCaptureStateObservable.getStateAsFlow(),
                 webCapture.isWebCaptureWorkerEnqueued(),
             ) { onGoingWebCaptureState, enqueued ->
                 when {
@@ -288,25 +280,6 @@ class DataSettingsScreenVM(
                 AppVM.pauseSnapshots = false
                 onCompletion()
             }
-    }
-
-    companion object {
-        val refreshLinksState =
-            mutableStateOf(
-                RefreshLinksState(
-                    isInRefreshingState = false,
-                    currentIteration = 0,
-                    total = 0,
-                ),
-            )
-        var onGoingWebCaptureState by
-            mutableStateOf(
-                OnGoingWebCaptureState(
-                    currentIteration = 0,
-                    isInProgress = false,
-                    total = 0,
-                ),
-            )
     }
 
     fun refreshAllLinks() {

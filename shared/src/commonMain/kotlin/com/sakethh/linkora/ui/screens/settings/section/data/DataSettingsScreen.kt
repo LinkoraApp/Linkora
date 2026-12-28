@@ -173,6 +173,14 @@ fun DataSettingsScreen() {
     val refreshAllLinksState by
         dataSettingsScreenVM.refreshAllLinksState.collectAsStateWithLifecycle()
     val isOnTV = Platform.Android.onTV()
+
+    // this and everything with direct external reference will not be in existence
+    // once i refactor all screens in this codebase into state-hoisted ones
+    val refreshLinksState by
+        RefreshLinksStateObservable.getStateAsFlow()
+            .collectAsStateWithLifecycle(
+                RefreshLinksStateObservable.getCurrentState(),
+            )
     SettingsSectionScaffold(
         topAppBarText = localizedStrings.Data,
     ) { paddingValues, topAppBarScrollBehaviour ->
@@ -778,10 +786,8 @@ fun DataSettingsScreen() {
                                     LinearProgressIndicator(
                                         modifier = Modifier.fillMaxWidth(0.85f),
                                         progress = {
-                                            DataSettingsScreenVM.refreshLinksState.value
-                                                .currentIteration
-                                                .toFloat() /
-                                                DataSettingsScreenVM.refreshLinksState.value.total
+                                            refreshLinksState.currentIteration.toFloat() /
+                                                refreshLinksState.total
                                         },
                                     )
                                     IconButton(
@@ -800,11 +806,8 @@ fun DataSettingsScreen() {
                                 Text(
                                     text =
                                         localizedStrings.NoOfLinksRefreshed.replaceActual(
-                                            DataSettingsScreenVM.refreshLinksState.value
-                                                .currentIteration
-                                                .toString(),
-                                            DataSettingsScreenVM.refreshLinksState.value.total
-                                                .toString(),
+                                            refreshLinksState.currentIteration.toString(),
+                                            refreshLinksState.total.toString(),
                                         ),
                                     style = MaterialTheme.typography.bodyMedium,
                                     modifier = Modifier.padding(start = 15.dp, end = 15.dp),

@@ -12,8 +12,7 @@ import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.model.RefreshLink
 import com.sakethh.linkora.service.RefreshAllLinksNotificationService
 import com.sakethh.linkora.shared.R
-import com.sakethh.linkora.ui.screens.settings.section.data.DataSettingsScreenVM
-import com.sakethh.linkora.ui.screens.settings.section.data.RefreshLinksState
+import com.sakethh.linkora.ui.screens.settings.section.data.RefreshLinksStateObservable
 import com.sakethh.linkora.ui.utils.linkoraLog
 import java.util.UUID
 import kotlinx.coroutines.Job
@@ -40,12 +39,7 @@ class RefreshAllLinksWorker(
         ) {
             WorkManager.getInstance(appContext)
                 .cancelWorkById(UUID.fromString(refreshLinksWorkerTag))
-            DataSettingsScreenVM.refreshLinksState.value =
-                RefreshLinksState(
-                    isInRefreshingState = false,
-                    currentIteration = 0,
-                    total = 0,
-                )
+            RefreshLinksStateObservable.resetState()
             linkoraLog("cancelLinksRefreshing")
         }
 
@@ -99,10 +93,11 @@ class RefreshAllLinksWorker(
                             refreshedLinkId,
                         ),
                     )
-                DataSettingsScreenVM.refreshLinksState.value =
-                    DataSettingsScreenVM.refreshLinksState.value.copy(
+                RefreshLinksStateObservable.updateState {
+                    it.copy(
                         currentIteration = processedLinksCount.toInt(),
                     )
+                }
                 refreshAllLinksNotificationService.showNotification()
                 linkoraLog("processedLinksCount = $processedLinksCount")
             }
@@ -115,12 +110,13 @@ class RefreshAllLinksWorker(
 
         return@coroutineScope try {
             val allLinks = DependencyContainer.localLinksRepo.getAllLinks()
-            DataSettingsScreenVM.refreshLinksState.value =
-                DataSettingsScreenVM.refreshLinksState.value.copy(
+            RefreshLinksStateObservable.updateState {
+                it.copy(
                     isInRefreshingState = true,
                     currentIteration = 0,
                     total = allLinks.size,
                 )
+            }
             val processedLinkIds = DependencyContainer.refreshLinksRepo.getProcessedLinkIds()
 
             val linksToBeRefreshed = allLinks.filter {
@@ -175,11 +171,7 @@ class RefreshAllLinksWorker(
             applicationContext,
             refreshLinksWorkerTag = preferences.refreshLinksWorkerTag,
         )
-        DataSettingsScreenVM.refreshLinksState.value =
-            DataSettingsScreenVM.refreshLinksState.value.copy(
-                isInRefreshingState = false,
-                currentIteration = 0,
-            )
+        RefreshLinksStateObservable.resetState()
         refreshAllLinksNotificationService.clearNotifications()
         linkoraLog("refreshAllLinksNotificationService.clearNotifications")
         linksProcessedChannel?.close()

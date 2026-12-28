@@ -8,7 +8,7 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import com.sakethh.linkora.di.DependencyContainer
 import com.sakethh.linkora.shared.R
-import com.sakethh.linkora.ui.screens.settings.section.data.DataSettingsScreenVM
+import com.sakethh.linkora.ui.screens.settings.section.data.OnGoingWebCaptureStateObservable
 import com.sakethh.linkora.utils.replaceActual
 import com.sakethh.linkora.worker.AllLinksWebCaptureWorker
 
@@ -34,7 +34,7 @@ class WebCaptureNotificationService(
     private val localizedStrings = DependencyContainer.localizationRepo.localizedStrings
 
     fun showNotification() {
-        val webCaptureState = DataSettingsScreenVM.onGoingWebCaptureState
+        val webCaptureState = OnGoingWebCaptureStateObservable.getCurrentState()
         val notification =
             NotificationCompat.Builder(context, "1")
                 .setSmallIcon(R.drawable.notification_icon)

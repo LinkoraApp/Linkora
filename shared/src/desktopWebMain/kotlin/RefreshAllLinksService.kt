@@ -3,8 +3,7 @@ import com.sakethh.linkora.domain.onFailure
 import com.sakethh.linkora.domain.onSuccess
 import com.sakethh.linkora.domain.repository.local.LocalLinksRepo
 import com.sakethh.linkora.platform.PlatformIODispatcher
-import com.sakethh.linkora.ui.screens.settings.section.data.DataSettingsScreenVM
-import com.sakethh.linkora.ui.screens.settings.section.data.RefreshLinksState
+import com.sakethh.linkora.ui.screens.settings.section.data.RefreshLinksStateObservable
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.asFlow
@@ -17,12 +16,7 @@ object RefreshAllLinksService {
 
     fun cancel() {
         linksRefreshJob?.cancel()
-        DataSettingsScreenVM.refreshLinksState.value =
-            RefreshLinksState(
-                isInRefreshingState = false,
-                currentIteration = 0,
-                total = 0,
-            )
+        RefreshLinksStateObservable.resetState()
     }
 
     fun invoke(localLinksRepo: LocalLinksRepo) {
@@ -31,13 +25,13 @@ object RefreshAllLinksService {
         linksRefreshJob =
             CoroutineScope(PlatformIODispatcher).launch {
                 localLinksRepo.getAllLinks().let { allLinks ->
-                    DataSettingsScreenVM.refreshLinksState.value =
-                        DataSettingsScreenVM.refreshLinksState.value.copy(
+                    RefreshLinksStateObservable.updateState {
+                        it.copy(
                             isInRefreshingState = true,
                             currentIteration = 0,
                             total = allLinks.size,
                         )
-
+                    }
                     var processedCount = 0
 
                     allLinks
@@ -53,10 +47,11 @@ object RefreshAllLinksService {
                         .collect { result ->
                             result.onSuccess {
                                 processedCount++
-                                DataSettingsScreenVM.refreshLinksState.value =
-                                    DataSettingsScreenVM.refreshLinksState.value.copy(
+                                RefreshLinksStateObservable.updateState {
+                                    it.copy(
                                         currentIteration = processedCount,
                                     )
+                                }
                             }
                             result.onFailure {
                                 processedCount++
@@ -66,11 +61,7 @@ object RefreshAllLinksService {
             }
 
         linksRefreshJob?.invokeOnCompletion {
-            DataSettingsScreenVM.refreshLinksState.value =
-                DataSettingsScreenVM.refreshLinksState.value.copy(
-                    isInRefreshingState = false,
-                    currentIteration = 0,
-                )
+            RefreshLinksStateObservable.resetState()
         }
     }
 }
