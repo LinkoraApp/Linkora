@@ -61,19 +61,19 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.di.linkoraViewModel
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.Platform
-import com.sakethh.linkora.domain.model.settings.SettingComponentParam
+import com.sakethh.linkora.ui.screens.settings.SettingComponentParam
 import com.sakethh.linkora.ui.LocalNavController
 import com.sakethh.linkora.ui.LocalPlatform
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.HorizontalInfoCard
-import com.sakethh.linkora.ui.domain.AppIconCode
-import com.sakethh.linkora.ui.domain.Font
+import com.sakethh.linkora.ui.config.AppIconCode
+import com.sakethh.linkora.ui.theme.Font
 import com.sakethh.linkora.ui.screens.settings.SettingsScreenViewModel
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingComponent
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingsSectionScaffold
 import com.sakethh.linkora.ui.utils.pressScaleEffect
-import com.sakethh.linkora.utils.addEdgeToEdgeScaffoldPadding
-import com.sakethh.linkora.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.addEdgeToEdgeScaffoldPadding
+import com.sakethh.linkora.ui.utils.highlightOnFocused
 import com.sakethh.linkora.utils.initialRoutePairs
 import com.sakethh.linkora.utils.toInitialRoutePair
 import kotlinx.collections.immutable.PersistentList
@@ -103,9 +103,9 @@ fun GeneralSettingsScreen() {
             )
         }
     val isLinkoraTopAppBarEnabled by
-    rememberSaveable(preferences.useLinkoraTopDecoratorOnDesktop) {
-        mutableStateOf(preferences.useLinkoraTopDecoratorOnDesktop)
-    }
+        rememberSaveable(preferences.useLinkoraTopDecoratorOnDesktop) {
+            mutableStateOf(preferences.useLinkoraTopDecoratorOnDesktop)
+        }
     var tempSelectedAppIcon by rememberSaveable {
         mutableStateOf(preferences.selectedAppIcon)
     }
@@ -184,10 +184,10 @@ fun GeneralSettingsScreen() {
                 Column(
                     modifier =
                         Modifier.padding(
-                            start = 25.dp,
-                            end = 25.dp,
-                            bottom = 15.dp,
-                        )
+                                start = 25.dp,
+                                end = 25.dp,
+                                bottom = 15.dp,
+                            )
                             .fillMaxWidth(),
                 ) {
                     Text(text = "Font Scale", style = MaterialTheme.typography.titleMedium)
@@ -405,9 +405,9 @@ fun GeneralSettingsScreen() {
     }
     if (showInitialNavigationChangerDialogBox) {
         var selectedRoute by
-        rememberSerializable(preferences.initialRouteId) {
-            mutableStateOf(preferences.initialRouteId.toInitialRoutePair(localizedStrings))
-        }
+            rememberSerializable(preferences.initialRouteId) {
+                mutableStateOf(preferences.initialRouteId.toInitialRoutePair(localizedStrings))
+            }
 
         SwitchDialogBox(
             title = localizedStrings.SelectTheInitialScreen,

@@ -1,33 +1,39 @@
 package com.sakethh.linkora.domain.repository.remote
 
+import com.sakethh.linkora.data.remote.dto.server.IDBasedDTO
+import com.sakethh.linkora.data.remote.dto.server.NewItemResponseDTO
+import com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse
+import com.sakethh.linkora.data.remote.dto.server.panel.AddANewPanelDTO
+import com.sakethh.linkora.data.remote.dto.server.panel.AddANewPanelFolderDTO
+import com.sakethh.linkora.data.remote.dto.server.panel.DeleteAFolderFromAPanelDTO
+import com.sakethh.linkora.data.remote.dto.server.panel.UpdatePanelNameDTO
 import com.sakethh.linkora.domain.Result
-import com.sakethh.linkora.domain.dto.server.IDBasedDTO
-import com.sakethh.linkora.domain.dto.server.NewItemResponseDTO
-import com.sakethh.linkora.domain.dto.server.TimeStampBasedResponse
-import com.sakethh.linkora.domain.dto.server.panel.AddANewPanelDTO
-import com.sakethh.linkora.domain.dto.server.panel.AddANewPanelFolderDTO
-import com.sakethh.linkora.domain.dto.server.panel.DeleteAFolderFromAPanelDTO
-import com.sakethh.linkora.domain.dto.server.panel.UpdatePanelNameDTO
 import kotlinx.coroutines.flow.Flow
 
 interface RemotePanelsRepo {
-    suspend fun addANewPanel(addANewPanelDTO: AddANewPanelDTO): Flow<Result<NewItemResponseDTO>>
+    suspend fun addANewPanel(
+        addANewPanelDTO: com.sakethh.linkora.data.remote.dto.server.panel.AddANewPanelDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.NewItemResponseDTO>>
 
     suspend fun addANewFolderInAPanel(
-        addANewPanelFolderDTO: AddANewPanelFolderDTO,
-    ): Flow<Result<NewItemResponseDTO>>
+        addANewPanelFolderDTO:
+            com.sakethh.linkora.data.remote.dto.server.panel.AddANewPanelFolderDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.NewItemResponseDTO>>
 
-    suspend fun deleteAPanel(idBasedDTO: IDBasedDTO): Flow<Result<TimeStampBasedResponse>>
+    suspend fun deleteAPanel(
+        idBasedDTO: com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>>
 
     suspend fun updateAPanelName(
-        updatePanelNameDTO: UpdatePanelNameDTO,
-    ): Flow<Result<TimeStampBasedResponse>>
+        updatePanelNameDTO: com.sakethh.linkora.data.remote.dto.server.panel.UpdatePanelNameDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>>
 
     suspend fun deleteAFolderFromAllPanels(
-        idBasedDTO: IDBasedDTO,
-    ): Flow<Result<TimeStampBasedResponse>>
+        idBasedDTO: com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>>
 
     suspend fun deleteAFolderFromAPanel(
-        deleteAFolderFromAPanelDTO: DeleteAFolderFromAPanelDTO,
-    ): Flow<Result<TimeStampBasedResponse>>
+        deleteAFolderFromAPanelDTO:
+            com.sakethh.linkora.data.remote.dto.server.panel.DeleteAFolderFromAPanelDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>>
 }

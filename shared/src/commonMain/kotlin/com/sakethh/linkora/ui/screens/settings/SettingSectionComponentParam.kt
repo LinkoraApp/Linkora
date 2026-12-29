@@ -10,7 +10,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 @Stable
-data class SettingSectionComponentParam @OptIn(ExperimentalMaterial3ExpressiveApi::class) constructor(
+data class SettingSectionComponentParam
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+constructor(
     val onClick: () -> Unit,
     val sectionTitle: String,
     val sectionIcon: ImageVector,

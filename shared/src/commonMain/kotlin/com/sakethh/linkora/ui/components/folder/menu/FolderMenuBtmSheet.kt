@@ -40,8 +40,8 @@ import com.sakethh.linkora.domain.Platform
 import com.sakethh.linkora.ui.LocalPlatform
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.menu.IndividualMenuComponent
-import com.sakethh.linkora.utils.bottomNavPaddingAcrossPlatforms
-import com.sakethh.linkora.utils.fillMaxWidthWithPadding
+import com.sakethh.linkora.ui.utils.bottomNavPaddingAcrossPlatforms
+import com.sakethh.linkora.ui.utils.fillMaxWidthWithPadding
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)

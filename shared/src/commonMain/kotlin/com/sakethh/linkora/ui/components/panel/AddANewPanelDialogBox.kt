@@ -23,7 +23,7 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.utils.pressScaleEffect
-import com.sakethh.linkora.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.highlightOnFocused
 
 data class AddANewPanelParam(
     val isDialogBoxVisible: MutableState<Boolean>,

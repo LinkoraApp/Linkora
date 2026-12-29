@@ -21,7 +21,7 @@ import com.sakethh.linkora.ui.utils.UIEvent.pushUIEvent
 import com.sakethh.linkora.ui.utils.linkoraLog
 import com.sakethh.linkora.utils.Constants
 import com.sakethh.linkora.utils.getRemoteOnlyFailureMsg
-import com.sakethh.linkora.utils.pushSnackbarOnFailure
+import com.sakethh.linkora.ui.utils.pushSnackbarOnFailure
 import com.sakethh.linkora.utils.replaceActual
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job

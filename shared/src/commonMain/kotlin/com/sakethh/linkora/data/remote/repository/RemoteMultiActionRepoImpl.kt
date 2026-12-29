@@ -1,14 +1,14 @@
 package com.sakethh.linkora.data.remote.repository
 
+import com.sakethh.linkora.data.remote.dto.server.ArchiveMultipleItemsDTO
+import com.sakethh.linkora.data.remote.dto.server.CopyItemsDTO
+import com.sakethh.linkora.data.remote.dto.server.CopyItemsHTTPResponseDTO
+import com.sakethh.linkora.data.remote.dto.server.MarkItemsRegularDTO
+import com.sakethh.linkora.data.remote.dto.server.MoveItemsDTO
+import com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse
 import com.sakethh.linkora.domain.DeleteMultipleItemsDTO
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.SyncServerRoute
-import com.sakethh.linkora.domain.dto.server.ArchiveMultipleItemsDTO
-import com.sakethh.linkora.domain.dto.server.CopyItemsDTO
-import com.sakethh.linkora.domain.dto.server.CopyItemsHTTPResponseDTO
-import com.sakethh.linkora.domain.dto.server.MarkItemsRegularDTO
-import com.sakethh.linkora.domain.dto.server.MoveItemsDTO
-import com.sakethh.linkora.domain.dto.server.TimeStampBasedResponse
 import com.sakethh.linkora.domain.repository.remote.RemoteMultiActionRepo
 import com.sakethh.linkora.utils.postFlow
 import io.ktor.client.HttpClient
@@ -20,8 +20,8 @@ class RemoteMultiActionRepoImpl(
     private val authToken: suspend () -> String,
 ) : RemoteMultiActionRepo {
     override suspend fun archiveMultipleItems(
-        archiveMultipleItemsDTO: ArchiveMultipleItemsDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        archiveMultipleItemsDTO: com.sakethh.linkora.data.remote.dto.server.ArchiveMultipleItemsDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -32,7 +32,7 @@ class RemoteMultiActionRepoImpl(
 
     override suspend fun deleteMultipleItems(
         deleteMultipleItemsDTO: DeleteMultipleItemsDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -42,8 +42,8 @@ class RemoteMultiActionRepoImpl(
         )
 
     override suspend fun moveMultipleItems(
-        moveItemsDTO: MoveItemsDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        moveItemsDTO: com.sakethh.linkora.data.remote.dto.server.MoveItemsDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -53,8 +53,8 @@ class RemoteMultiActionRepoImpl(
         )
 
     override suspend fun copyMultipleItems(
-        copyItemsDTO: CopyItemsDTO,
-    ): Flow<Result<CopyItemsHTTPResponseDTO>> =
+        copyItemsDTO: com.sakethh.linkora.data.remote.dto.server.CopyItemsDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.CopyItemsHTTPResponseDTO>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -64,8 +64,8 @@ class RemoteMultiActionRepoImpl(
         )
 
     override suspend fun markItemsAsRegular(
-        markItemsRegularDTO: MarkItemsRegularDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        markItemsRegularDTO: com.sakethh.linkora.data.remote.dto.server.MarkItemsRegularDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,

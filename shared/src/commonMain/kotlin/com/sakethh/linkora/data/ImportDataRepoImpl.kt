@@ -4,10 +4,10 @@ import androidx.room3.Transactor
 import androidx.room3.immediateTransaction
 import com.fleeksoft.ksoup.Ksoup
 import com.fleeksoft.ksoup.nodes.Element
+import com.sakethh.linkora.data.export.JSONExportSchema
 import com.sakethh.linkora.domain.LinkType
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.model.Folder
-import com.sakethh.linkora.domain.model.JSONExportSchema
 import com.sakethh.linkora.domain.model.link.Link
 import com.sakethh.linkora.domain.model.panel.PanelFolder
 import com.sakethh.linkora.domain.model.tag.LinkTag

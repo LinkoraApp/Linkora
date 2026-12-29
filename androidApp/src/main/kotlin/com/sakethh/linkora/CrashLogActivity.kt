@@ -41,7 +41,7 @@ import com.sakethh.linkora.ui.theme.LinkoraTheme
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.AndroidConstants
 import com.sakethh.linkora.utils.Constants
-import com.sakethh.linkora.utils.addEdgeToEdgeScaffoldPadding
+import com.sakethh.linkora.ui.utils.addEdgeToEdgeScaffoldPadding
 import com.sakethh.linkora.utils.getAppColorScheme
 
 class CrashLogActivity : ComponentActivity() {

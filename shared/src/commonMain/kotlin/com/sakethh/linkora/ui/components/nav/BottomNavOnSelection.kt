@@ -53,8 +53,8 @@ import com.sakethh.linkora.ui.LocalNavController
 import com.sakethh.linkora.ui.LocalPlatform
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.menu.QuickActionItem
-import com.sakethh.linkora.ui.domain.AppAction
-import com.sakethh.linkora.ui.domain.TransferActionType
+import com.sakethh.linkora.ui.action.AppAction
+import com.sakethh.linkora.ui.config.TransferActionType
 import com.sakethh.linkora.ui.navigation.Navigation
 import com.sakethh.linkora.ui.screens.collections.CollectionsScreenVM
 import com.sakethh.linkora.ui.theme.PreviewTheme
@@ -62,9 +62,9 @@ import com.sakethh.linkora.ui.utils.UIEvent
 import com.sakethh.linkora.ui.utils.UIEvent.pushUIEvent
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.Constants
-import com.sakethh.linkora.utils.bottomNavPaddingAcrossPlatforms
+import com.sakethh.linkora.ui.utils.bottomNavPaddingAcrossPlatforms
 import com.sakethh.linkora.utils.defaultFolderIds
-import com.sakethh.linkora.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.highlightOnFocused
 import com.sakethh.linkora.utils.replaceActual
 
 @Composable

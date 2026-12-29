@@ -10,7 +10,6 @@ import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.LinkSaveConfig
 import com.sakethh.linkora.domain.LinkType
 import com.sakethh.linkora.domain.Result
-import com.sakethh.linkora.domain.dto.server.Correlation
 import com.sakethh.linkora.domain.model.link.Link
 import com.sakethh.linkora.domain.model.tag.LinkTag
 import com.sakethh.linkora.domain.model.tag.Tag
@@ -19,7 +18,7 @@ import com.sakethh.linkora.domain.repository.local.LocalLinksRepo
 import com.sakethh.linkora.domain.repository.local.PendingSyncQueueRepo
 import com.sakethh.linkora.domain.repository.local.PreferencesRepository
 import com.sakethh.linkora.domain.repository.remote.RemoteLinksRepo
-import com.sakethh.linkora.ui.domain.model.LinkTagsPair
+import com.sakethh.linkora.ui.model.LinkTagsPair
 import com.sakethh.linkora.utils.Constants
 import com.sakethh.linkora.utils.Sorting
 import com.sakethh.linkora.utils.canPushToServer
@@ -79,7 +78,7 @@ class LocalLinksRepoImplTest {
                 every { serverBaseUrl } returns "https://server.linkora.com"
                 every { serverSecurityToken } returns "mock-auth-token"
                 every { correlation } returns
-                    Correlation(
+                    com.sakethh.linkora.data.remote.dto.server.Correlation(
                         id = "test-correlation-id",
                         clientName = "test-client",
                     )

@@ -58,8 +58,8 @@ import com.sakethh.linkora.ui.screens.settings.common.composables.SettingsSectio
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.ui.utils.rememberDeserializableMutableObject
 import com.sakethh.linkora.utils.Constants
-import com.sakethh.linkora.utils.addEdgeToEdgeScaffoldPadding
-import com.sakethh.linkora.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.addEdgeToEdgeScaffoldPadding
+import com.sakethh.linkora.ui.utils.highlightOnFocused
 import com.sakethh.linkora.utils.inDoubleQuotes
 import com.sakethh.linkora.utils.replaceActual
 

@@ -6,7 +6,7 @@ import com.sakethh.linkora.domain.model.Folder
 import com.sakethh.linkora.domain.model.tag.Tag
 import com.sakethh.linkora.ui.LastSeenId
 import com.sakethh.linkora.ui.LastSeenString
-import com.sakethh.linkora.ui.domain.PaginationState
+import com.sakethh.linkora.ui.state.PaginationState
 import kotlinx.coroutines.flow.StateFlow
 
 @Stable

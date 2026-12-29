@@ -4,9 +4,9 @@ import androidx.room3.executeSQL
 import androidx.room3.immediateTransaction
 import androidx.room3.useWriterConnection
 import com.sakethh.linkora.data.local.LocalDatabase
+import com.sakethh.linkora.data.mapToResultFlow
 import com.sakethh.linkora.domain.LinkType
 import com.sakethh.linkora.domain.Result
-import com.sakethh.linkora.domain.mapToResultFlow
 import com.sakethh.linkora.domain.model.FlatChildFolderData
 import com.sakethh.linkora.domain.model.FlatSearchResult
 import com.sakethh.linkora.domain.model.Folder

@@ -1,5 +1,6 @@
 package com.sakethh.linkora.data.remote.repository.sync
 
+import com.sakethh.linkora.data.asFolderDTO
 import com.sakethh.linkora.data.local.dao.FoldersDao
 import com.sakethh.linkora.data.local.dao.LinksDao
 import com.sakethh.linkora.data.local.dao.TagsDao
@@ -7,28 +8,6 @@ import com.sakethh.linkora.domain.DeleteMultipleItemsDTO
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.Result.Loading
 import com.sakethh.linkora.domain.SyncServerRoute
-import com.sakethh.linkora.domain.asFolderDTO
-import com.sakethh.linkora.domain.dto.server.ArchiveMultipleItemsDTO
-import com.sakethh.linkora.domain.dto.server.CopyItemsDTO
-import com.sakethh.linkora.domain.dto.server.IDBasedDTO
-import com.sakethh.linkora.domain.dto.server.MarkItemsRegularDTO
-import com.sakethh.linkora.domain.dto.server.MoveItemsDTO
-import com.sakethh.linkora.domain.dto.server.TimeStampBasedResponse
-import com.sakethh.linkora.domain.dto.server.folder.AddFolderDTO
-import com.sakethh.linkora.domain.dto.server.folder.MarkSelectedFoldersAsRootDTO
-import com.sakethh.linkora.domain.dto.server.folder.UpdateFolderNameDTO
-import com.sakethh.linkora.domain.dto.server.folder.UpdateFolderNoteDTO
-import com.sakethh.linkora.domain.dto.server.link.AddLinkDTO
-import com.sakethh.linkora.domain.dto.server.link.DeleteDuplicateLinksDTO
-import com.sakethh.linkora.domain.dto.server.link.LinkDTO
-import com.sakethh.linkora.domain.dto.server.link.UpdateNoteOfALinkDTO
-import com.sakethh.linkora.domain.dto.server.link.UpdateTitleOfTheLinkDTO
-import com.sakethh.linkora.domain.dto.server.panel.AddANewPanelDTO
-import com.sakethh.linkora.domain.dto.server.panel.AddANewPanelFolderDTO
-import com.sakethh.linkora.domain.dto.server.panel.DeleteAFolderFromAPanelDTO
-import com.sakethh.linkora.domain.dto.server.panel.UpdatePanelNameDTO
-import com.sakethh.linkora.domain.dto.server.tag.CreateTagDTO
-import com.sakethh.linkora.domain.dto.server.tag.RenameTagDTO
 import com.sakethh.linkora.domain.model.Folder
 import com.sakethh.linkora.domain.onSuccess
 import com.sakethh.linkora.domain.repository.local.LocalFoldersRepo
@@ -66,7 +45,10 @@ class PendingQueueService(
     private val foldersDao: FoldersDao,
     private val tagsDao: TagsDao,
 ) {
-    private suspend inline fun Flow<Result<TimeStampBasedResponse>>.removeQueueItemAndSyncTimestamp(
+    private suspend inline fun Flow<
+        Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>,
+    >
+        .removeQueueItemAndSyncTimestamp(
         queueId: Long,
     ) {
         this.collectLatest {
@@ -93,7 +75,11 @@ class PendingQueueService(
                 when (val currentRoute = SyncServerRoute.valueOf(queueItem.operation)) {
                     SyncServerRoute.CREATE_TAG -> {
                         val createTagDTO =
-                            Utils.json.decodeFromString<CreateTagDTO>(queueItem.payload)
+                            Utils.json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.tag.CreateTagDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         remoteTagsRepo.createATag(createTagDTO).collect {
                             it.onSuccess {
                                 val remoteTagId = it.data.id
@@ -110,7 +96,12 @@ class PendingQueueService(
                     }
 
                     SyncServerRoute.DELETE_TAG -> {
-                        val idBasedDTO = Utils.json.decodeFromString<IDBasedDTO>(queueItem.payload)
+                        val idBasedDTO =
+                            Utils.json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         remoteTagsRepo
                             .deleteATag(idBasedDTO)
                             .removeQueueItemAndSyncTimestamp(queueItem.id)
@@ -118,7 +109,11 @@ class PendingQueueService(
 
                     SyncServerRoute.RENAME_TAG -> {
                         val renameTagDTO =
-                            Utils.json.decodeFromString<RenameTagDTO>(queueItem.payload)
+                            Utils.json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.tag.RenameTagDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteId = tagsDao.getRemoteTagId(renameTagDTO.id)
                         if (remoteId != null) {
                             remoteTagsRepo
@@ -129,7 +124,11 @@ class PendingQueueService(
 
                     SyncServerRoute.COPY_EXISTING_ITEMS -> {
                         val copiedFoldersDTO =
-                            Json.decodeFromString<CopyItemsDTO>(queueItem.payload)
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.CopyItemsDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteParentFolderId =
                             foldersDao.getRemoteFolderId(copiedFoldersDTO.newParentFolderId)
                         if (remoteParentFolderId != null) {
@@ -164,7 +163,11 @@ class PendingQueueService(
 
                     SyncServerRoute.UNARCHIVE_MULTIPLE_ITEMS -> {
                         val markItemsRegularDTO =
-                            Json.decodeFromString<MarkItemsRegularDTO>(queueItem.payload)
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.MarkItemsRegularDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteFolderIds =
                             foldersDao.getRemoteIds(markItemsRegularDTO.foldersIds)
                         val remoteLinksIds = linksDao.getRemoteIds(markItemsRegularDTO.linkIds)
@@ -190,7 +193,11 @@ class PendingQueueService(
 
                     SyncServerRoute.ARCHIVE_MULTIPLE_ITEMS -> {
                         val archiveMultipleItemsDTO =
-                            Json.decodeFromString<ArchiveMultipleItemsDTO>(queueItem.payload)
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.ArchiveMultipleItemsDTO,
+                            >(
+                                queueItem.payload,
+                            )
 
                         val remoteFolderIds =
                             foldersDao.getRemoteIds(archiveMultipleItemsDTO.folderIds)
@@ -208,7 +215,12 @@ class PendingQueueService(
                     }
 
                     SyncServerRoute.MOVE_EXISTING_ITEMS -> {
-                        val moveItemsDTO = Json.decodeFromString<MoveItemsDTO>(queueItem.payload)
+                        val moveItemsDTO =
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.MoveItemsDTO,
+                            >(
+                                queueItem.payload,
+                            )
 
                         val remoteFolderIds = foldersDao.getRemoteIds(moveItemsDTO.folderIds)
                         val remoteLinksIds = linksDao.getRemoteIds(moveItemsDTO.linkIds)
@@ -240,7 +252,12 @@ class PendingQueueService(
                                     "[FOLDER] Creating folder from queue item (ID: ${queueItem.id})",
                             ),
                         )
-                        val addFolderDTO = Json.decodeFromString<AddFolderDTO>(queueItem.payload)
+                        val addFolderDTO =
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.folder.AddFolderDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         remoteFoldersRepo
                             .createFolder(
                                 addFolderDTO.let {
@@ -306,7 +323,12 @@ class PendingQueueService(
                                     "[FOLDER] Deleting folder from queue item (ID: ${queueItem.id})",
                             ),
                         )
-                        val idBasedDTO = Json.decodeFromString<IDBasedDTO>(queueItem.payload)
+                        val idBasedDTO =
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteId =
                             localFoldersRepo.getRemoteIdOfAFolder(idBasedDTO.id) ?: return@forEach
 
@@ -328,7 +350,12 @@ class PendingQueueService(
                                     "[FOLDER] Marking folder as archive from queue item (ID: ${queueItem.id})",
                             ),
                         )
-                        val idBasedDTO = Json.decodeFromString<IDBasedDTO>(queueItem.payload)
+                        val idBasedDTO =
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteId = localFoldersRepo.getRemoteIdOfAFolder(idBasedDTO.id)
                         if (remoteId != null) {
                             remoteFoldersRepo
@@ -350,7 +377,12 @@ class PendingQueueService(
                                     "[FOLDER] Marking folder as `poppins-regular` from queue item (ID: ${queueItem.id})",
                             ),
                         )
-                        val idBasedDTO = Json.decodeFromString<IDBasedDTO>(queueItem.payload)
+                        val idBasedDTO =
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteId = localFoldersRepo.getRemoteIdOfAFolder(idBasedDTO.id)
                         if (remoteId != null) {
                             remoteFoldersRepo
@@ -399,7 +431,11 @@ class PendingQueueService(
                             ),
                         )
                         val updateFolderNameDTO =
-                            Json.decodeFromString<UpdateFolderNameDTO>(queueItem.payload)
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.folder.UpdateFolderNameDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteId =
                             localFoldersRepo.getRemoteIdOfAFolder(updateFolderNameDTO.folderId)
 
@@ -424,7 +460,11 @@ class PendingQueueService(
                             ),
                         )
                         val updateFolderNoteDTO =
-                            Json.decodeFromString<UpdateFolderNoteDTO>(queueItem.payload)
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.folder.UpdateFolderNoteDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteId =
                             localFoldersRepo.getRemoteIdOfAFolder(updateFolderNoteDTO.folderId)
                         if (remoteId != null) {
@@ -447,7 +487,12 @@ class PendingQueueService(
                                     "[FOLDER] Deleting folder note from queue item (ID: ${queueItem.id})",
                             ),
                         )
-                        val idBasedDTO = Json.decodeFromString<IDBasedDTO>(queueItem.payload)
+                        val idBasedDTO =
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteId = localFoldersRepo.getRemoteIdOfAFolder(idBasedDTO.id)
 
                         if (remoteId != null) {
@@ -471,7 +516,11 @@ class PendingQueueService(
                             ),
                         )
                         val updateTitleOfTheLinkDTO =
-                            Json.decodeFromString<UpdateTitleOfTheLinkDTO>(queueItem.payload)
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.link.UpdateTitleOfTheLinkDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteLinkId =
                             localLinksRepo.getRemoteLinkId(updateTitleOfTheLinkDTO.linkId)
                         if (remoteLinkId != null) {
@@ -497,7 +546,11 @@ class PendingQueueService(
                             ),
                         )
                         val updateNoteOfALinkDTO =
-                            Json.decodeFromString<UpdateNoteOfALinkDTO>(queueItem.payload)
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.link.UpdateNoteOfALinkDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteLinkId =
                             localLinksRepo.getRemoteLinkId(updateNoteOfALinkDTO.linkId)
                         if (remoteLinkId != null) {
@@ -520,7 +573,12 @@ class PendingQueueService(
                                     "[LINK] Deleting link from queue item (ID: ${queueItem.id})",
                             ),
                         )
-                        val idBasedDTO = Json.decodeFromString<IDBasedDTO>(queueItem.payload)
+                        val idBasedDTO =
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         remoteLinksRepo
                             .deleteALink(idBasedDTO)
                             .removeQueueItemAndSyncTimestamp(queueItem.id)
@@ -539,7 +597,12 @@ class PendingQueueService(
                                     "[LINK] Archiving link from queue item (ID: ${queueItem.id})",
                             ),
                         )
-                        val idBasedDTO = Json.decodeFromString<IDBasedDTO>(queueItem.payload)
+                        val idBasedDTO =
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteLinkId = localLinksRepo.getRemoteLinkId(idBasedDTO.id)
                         if (remoteLinkId != null) {
                             remoteLinksRepo
@@ -561,7 +624,12 @@ class PendingQueueService(
                                     "[LINK] Unarchiving link from queue item (ID: ${queueItem.id})",
                             ),
                         )
-                        val idBasedDTO = Json.decodeFromString<IDBasedDTO>(queueItem.payload)
+                        val idBasedDTO =
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteLinkId = localLinksRepo.getRemoteLinkId(idBasedDTO.id)
 
                         if (remoteLinkId != null) {
@@ -585,7 +653,12 @@ class PendingQueueService(
                                     "[LINK] Updating link from queue item (ID: ${queueItem.id})",
                             ),
                         )
-                        val linkDTO = Json.decodeFromString<LinkDTO>(queueItem.payload)
+                        val linkDTO =
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.link.LinkDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteId = localLinksRepo.getRemoteLinkId(linkDTO.id)
 
                         if (remoteId != null) {
@@ -608,7 +681,12 @@ class PendingQueueService(
                                     "[LINK] Creating new link from queue item (ID: ${queueItem.id})",
                             ),
                         )
-                        val addLinkDTO = Json.decodeFromString<AddLinkDTO>(queueItem.payload)
+                        val addLinkDTO =
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.link.AddLinkDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteTagIds =
                             tagsDao.getTags(addLinkDTO.offlineSyncItemId).map { it.remoteId }
                         if (null in remoteTagIds) return@forEach
@@ -668,7 +746,11 @@ class PendingQueueService(
                             ),
                         )
                         val addANewPanelDTO =
-                            Json.decodeFromString<AddANewPanelDTO>(queueItem.payload)
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.panel.AddANewPanelDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         remotePanelsRepo.addANewPanel(addANewPanelDTO).collectLatest {
                             it.onSuccess { remoteResponse ->
                                 send(
@@ -704,7 +786,11 @@ class PendingQueueService(
                             ),
                         )
                         val addANewPanelFolderDTO =
-                            Json.decodeFromString<AddANewPanelFolderDTO>(queueItem.payload)
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.panel.AddANewPanelFolderDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteFolderId =
                             localFoldersRepo.getRemoteIdOfAFolder(addANewPanelFolderDTO.folderId)
                         val remoteConnectedPanelId =
@@ -756,7 +842,12 @@ class PendingQueueService(
                                     "[PANEL] Deleting panel from queue item (ID: ${queueItem.id})",
                             ),
                         )
-                        val idBasedDTO = Json.decodeFromString<IDBasedDTO>(queueItem.payload)
+                        val idBasedDTO =
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         remotePanelsRepo
                             .deleteAPanel(idBasedDTO)
                             .removeQueueItemAndSyncTimestamp(queueItem.id)
@@ -776,7 +867,11 @@ class PendingQueueService(
                             ),
                         )
                         val updatePanelNameDTO =
-                            Json.decodeFromString<UpdatePanelNameDTO>(queueItem.payload)
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.panel.UpdatePanelNameDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remotePanelId =
                             localPanelsRepo.getRemotePanelId(updatePanelNameDTO.panelId)
 
@@ -801,7 +896,11 @@ class PendingQueueService(
                             ),
                         )
                         val deleteAFolderFromAPanelDTO =
-                            Json.decodeFromString<DeleteAFolderFromAPanelDTO>(queueItem.payload)
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.panel.DeleteAFolderFromAPanelDTO,
+                            >(
+                                queueItem.payload,
+                            )
 
                         remotePanelsRepo
                             .deleteAFolderFromAPanel(deleteAFolderFromAPanelDTO)
@@ -817,7 +916,11 @@ class PendingQueueService(
                     SyncServerRoute.DELETE_DUPLICATE_LINKS -> {
                         send(Loading(message = "Decoding duplicate links"))
                         val deleteDuplicateLinksDTO =
-                            Json.decodeFromString<DeleteDuplicateLinksDTO>(queueItem.payload)
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.link.DeleteDuplicateLinksDTO,
+                            >(
+                                queueItem.payload,
+                            )
 
                         send(Loading(message = "Mapping local link IDs to remote IDs"))
                         remoteLinksRepo
@@ -834,7 +937,11 @@ class PendingQueueService(
 
                     SyncServerRoute.MARK_FOLDERS_AS_ROOT -> {
                         val markSelectedFoldersAsRootDTO =
-                            Json.decodeFromString<MarkSelectedFoldersAsRootDTO>(queueItem.payload)
+                            Json.decodeFromString<
+                                com.sakethh.linkora.data.remote.dto.server.folder.MarkSelectedFoldersAsRootDTO,
+                            >(
+                                queueItem.payload,
+                            )
                         val remoteFolderIds =
                             foldersDao.getRemoteIds(markSelectedFoldersAsRootDTO.folderIds)
                         if (remoteFolderIds != null) {

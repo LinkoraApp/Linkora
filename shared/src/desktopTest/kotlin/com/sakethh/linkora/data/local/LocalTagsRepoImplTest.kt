@@ -5,10 +5,10 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.sakethh.linkora.data.local.dao.LinksDao
 import com.sakethh.linkora.data.local.dao.TagsDao
 import com.sakethh.linkora.data.local.repository.LocalTagsRepoImpl
+import com.sakethh.linkora.data.remote.dto.server.Correlation
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.LinkType
 import com.sakethh.linkora.domain.Result
-import com.sakethh.linkora.domain.dto.server.Correlation
 import com.sakethh.linkora.domain.model.link.Link
 import com.sakethh.linkora.domain.model.tag.LinkTag
 import com.sakethh.linkora.domain.model.tag.Tag
@@ -66,7 +66,7 @@ class LocalTagsRepoImplTest {
                 every { serverBaseUrl } returns "https://server.linkora.com"
                 every { serverSecurityToken } returns "mock-auth-token"
                 every { correlation } returns
-                    Correlation(
+                    com.sakethh.linkora.data.remote.dto.server.Correlation(
                         id = "test-correlation-id",
                         clientName = "test-client",
                     )

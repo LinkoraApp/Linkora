@@ -1,6 +1,6 @@
 package com.sakethh.linkora.ui
 
-import com.sakethh.linkora.ui.domain.CurrentFABContext
+import com.sakethh.linkora.ui.config.CurrentFABContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

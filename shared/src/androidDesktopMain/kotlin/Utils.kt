@@ -1,39 +1,39 @@
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey as dsBooleanKey
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.floatPreferencesKey as dsFloatKey
-import androidx.datastore.preferences.core.intPreferencesKey as dsIntKey
 import androidx.datastore.preferences.core.intPreferencesKey
-import androidx.datastore.preferences.core.longPreferencesKey as dsLongKey
 import androidx.datastore.preferences.core.longPreferencesKey
-import androidx.datastore.preferences.core.stringPreferencesKey as dsStringKey
 import com.fleeksoft.io.ByteArrayInputStream
+import com.sakethh.linkora.data.remote.dto.server.Correlation
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.ExportFileType
 import com.sakethh.linkora.domain.HostOS
 import com.sakethh.linkora.domain.Preference
 import com.sakethh.linkora.domain.RefreshLinkType
 import com.sakethh.linkora.domain.SyncType
-import com.sakethh.linkora.domain.dto.server.Correlation
 import com.sakethh.linkora.platform.PlatformPreference
 import com.sakethh.linkora.platform.defaultExportLocation
 import com.sakethh.linkora.platform.defaultSnapshotLocation
 import com.sakethh.linkora.platform.hostOS
-import com.sakethh.linkora.ui.domain.AppIconCode
-import com.sakethh.linkora.ui.domain.Font
-import com.sakethh.linkora.ui.domain.Layout
-import com.sakethh.linkora.ui.domain.SortingType
+import com.sakethh.linkora.ui.config.AppIconCode
+import com.sakethh.linkora.ui.theme.Font
+import com.sakethh.linkora.ui.config.Layout
+import com.sakethh.linkora.ui.config.SortingType
 import com.sakethh.linkora.ui.screens.settings.section.data.ExportLocationType
 import com.sakethh.linkora.utils.Constants
+import kotlinx.coroutines.flow.first
+import kotlinx.serialization.json.Json
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import kotlinx.coroutines.flow.first
-import kotlinx.serialization.json.Json
+import androidx.datastore.preferences.core.booleanPreferencesKey as dsBooleanKey
+import androidx.datastore.preferences.core.floatPreferencesKey as dsFloatKey
+import androidx.datastore.preferences.core.intPreferencesKey as dsIntKey
+import androidx.datastore.preferences.core.longPreferencesKey as dsLongKey
+import androidx.datastore.preferences.core.stringPreferencesKey as dsStringKey
 
 fun getFileNameWithTimestamp(
     exportFileType: ExportFileType,
@@ -76,9 +76,13 @@ suspend fun readAllPreferences(
         correlation =
             prefs[dsStringKey(AppPreferences.SERVER_CORRELATION.key)].let {
                 if (it != null) {
-                    Json.decodeFromString<Correlation>(it)
+                    Json.decodeFromString<Correlation>(
+                        it,
+                    )
                 } else {
-                    val randomCorrelation = Correlation.generateRandomCorrelation()
+                    val randomCorrelation =
+                        Correlation
+                            .generateRandomCorrelation()
                     externalAction { platformPreference ->
                         platformPreference.writePreferenceToDisk(
                             preference = AppPreferences.SERVER_CORRELATION,
@@ -276,5 +280,5 @@ suspend fun <T> readPreferenceFromDisk(
         is Preference.IntKey -> preferences[dsIntKey(preference.key)]
         is Preference.FloatKey -> preferences[dsFloatKey(preference.key)]
     }
-        as T?
+            as T?
 }

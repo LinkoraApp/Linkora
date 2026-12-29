@@ -15,6 +15,7 @@ import com.sakethh.linkora.data.local.repository.PreferencesImpl
 import com.sakethh.linkora.data.local.repository.RefreshLinksRepoImpl
 import com.sakethh.linkora.data.local.repository.SnapshotRepoImpl
 import com.sakethh.linkora.data.local.repository.WebCaptureRepoImpl
+import com.sakethh.linkora.data.remote.NetworkRepoImpl
 import com.sakethh.linkora.data.remote.repository.GitHubReleasesRepoImpl
 import com.sakethh.linkora.data.remote.repository.RemoteFoldersRepoImpl
 import com.sakethh.linkora.data.remote.repository.RemoteLinksRepoImpl
@@ -23,8 +24,7 @@ import com.sakethh.linkora.data.remote.repository.RemotePanelsRepoImpl
 import com.sakethh.linkora.data.remote.repository.RemoteTagsRepoImpl
 import com.sakethh.linkora.data.remote.repository.sync.RemoteSyncRepoImpl
 import com.sakethh.linkora.data.remote.repository.sync.SyncSessionServiceImpl
-import com.sakethh.linkora.domain.SaveServerConnectionAndSyncUseCase
-import com.sakethh.linkora.network.repository.NetworkRepoImpl
+import com.sakethh.linkora.domain.usecase.SaveServerConnectionAndSyncUseCase
 import com.sakethh.linkora.utils.canPushToServer
 
 object DependencyContainer {

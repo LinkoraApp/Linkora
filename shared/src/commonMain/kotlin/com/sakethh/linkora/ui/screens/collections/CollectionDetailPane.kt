@@ -54,11 +54,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.core.ScrollArea
 import com.composables.core.rememberScrollAreaState
+import com.sakethh.linkora.data.asLocalizedString
 import com.sakethh.linkora.di.CollectionDetailPaneVMFactory
 import com.sakethh.linkora.domain.LinkSaveConfig
 import com.sakethh.linkora.domain.LinkType
 import com.sakethh.linkora.domain.Platform
-import com.sakethh.linkora.domain.asLocalizedString
 import com.sakethh.linkora.domain.asUnifiedLazyState
 import com.sakethh.linkora.ui.LocalFabController
 import com.sakethh.linkora.ui.LocalNavController
@@ -67,23 +67,23 @@ import com.sakethh.linkora.ui.components.CollectionLayoutManager
 import com.sakethh.linkora.ui.components.PerformAtTheEndOfTheList
 import com.sakethh.linkora.ui.components.folder.FolderComponent
 import com.sakethh.linkora.ui.components.sorting.SortingIconButton
-import com.sakethh.linkora.ui.domain.CurrentFABContext
-import com.sakethh.linkora.ui.domain.FABContext
-import com.sakethh.linkora.ui.domain.ScreenType
-import com.sakethh.linkora.ui.domain.model.CollectionDetailPaneInfo
-import com.sakethh.linkora.ui.domain.model.CollectionType
-import com.sakethh.linkora.ui.domain.model.FolderComponentParam
+import com.sakethh.linkora.ui.config.CurrentFABContext
+import com.sakethh.linkora.ui.config.FABContext
+import com.sakethh.linkora.ui.config.ScreenType
+import com.sakethh.linkora.ui.model.CollectionDetailPaneInfo
+import com.sakethh.linkora.ui.model.CollectionType
+import com.sakethh.linkora.ui.model.FolderComponentParam
 import com.sakethh.linkora.ui.navigation.Navigation
 import com.sakethh.linkora.ui.screens.DataEmptyScreen
 import com.sakethh.linkora.ui.screens.search.FilterChip
 import com.sakethh.linkora.ui.utils.UIEvent
 import com.sakethh.linkora.ui.utils.UIEvent.pushUIEvent
+import com.sakethh.linkora.ui.utils.VerticalScrollbar
+import com.sakethh.linkora.ui.utils.addEdgeToEdgeScaffoldPadding
+import com.sakethh.linkora.ui.utils.openUriOrNotify
+import com.sakethh.linkora.ui.utils.supportsWideDisplay
 import com.sakethh.linkora.utils.Constants
 import com.sakethh.linkora.utils.Utils
-import com.sakethh.linkora.utils.VerticalScrollbar
-import com.sakethh.linkora.utils.addEdgeToEdgeScaffoldPadding
-import com.sakethh.linkora.utils.openUriOrNotify
-import com.sakethh.linkora.utils.supportsWideDisplay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -122,7 +122,7 @@ fun CollectionDetailPane(
     val coroutineScope = rememberCoroutineScope()
     val pagerState = rememberPagerState(pageCount = { 2 })
     val rootArchiveFoldersState by
-        collectionDetailPaneVM.rootArchiveFolders.collectAsStateWithLifecycle()
+    collectionDetailPaneVM.rootArchiveFolders.collectAsStateWithLifecycle()
     val rootArchiveFoldersListState = rememberLazyListState()
     val rootArchiveFoldersUnifiedListState = retain {
         rootArchiveFoldersListState.asUnifiedLazyState()
@@ -150,7 +150,7 @@ fun CollectionDetailPane(
             localFabStateController.updateState(CurrentFABContext(FABContext.HIDE))
         } else if (
             folder != null &&
-                (folder.localId == Constants.SAVED_LINKS_ID ||
+            (folder.localId == Constants.SAVED_LINKS_ID ||
                     folder.localId == Constants.IMPORTANT_LINKS_ID)
         ) {
             localFabStateController.updateState(
@@ -161,7 +161,7 @@ fun CollectionDetailPane(
             )
         } else if (
             tag != null ||
-                (folder != null &&
+            (folder != null &&
                     (folder.localId == Constants.ALL_LINKS_ID || folder.localId >= 0))
         ) {
             localFabStateController.updateState(
@@ -237,9 +237,9 @@ fun CollectionDetailPane(
             Column(modifier = Modifier.addEdgeToEdgeScaffoldPadding(paddingValues).fillMaxSize()) {
                 TabRow(selectedTabIndex = pagerState.currentPage) {
                     listOf(
-                            localizedStrings.Links,
-                            localizedStrings.Folders,
-                        )
+                        localizedStrings.Links,
+                        localizedStrings.Folders,
+                    )
                         .forEachIndexed { index, screenName ->
                             Tab(
                                 modifier = Modifier.pointerHoverIcon(icon = PointerIcon.Hand),
@@ -366,7 +366,7 @@ fun CollectionDetailPane(
                                 ) {
                                     if (
                                         !rootArchiveFoldersState.isRetrieving &&
-                                            (rootArchiveFoldersState.data.isEmpty() ||
+                                        (rootArchiveFoldersState.data.isEmpty() ||
                                                 rootArchiveFoldersState.data.values
                                                     .first()
                                                     .isEmpty())
@@ -378,13 +378,12 @@ fun CollectionDetailPane(
                                         }
                                         return@LazyColumn
                                     }
-                                    rootArchiveFoldersState.data.forEach {
-                                        (pageKey, rootArchiveFolders) ->
+                                    rootArchiveFoldersState.data.forEach { (pageKey, rootArchiveFolders) ->
                                         items(
                                             rootArchiveFolders,
                                             key = {
                                                 "LazyColumn-rootArchiveFolders-P$pageKey" +
-                                                    it.localId
+                                                        it.localId
                                             },
                                         ) { rootArchiveFolder ->
                                             FolderComponent(
@@ -440,7 +439,7 @@ fun CollectionDetailPane(
                                                                 collectionDetailPaneInfo
                                                                     .currentFolder
                                                                     ?.localId ==
-                                                                    rootArchiveFolder.localId,
+                                                                        rootArchiveFolder.localId,
                                                             )
                                                         },
                                                     showMoreIcon =
@@ -461,11 +460,11 @@ fun CollectionDetailPane(
                                                                 CollectionsScreenVM
                                                                     .isSelectionEnabled
                                                                     .value &&
-                                                                    CollectionsScreenVM
-                                                                        .selectedFoldersViaLongClick
-                                                                        .contains(
-                                                                            rootArchiveFolder,
-                                                                        ),
+                                                                        CollectionsScreenVM
+                                                                            .selectedFoldersViaLongClick
+                                                                            .contains(
+                                                                                rootArchiveFolder,
+                                                                            ),
                                                             )
                                                         },
                                                     showCheckBox =
@@ -507,8 +506,8 @@ fun CollectionDetailPane(
                             }
                             LaunchedEffect(Unit) {
                                 snapshotFlow {
-                                        rootArchiveFoldersListState.firstVisibleItemIndex
-                                    }
+                                    rootArchiveFoldersListState.firstVisibleItemIndex
+                                }
                                     .debounce(500)
                                     .distinctUntilChanged()
                                     .collectLatest {
@@ -552,7 +551,7 @@ fun CollectionDetailPane(
                 screenType =
                     if (
                         collectionDetailPaneInfo.currentFolder?.localId != null &&
-                            collectionDetailPaneInfo.currentFolder.localId >= 0
+                        collectionDetailPaneInfo.currentFolder.localId >= 0
                     ) {
                         ScreenType.FOLDERS_AND_LINKS
                     } else {

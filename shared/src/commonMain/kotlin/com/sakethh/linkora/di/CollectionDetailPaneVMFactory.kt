@@ -3,7 +3,7 @@ package com.sakethh.linkora.di
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.sakethh.linkora.ui.domain.model.CollectionDetailPaneInfo
+import com.sakethh.linkora.ui.model.CollectionDetailPaneInfo
 import com.sakethh.linkora.ui.screens.collections.CollectionDetailPaneVM
 
 object CollectionDetailPaneVMFactory {

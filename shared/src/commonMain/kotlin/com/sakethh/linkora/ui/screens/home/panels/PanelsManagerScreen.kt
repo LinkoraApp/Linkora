@@ -49,8 +49,8 @@ import com.sakethh.linkora.ui.components.panel.AddANewPanelParam
 import com.sakethh.linkora.ui.components.panel.DeleteAPanelDialogBox
 import com.sakethh.linkora.ui.components.panel.DeleteAPanelDialogBoxParam
 import com.sakethh.linkora.ui.components.panel.RenameAShelfPanelDialogBox
-import com.sakethh.linkora.ui.domain.CurrentFABContext
-import com.sakethh.linkora.ui.domain.FABContext
+import com.sakethh.linkora.ui.config.CurrentFABContext
+import com.sakethh.linkora.ui.config.FABContext
 import com.sakethh.linkora.ui.navigation.Navigation
 import com.sakethh.linkora.ui.screens.DataEmptyScreen
 import com.sakethh.linkora.ui.screens.home.HomeScreenVM

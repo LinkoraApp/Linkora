@@ -1,11 +1,11 @@
 package com.sakethh.linkora.data
 
+import com.sakethh.linkora.data.export.JSONExportSchema
+import com.sakethh.linkora.data.export.PanelForJSONExportSchema
 import com.sakethh.linkora.domain.LinkType
 import com.sakethh.linkora.domain.RawExportString
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.model.Folder
-import com.sakethh.linkora.domain.model.JSONExportSchema
-import com.sakethh.linkora.domain.model.PanelForJSONExportSchema
 import com.sakethh.linkora.domain.model.link.Link
 import com.sakethh.linkora.domain.repository.ExportDataRepo
 import com.sakethh.linkora.domain.repository.local.LocalFoldersRepo

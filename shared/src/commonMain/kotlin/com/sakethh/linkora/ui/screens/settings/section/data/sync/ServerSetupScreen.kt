@@ -56,7 +56,7 @@ import com.sakethh.linkora.di.linkoraViewModel
 import com.sakethh.linkora.domain.SyncServerRoute
 import com.sakethh.linkora.domain.SyncType
 import com.sakethh.linkora.domain.model.ServerConnection
-import com.sakethh.linkora.domain.model.settings.SettingComponentParam
+import com.sakethh.linkora.ui.screens.settings.SettingComponentParam
 import com.sakethh.linkora.ui.LocalNavController
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.HorizontalInfoCard
@@ -64,12 +64,12 @@ import com.sakethh.linkora.ui.screens.collections.components.ItemDivider
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingComponent
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingsSectionScaffold
 import com.sakethh.linkora.ui.screens.settings.section.data.LogsScreen
+import com.sakethh.linkora.ui.utils.asUIString
+import com.sakethh.linkora.ui.utils.description
 import com.sakethh.linkora.ui.utils.pressScaleEffect
-import com.sakethh.linkora.utils.addEdgeToEdgeScaffoldPadding
-import com.sakethh.linkora.utils.asUIString
-import com.sakethh.linkora.utils.description
-import com.sakethh.linkora.utils.fillMaxWidthWithPadding
-import com.sakethh.linkora.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.addEdgeToEdgeScaffoldPadding
+import com.sakethh.linkora.ui.utils.fillMaxWidthWithPadding
+import com.sakethh.linkora.ui.utils.highlightOnFocused
 import com.sakethh.linkora.utils.replaceActual
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)

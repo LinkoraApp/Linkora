@@ -1,12 +1,11 @@
 package com.sakethh.linkora.domain
 
 import androidx.compose.runtime.Immutable
-import com.sakethh.linkora.domain.dto.server.Correlation
 import com.sakethh.linkora.platform.hostOS
-import com.sakethh.linkora.ui.domain.AppIconCode
-import com.sakethh.linkora.ui.domain.Font
-import com.sakethh.linkora.ui.domain.Layout
-import com.sakethh.linkora.ui.domain.SortingType
+import com.sakethh.linkora.ui.config.AppIconCode
+import com.sakethh.linkora.ui.theme.Font
+import com.sakethh.linkora.ui.config.Layout
+import com.sakethh.linkora.ui.config.SortingType
 import com.sakethh.linkora.utils.Constants
 import com.sakethh.linkora.utils.booleanPreference
 import com.sakethh.linkora.utils.floatPreference
@@ -17,7 +16,9 @@ import kotlinx.serialization.json.Json
 
 @Immutable
 data class AppPreferences(
-    val correlation: Correlation = Correlation.generateRandomCorrelation(),
+    val correlation: com.sakethh.linkora.data.remote.dto.server.Correlation =
+        com.sakethh.linkora.data.remote.dto.server.Correlation
+            .generateRandomCorrelation(),
     val useDarkTheme: Boolean = true,
     val useSystemTheme: Boolean = false,
     val useAmoledTheme: Boolean = false,

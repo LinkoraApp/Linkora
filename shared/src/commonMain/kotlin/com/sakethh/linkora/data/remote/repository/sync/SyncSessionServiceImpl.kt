@@ -1,9 +1,9 @@
 package com.sakethh.linkora.data.remote.repository.sync
 
+import com.sakethh.linkora.data.remote.dto.server.Correlation
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.SyncServerRoute
 import com.sakethh.linkora.domain.SyncType
-import com.sakethh.linkora.domain.dto.server.Correlation
 import com.sakethh.linkora.domain.model.ServerConnection
 import com.sakethh.linkora.domain.repository.NetworkRepo
 import com.sakethh.linkora.domain.repository.remote.RemoteSyncRepo
@@ -54,7 +54,7 @@ class SyncSessionServiceImpl(
 
     override suspend fun start(
         lastSynced: Long,
-        correlation: Correlation,
+        correlation: com.sakethh.linkora.data.remote.dto.server.Correlation,
         serverConnection: ServerConnection,
         bypassCertCheck: Boolean,
     ): Flow<SyncSessionService.SyncState> {

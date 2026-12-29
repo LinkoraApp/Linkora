@@ -1,15 +1,15 @@
 package com.sakethh.linkora.platform
 
 import LocalizedStrings
+import com.sakethh.linkora.data.asJSONExportSchema
+import com.sakethh.linkora.data.export.JSONExportSchema
+import com.sakethh.linkora.data.export.PanelForJSONExportSchema
+import com.sakethh.linkora.data.export.legacy.LegacyExportSchema
 import com.sakethh.linkora.di.DependencyContainer
 import com.sakethh.linkora.domain.ExportFileType
 import com.sakethh.linkora.domain.FileType
 import com.sakethh.linkora.domain.RawExportString
 import com.sakethh.linkora.domain.Result
-import com.sakethh.linkora.domain.asJSONExportSchema
-import com.sakethh.linkora.domain.model.JSONExportSchema
-import com.sakethh.linkora.domain.model.PanelForJSONExportSchema
-import com.sakethh.linkora.domain.model.legacy.LegacyExportSchema
 import com.sakethh.linkora.linkoraSpecificFolder
 import com.sakethh.linkora.ui.screens.settings.section.data.ExportLocationType
 import com.sakethh.linkora.ui.utils.UIEvent

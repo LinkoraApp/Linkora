@@ -66,11 +66,11 @@ import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.menu.IndividualMenuComponent
 import com.sakethh.linkora.ui.components.menu.QuickActionItem
 import com.sakethh.linkora.ui.components.menu.RefreshMenuComponent
-import com.sakethh.linkora.ui.domain.Layout
+import com.sakethh.linkora.ui.config.Layout
 import com.sakethh.linkora.ui.utils.pressScaleEffect
-import com.sakethh.linkora.utils.bottomNavPaddingAcrossPlatforms
-import com.sakethh.linkora.utils.fillMaxWidthWithPadding
-import com.sakethh.linkora.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.bottomNavPaddingAcrossPlatforms
+import com.sakethh.linkora.ui.utils.fillMaxWidthWithPadding
+import com.sakethh.linkora.ui.utils.highlightOnFocused
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)

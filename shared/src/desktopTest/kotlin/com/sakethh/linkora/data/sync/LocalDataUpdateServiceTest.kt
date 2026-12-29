@@ -1,16 +1,10 @@
 package com.sakethh.linkora.data.sync
 
 import com.sakethh.linkora.data.remote.repository.sync.LocalDataUpdateService
+import com.sakethh.linkora.data.remote.sync.WebSocketEvent
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.SyncServerRoute
-import com.sakethh.linkora.domain.dto.server.Correlation
-import com.sakethh.linkora.domain.dto.server.IDBasedDTO
-import com.sakethh.linkora.domain.dto.server.folder.FolderDTO
-import com.sakethh.linkora.domain.dto.server.link.UpdateTitleOfTheLinkDTO
-import com.sakethh.linkora.domain.dto.server.panel.PanelFolderDTO
-import com.sakethh.linkora.domain.dto.server.tag.TagDTO
-import com.sakethh.linkora.domain.model.WebSocketEvent
 import com.sakethh.linkora.domain.repository.local.LocalFoldersRepo
 import com.sakethh.linkora.domain.repository.local.LocalLinksRepo
 import com.sakethh.linkora.domain.repository.local.LocalMultiActionRepo
@@ -59,7 +53,7 @@ class LocalDataUpdateServiceTest {
         val mockPrefs =
             mockk<AppPreferences>(relaxed = true) {
                 every { correlation } returns
-                    Correlation(
+                    com.sakethh.linkora.data.remote.dto.server.Correlation(
                         id = myClientCorrelationId,
                         clientName = "TestClient",
                     )
@@ -89,12 +83,15 @@ class LocalDataUpdateServiceTest {
     fun `events with matching correlation id update timestamp but abort local database operations`() =
         runTest {
             val tagDto =
-                TagDTO(
+                com.sakethh.linkora.data.remote.dto.server.tag.TagDTO(
                     id = 100L,
                     name = "Kotlin",
                     eventTimestamp = 5000L,
                     correlation =
-                        Correlation(id = myClientCorrelationId, clientName = "TestClient"),
+                        com.sakethh.linkora.data.remote.dto.server.Correlation(
+                            id = myClientCorrelationId,
+                            clientName = "TestClient",
+                        ),
                 )
             val event =
                 WebSocketEvent(
@@ -117,14 +114,18 @@ class LocalDataUpdateServiceTest {
     fun `create folder sync dynamically resolves remote parent folder id to local id before insertion`() =
         runTest {
             val folderDto =
-                FolderDTO(
+                com.sakethh.linkora.data.remote.dto.server.folder.FolderDTO(
                     id = 200L,
                     name = "NewRemoteFolder",
                     note = "",
                     parentFolderId = 50L,
                     isArchived = false,
                     eventTimestamp = 6000L,
-                    correlation = Correlation(id = "other-client", clientName = "Other"),
+                    correlation =
+                        com.sakethh.linkora.data.remote.dto.server.Correlation(
+                            id = "other-client",
+                            clientName = "Other",
+                        ),
                 )
             val event =
                 WebSocketEvent(
@@ -163,10 +164,14 @@ class LocalDataUpdateServiceTest {
     @Test
     fun `delete link safely aborts if remote id cannot be mapped to a local link id`() = runTest {
         val idBasedDTO =
-            IDBasedDTO(
+            com.sakethh.linkora.data.remote.dto.server.IDBasedDTO(
                 id = 300L,
                 eventTimestamp = 7000L,
-                correlation = Correlation(id = "other-client", clientName = "Other"),
+                correlation =
+                    com.sakethh.linkora.data.remote.dto.server.Correlation(
+                        id = "other-client",
+                        clientName = "Other",
+                    ),
             )
         val event =
             WebSocketEvent(
@@ -184,12 +189,17 @@ class LocalDataUpdateServiceTest {
     @Test
     fun `update link title successfully maps local id and executes update operation`() = runTest {
         val updateDto =
-            UpdateTitleOfTheLinkDTO(
-                linkId = 400L,
-                newTitleOfTheLink = "Updated Title",
-                eventTimestamp = 8000L,
-                correlation = Correlation(id = "other-client", clientName = "Other"),
-            )
+            com.sakethh.linkora.data.remote.dto.server.link
+                .UpdateTitleOfTheLinkDTO(
+                    linkId = 400L,
+                    newTitleOfTheLink = "Updated Title",
+                    eventTimestamp = 8000L,
+                    correlation =
+                        com.sakethh.linkora.data.remote.dto.server.Correlation(
+                            id = "other-client",
+                            clientName = "Other",
+                        ),
+                )
         val event =
             WebSocketEvent(
                 operation = SyncServerRoute.UPDATE_LINK_TITLE.name,
@@ -219,14 +229,18 @@ class LocalDataUpdateServiceTest {
     @Test
     fun `add panel folder requires both local folder id and local panel id to execute`() = runTest {
         val panelFolderDto =
-            PanelFolderDTO(
+            com.sakethh.linkora.data.remote.dto.server.panel.PanelFolderDTO(
                 id = 500L,
                 folderId = 600L,
                 panelPosition = 1,
                 folderName = "PF",
                 connectedPanelId = 700L,
                 eventTimestamp = 9000L,
-                correlation = Correlation(id = "other-client", clientName = "Other"),
+                correlation =
+                    com.sakethh.linkora.data.remote.dto.server.Correlation(
+                        id = "other-client",
+                        clientName = "Other",
+                    ),
             )
         val event =
             WebSocketEvent(

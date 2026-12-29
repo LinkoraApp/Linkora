@@ -7,8 +7,8 @@ import com.sakethh.linkora.domain.repository.LocalizationRepo
 import com.sakethh.linkora.domain.repository.local.PreferencesRepository
 import com.sakethh.linkora.platform.NativeUtils
 import com.sakethh.linkora.platform.PermissionManager
-import com.sakethh.linkora.ui.domain.SortingType
-import com.sakethh.linkora.ui.domain.model.SortingBtmSheet
+import com.sakethh.linkora.ui.config.SortingType
+import com.sakethh.linkora.ui.model.SortingBtmSheet
 import com.sakethh.linkora.ui.screens.settings.SettingsScreenViewModel
 
 class SortingBtmSheetVM(

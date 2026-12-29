@@ -102,10 +102,10 @@ import com.sakethh.linkora.ui.LocalPlatform
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.folder.FolderComponent
 import com.sakethh.linkora.ui.components.sorting.SortingIconButton
-import com.sakethh.linkora.ui.domain.CurrentFABContext
-import com.sakethh.linkora.ui.domain.model.CollectionDetailPaneInfo
-import com.sakethh.linkora.ui.domain.model.CollectionType
-import com.sakethh.linkora.ui.domain.model.FolderComponentParam
+import com.sakethh.linkora.ui.config.CurrentFABContext
+import com.sakethh.linkora.ui.model.CollectionDetailPaneInfo
+import com.sakethh.linkora.ui.model.CollectionType
+import com.sakethh.linkora.ui.model.FolderComponentParam
 import com.sakethh.linkora.ui.navigation.CollectionNavigation
 import com.sakethh.linkora.ui.screens.DataEmptyScreen
 import com.sakethh.linkora.ui.screens.LoadingScreen
@@ -115,8 +115,8 @@ import com.sakethh.linkora.ui.utils.UIEvent.pushUIEvent
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.Constants
 import com.sakethh.linkora.utils.Utils
-import com.sakethh.linkora.utils.highlightOnFocused
-import com.sakethh.linkora.utils.supportsWideDisplay
+import com.sakethh.linkora.ui.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.supportsWideDisplay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged

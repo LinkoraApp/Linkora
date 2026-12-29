@@ -3,13 +3,12 @@ package com.sakethh.linkora.data.local.repository
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshotFlow
+import com.sakethh.linkora.data.export.JSONExportSchema
+import com.sakethh.linkora.data.export.PanelForJSONExportSchema
 import com.sakethh.linkora.data.local.dao.SnapshotDao
 import com.sakethh.linkora.domain.ExportFileType
 import com.sakethh.linkora.domain.FileType
-import com.sakethh.linkora.domain.dto.server.AllTablesDTO
 import com.sakethh.linkora.domain.model.Folder
-import com.sakethh.linkora.domain.model.JSONExportSchema
-import com.sakethh.linkora.domain.model.PanelForJSONExportSchema
 import com.sakethh.linkora.domain.model.Snapshot
 import com.sakethh.linkora.domain.model.link.Link
 import com.sakethh.linkora.domain.model.panel.Panel
@@ -27,7 +26,7 @@ import com.sakethh.linkora.platform.FileManager
 import com.sakethh.linkora.ui.AppVM.Companion.pauseSnapshots
 import com.sakethh.linkora.ui.utils.linkoraLog
 import com.sakethh.linkora.utils.Constants
-import com.sakethh.linkora.utils.pushSnackbar
+import com.sakethh.linkora.ui.utils.pushSnackbar
 import com.sakethh.linkora.utils.septetCombine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -106,14 +105,16 @@ class SnapshotRepoImpl(
                                         ),
                                         localTagsRepo.getAllLinkTags(),
                                     ) { links, folders, panels, panelFolders, _, tags, linkTags ->
-                                        AllTablesDTO(
-                                            links = links,
-                                            folders = folders,
-                                            panels = panels,
-                                            panelFolders = panelFolders,
-                                            tags = tags,
-                                            linkTagsPairs = linkTags,
-                                        )
+                                        com.sakethh.linkora.data.remote.dto
+                                            .server
+                                            .AllTablesDTO(
+                                                links = links,
+                                                folders = folders,
+                                                panels = panels,
+                                                panelFolders = panelFolders,
+                                                tags = tags,
+                                                linkTagsPairs = linkTags,
+                                            )
                                     }
                                     .cancellable()
                                     .drop(1)

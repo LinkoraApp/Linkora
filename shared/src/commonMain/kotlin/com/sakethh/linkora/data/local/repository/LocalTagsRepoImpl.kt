@@ -1,12 +1,9 @@
 package com.sakethh.linkora.data.local.repository
 
 import com.sakethh.linkora.data.local.dao.TagsDao
+import com.sakethh.linkora.data.mapToResultFlow
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.SyncServerRoute
-import com.sakethh.linkora.domain.dto.server.IDBasedDTO
-import com.sakethh.linkora.domain.dto.server.tag.CreateTagDTO
-import com.sakethh.linkora.domain.dto.server.tag.RenameTagDTO
-import com.sakethh.linkora.domain.mapToResultFlow
 import com.sakethh.linkora.domain.model.PendingSyncQueue
 import com.sakethh.linkora.domain.model.tag.LinkTag
 import com.sakethh.linkora.domain.model.tag.Tag
@@ -44,11 +41,12 @@ class LocalTagsRepoImpl(
             remoteOperation = {
                 remoteTagsRepo.createATag(
                     createTagDTO =
-                        CreateTagDTO(
-                            name = tag.name,
-                            eventTimestamp = eventTimestamp,
-                            correlation = preferences.correlation,
-                        ),
+                        com.sakethh.linkora.data.remote.dto.server.tag
+                            .CreateTagDTO(
+                                name = tag.name,
+                                eventTimestamp = eventTimestamp,
+                                correlation = preferences.correlation,
+                            ),
                 )
             },
             remoteOperationOnSuccess = {
@@ -75,12 +73,13 @@ class LocalTagsRepoImpl(
                         operation = SyncServerRoute.CREATE_TAG.name,
                         payload =
                             Json.encodeToString(
-                                CreateTagDTO(
-                                    name = tag.name,
-                                    eventTimestamp = eventTimestamp,
-                                    offlineSyncItemId = newTagId!!,
-                                    correlation = preferences.correlation,
-                                ),
+                                com.sakethh.linkora.data.remote.dto.server.tag
+                                    .CreateTagDTO(
+                                        name = tag.name,
+                                        eventTimestamp = eventTimestamp,
+                                        offlineSyncItemId = newTagId!!,
+                                        correlation = preferences.correlation,
+                                    ),
                             ),
                     ),
                 )
@@ -119,7 +118,7 @@ class LocalTagsRepoImpl(
             remoteOperation = {
                 require(tag.remoteId != null)
                 remoteTagsRepo.deleteATag(
-                    IDBasedDTO(
+                    com.sakethh.linkora.data.remote.dto.server.IDBasedDTO(
                         id = tag.remoteId,
                         eventTimestamp = eventTimestamp,
                         correlation = preferences.correlation,
@@ -137,11 +136,12 @@ class LocalTagsRepoImpl(
                             operation = SyncServerRoute.DELETE_TAG.name,
                             payload =
                                 Json.encodeToString(
-                                    IDBasedDTO(
-                                        id = tag.remoteId,
-                                        eventTimestamp = eventTimestamp,
-                                        correlation = preferences.correlation,
-                                    ),
+                                    com.sakethh.linkora.data.remote.dto.server
+                                        .IDBasedDTO(
+                                            id = tag.remoteId,
+                                            eventTimestamp = eventTimestamp,
+                                            correlation = preferences.correlation,
+                                        ),
                                 ),
                         ),
                     )
@@ -195,12 +195,13 @@ class LocalTagsRepoImpl(
                 require(tag.remoteId != null)
                 remoteTagsRepo.renameATag(
                     renameTagDTO =
-                        RenameTagDTO(
-                            id = tag.remoteId,
-                            newName = newName,
-                            eventTimestamp = eventTimestamp,
-                            correlation = preferences.correlation,
-                        ),
+                        com.sakethh.linkora.data.remote.dto.server.tag
+                            .RenameTagDTO(
+                                id = tag.remoteId,
+                                newName = newName,
+                                eventTimestamp = eventTimestamp,
+                                correlation = preferences.correlation,
+                            ),
                 )
             },
             remoteOperationOnSuccess = {
@@ -215,12 +216,13 @@ class LocalTagsRepoImpl(
                         operation = SyncServerRoute.RENAME_TAG.name,
                         payload =
                             Json.encodeToString(
-                                RenameTagDTO(
-                                    newName = newName,
-                                    id = tag.localId,
-                                    eventTimestamp = eventTimestamp,
-                                    correlation = preferences.correlation,
-                                ),
+                                com.sakethh.linkora.data.remote.dto.server.tag
+                                    .RenameTagDTO(
+                                        newName = newName,
+                                        id = tag.localId,
+                                        eventTimestamp = eventTimestamp,
+                                        correlation = preferences.correlation,
+                                    ),
                             ),
                     ),
                 )

@@ -32,7 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sakethh.linkora.domain.Platform
 import com.sakethh.linkora.ui.utils.pressScaleEffect
-import com.sakethh.linkora.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.highlightOnFocused
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

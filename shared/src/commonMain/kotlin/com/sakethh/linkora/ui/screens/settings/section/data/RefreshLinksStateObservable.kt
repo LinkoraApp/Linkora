@@ -4,7 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import com.sakethh.linkora.ui.domain.StateObservable
+import com.sakethh.linkora.ui.state.StateObservable
 import kotlinx.coroutines.flow.Flow
 
 object RefreshLinksStateObservable : StateObservable<RefreshLinksState> {

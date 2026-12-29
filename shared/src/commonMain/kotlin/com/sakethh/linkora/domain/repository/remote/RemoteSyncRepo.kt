@@ -1,12 +1,14 @@
 package com.sakethh.linkora.domain.repository.remote
 
+import com.sakethh.linkora.data.remote.dto.server.Correlation
 import com.sakethh.linkora.domain.Result
-import com.sakethh.linkora.domain.dto.server.Correlation
 import kotlinx.coroutines.channels.SendChannel
 import kotlinx.coroutines.flow.Flow
 
 interface RemoteSyncRepo {
-    suspend fun readSocketEvents(currentCorrelation: Correlation)
+    suspend fun readSocketEvents(
+        currentCorrelation: com.sakethh.linkora.data.remote.dto.server.Correlation,
+    )
 
     suspend fun applyUpdatesBasedOnRemoteTombstones(timeStampAfter: Long): Flow<Result<Unit>>
 

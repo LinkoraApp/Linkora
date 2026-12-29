@@ -47,11 +47,11 @@ import com.sakethh.linkora.domain.Preference
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.link.GridViewLinkComponent
 import com.sakethh.linkora.ui.components.link.ListViewLinkComponent
-import com.sakethh.linkora.ui.domain.Layout
+import com.sakethh.linkora.ui.config.Layout
 import com.sakethh.linkora.ui.screens.settings.SettingsScreenViewModel
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingsSectionScaffold
-import com.sakethh.linkora.utils.addEdgeToEdgeScaffoldPadding
-import com.sakethh.linkora.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.addEdgeToEdgeScaffoldPadding
+import com.sakethh.linkora.ui.utils.highlightOnFocused
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

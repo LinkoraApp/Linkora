@@ -55,7 +55,7 @@ import com.sakethh.linkora.domain.Platform
 import com.sakethh.linkora.ui.LocalPlatform
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.CoilImage
-import com.sakethh.linkora.ui.domain.model.LinkComponentParam
+import com.sakethh.linkora.ui.model.LinkComponentParam
 import com.sakethh.linkora.ui.utils.fadedEdges
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.getVideoPlatformBaseUrls

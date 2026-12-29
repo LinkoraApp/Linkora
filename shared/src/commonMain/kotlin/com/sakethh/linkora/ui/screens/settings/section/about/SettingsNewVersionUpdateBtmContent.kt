@@ -25,8 +25,8 @@ import androidx.compose.ui.unit.dp
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.Constants
-import com.sakethh.linkora.utils.bottomNavPaddingAcrossPlatforms
-import com.sakethh.linkora.utils.openUriOrNotify
+import com.sakethh.linkora.ui.utils.bottomNavPaddingAcrossPlatforms
+import com.sakethh.linkora.ui.utils.openUriOrNotify
 import com.sakethh.linkora.utils.replaceActual
 import kotlinx.coroutines.launch
 

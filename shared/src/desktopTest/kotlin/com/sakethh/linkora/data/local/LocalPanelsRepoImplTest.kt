@@ -5,9 +5,9 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.sakethh.linkora.data.local.dao.FoldersDao
 import com.sakethh.linkora.data.local.dao.PanelsDao
 import com.sakethh.linkora.data.local.repository.LocalPanelsRepoImpl
+import com.sakethh.linkora.data.remote.dto.server.Correlation
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.Result
-import com.sakethh.linkora.domain.dto.server.Correlation
 import com.sakethh.linkora.domain.model.Folder
 import com.sakethh.linkora.domain.model.panel.Panel
 import com.sakethh.linkora.domain.model.panel.PanelFolder
@@ -65,7 +65,7 @@ class LocalPanelsRepoImplTest {
                 every { serverBaseUrl } returns "https://server.linkora.com"
                 every { serverSecurityToken } returns "mock-auth-token"
                 every { correlation } returns
-                    Correlation(
+                    com.sakethh.linkora.data.remote.dto.server.Correlation(
                         id = "test-correlation-id",
                         clientName = "test-client",
                     )

@@ -12,11 +12,11 @@ import androidx.room3.RoomDatabase
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.sakethh.linkora.data.local.LocalDatabase
 import com.sakethh.linkora.data.local.WebCaptureDatabaseManager
+import com.sakethh.linkora.data.remote.dto.server.Correlation
 import com.sakethh.linkora.di.DependencyContainer
 import com.sakethh.linkora.di.LinkoraSDK
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.SyncType
-import com.sakethh.linkora.domain.dto.server.Correlation
 import com.sakethh.linkora.domain.model.ServerConnection
 import com.sakethh.linkora.platform.FileManager
 import com.sakethh.linkora.platform.NativeUtils
@@ -27,7 +27,7 @@ import com.sakethh.linkora.ui.screens.settings.section.data.ExportLocationType
 import com.sakethh.linkora.ui.utils.linkoraLog
 import com.sakethh.linkora.utils.AndroidConstants
 import com.sakethh.linkora.utils.Constants
-import com.sakethh.linkora.utils.collectIndefinitelyAndReportToUI
+import com.sakethh.linkora.ui.utils.collectIndefinitelyAndReportToUI
 import com.sakethh.linkora.utils.currentAndroidPlatform
 import com.sakethh.linkora.utils.getDefaultFolder
 import com.sakethh.linkora.utils.getPOSIXPathFromSafUri
@@ -159,7 +159,11 @@ class LinkoraApp : Application() {
                         AppPreferences.SERVER_CORRELATION,
                     )
                     ?.run {
-                        Json.decodeFromString<Correlation>(this)
+                        Json.decodeFromString<
+                            com.sakethh.linkora.data.remote.dto.server.Correlation,
+                        >(
+                            this,
+                        )
                     } ?: return@launch
 
             linkoraLog("syncing data...")

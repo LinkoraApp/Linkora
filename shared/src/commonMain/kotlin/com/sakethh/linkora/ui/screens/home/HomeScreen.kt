@@ -62,10 +62,10 @@ import com.sakethh.linkora.ui.LocalNavController
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.CollectionLayoutManager
 import com.sakethh.linkora.ui.components.sorting.SortingIconButton
-import com.sakethh.linkora.ui.domain.CurrentFABContext
-import com.sakethh.linkora.ui.domain.ScreenType
-import com.sakethh.linkora.ui.domain.model.CollectionDetailPaneInfo
-import com.sakethh.linkora.ui.domain.model.CollectionType
+import com.sakethh.linkora.ui.config.CurrentFABContext
+import com.sakethh.linkora.ui.config.ScreenType
+import com.sakethh.linkora.ui.model.CollectionDetailPaneInfo
+import com.sakethh.linkora.ui.model.CollectionType
 import com.sakethh.linkora.ui.navigation.Navigation
 import com.sakethh.linkora.ui.screens.DataEmptyScreen
 import com.sakethh.linkora.ui.screens.LoadingScreen
@@ -73,8 +73,8 @@ import com.sakethh.linkora.ui.utils.UIEvent
 import com.sakethh.linkora.ui.utils.UIEvent.pushUIEvent
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.Constants
-import com.sakethh.linkora.utils.highlightOnFocused
-import com.sakethh.linkora.utils.openUriOrNotify
+import com.sakethh.linkora.ui.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.openUriOrNotify
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 

@@ -1,15 +1,15 @@
 package com.sakethh.linkora.data.remote.repository
 
+import com.sakethh.linkora.data.remote.dto.server.IDBasedDTO
+import com.sakethh.linkora.data.remote.dto.server.NewItemResponseDTO
+import com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse
+import com.sakethh.linkora.data.remote.dto.server.link.AddLinkDTO
+import com.sakethh.linkora.data.remote.dto.server.link.DeleteDuplicateLinksDTO
+import com.sakethh.linkora.data.remote.dto.server.link.LinkDTO
+import com.sakethh.linkora.data.remote.dto.server.link.UpdateNoteOfALinkDTO
+import com.sakethh.linkora.data.remote.dto.server.link.UpdateTitleOfTheLinkDTO
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.SyncServerRoute
-import com.sakethh.linkora.domain.dto.server.IDBasedDTO
-import com.sakethh.linkora.domain.dto.server.NewItemResponseDTO
-import com.sakethh.linkora.domain.dto.server.TimeStampBasedResponse
-import com.sakethh.linkora.domain.dto.server.link.AddLinkDTO
-import com.sakethh.linkora.domain.dto.server.link.DeleteDuplicateLinksDTO
-import com.sakethh.linkora.domain.dto.server.link.LinkDTO
-import com.sakethh.linkora.domain.dto.server.link.UpdateNoteOfALinkDTO
-import com.sakethh.linkora.domain.dto.server.link.UpdateTitleOfTheLinkDTO
 import com.sakethh.linkora.domain.repository.remote.RemoteLinksRepo
 import com.sakethh.linkora.utils.getFlow
 import com.sakethh.linkora.utils.postFlow
@@ -21,7 +21,9 @@ class RemoteLinksRepoImpl(
     private val baseUrl: suspend () -> String,
     private val authToken: suspend () -> String,
 ) : RemoteLinksRepo {
-    override suspend fun addANewLink(addLinkDTO: AddLinkDTO): Flow<Result<NewItemResponseDTO>> =
+    override suspend fun addANewLink(
+        addLinkDTO: com.sakethh.linkora.data.remote.dto.server.link.AddLinkDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.NewItemResponseDTO>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -30,7 +32,9 @@ class RemoteLinksRepoImpl(
             outgoingBody = addLinkDTO,
         )
 
-    override suspend fun deleteALink(idBasedDTO: IDBasedDTO): Flow<Result<TimeStampBasedResponse>> =
+    override suspend fun deleteALink(
+        idBasedDTO: com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -40,8 +44,9 @@ class RemoteLinksRepoImpl(
         )
 
     override suspend fun updateLinkTitle(
-        updateTitleOfTheLinkDTO: UpdateTitleOfTheLinkDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        updateTitleOfTheLinkDTO:
+            com.sakethh.linkora.data.remote.dto.server.link.UpdateTitleOfTheLinkDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -51,8 +56,8 @@ class RemoteLinksRepoImpl(
         )
 
     override suspend fun updateALinkNote(
-        updateNoteOfALinkDTO: UpdateNoteOfALinkDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        updateNoteOfALinkDTO: com.sakethh.linkora.data.remote.dto.server.link.UpdateNoteOfALinkDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -62,8 +67,8 @@ class RemoteLinksRepoImpl(
         )
 
     override suspend fun archiveALink(
-        idBasedDTO: IDBasedDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        idBasedDTO: com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -73,8 +78,8 @@ class RemoteLinksRepoImpl(
         )
 
     override suspend fun unArchiveALink(
-        idBasedDTO: IDBasedDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        idBasedDTO: com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -84,8 +89,8 @@ class RemoteLinksRepoImpl(
         )
 
     override suspend fun markALinkAsImp(
-        idBasedDTO: IDBasedDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        idBasedDTO: com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -95,8 +100,8 @@ class RemoteLinksRepoImpl(
         )
 
     override suspend fun markALinkAsNonImp(
-        idBasedDTO: IDBasedDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        idBasedDTO: com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -105,7 +110,9 @@ class RemoteLinksRepoImpl(
             outgoingBody = idBasedDTO,
         )
 
-    override suspend fun updateLink(linkDTO: LinkDTO): Flow<Result<TimeStampBasedResponse>> =
+    override suspend fun updateLink(
+        linkDTO: com.sakethh.linkora.data.remote.dto.server.link.LinkDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -115,8 +122,9 @@ class RemoteLinksRepoImpl(
         )
 
     override suspend fun deleteDuplicateLinks(
-        deleteDuplicateLinksDTO: DeleteDuplicateLinksDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        deleteDuplicateLinksDTO:
+            com.sakethh.linkora.data.remote.dto.server.link.DeleteDuplicateLinksDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -126,7 +134,7 @@ class RemoteLinksRepoImpl(
         )
 
     override suspend fun forceSetDefaultFolderToInternalIds():
-        Flow<Result<TimeStampBasedResponse>> =
+        Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         getFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,

@@ -11,7 +11,7 @@ import com.mikepenz.aboutlibraries.ui.compose.produceLibraries
 import com.sakethh.linkora.shared.generated.resources.Res
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingsSectionScaffold
-import com.sakethh.linkora.utils.addEdgeToEdgeScaffoldPadding
+import com.sakethh.linkora.ui.utils.addEdgeToEdgeScaffoldPadding
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -13,58 +13,65 @@ import androidx.compose.ui.unit.sp
 import com.sakethh.linkora.shared.generated.resources.Res
 import com.sakethh.linkora.shared.generated.resources.googleSansFlex
 import com.sakethh.linkora.shared.generated.resources.momo_signature
-import com.sakethh.linkora.ui.domain.Font
 import org.jetbrains.compose.resources.Font
 
 val googleSansFlexFontFamily
-    @Composable get() = FontFamily(
-        Font(
-            resource = Res.font.googleSansFlex,
-            weight = FontWeight.Normal,
-            variationSettings = FontVariation.Settings(
-                FontVariation.weight(460),
-                FontVariation.width(102f)
+    @Composable
+    get() =
+        FontFamily(
+            Font(
+                resource = Res.font.googleSansFlex,
+                weight = FontWeight.Normal,
+                variationSettings =
+                    FontVariation.Settings(
+                        FontVariation.weight(460),
+                        FontVariation.width(102f),
+                    ),
             ),
-        ),
-        Font(
-            resource = Res.font.googleSansFlex,
-            weight = FontWeight.Medium,
-            variationSettings = FontVariation.Settings(
-                FontVariation.weight(560),
-                FontVariation.width(102f)
+            Font(
+                resource = Res.font.googleSansFlex,
+                weight = FontWeight.Medium,
+                variationSettings =
+                    FontVariation.Settings(
+                        FontVariation.weight(560),
+                        FontVariation.width(102f),
+                    ),
             ),
-        ),
-        Font(
-            resource = Res.font.googleSansFlex,
-            weight = FontWeight.SemiBold,
-            variationSettings = FontVariation.Settings(
-                FontVariation.weight(660),
-                FontVariation.width(102f)
+            Font(
+                resource = Res.font.googleSansFlex,
+                weight = FontWeight.SemiBold,
+                variationSettings =
+                    FontVariation.Settings(
+                        FontVariation.weight(660),
+                        FontVariation.width(102f),
+                    ),
             ),
-        ),
-    )
+        )
 
 @Composable
 private fun cursiveFontFamily() =
     FontFamily(Font(resource = Res.font.momo_signature, weight = FontWeight.Normal))
 
 val MaterialTheme.wordmarkStyle: TextStyle
-    @Composable get() = TextStyle(
-        fontFamily = cursiveFontFamily(),
-        fontWeight = FontWeight.Normal,
-        fontSize = 24.sp,
-    )
+    @Composable
+    get() =
+        TextStyle(
+            fontFamily = cursiveFontFamily(),
+            fontWeight = FontWeight.Normal,
+            fontSize = 24.sp,
+        )
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun linkoraTypography(preferredFont: Font, fontScale: Float): Typography {
     val fontFamily = googleSansFlexFontFamily
 
-    fun style(weight: FontWeight, size: TextUnit) = TextStyle(
-        fontFamily = fontFamily,
-        fontWeight = weight,
-        fontSize = size * fontScale,
-    )
+    fun style(weight: FontWeight, size: TextUnit) =
+        TextStyle(
+            fontFamily = fontFamily,
+            fontWeight = weight,
+            fontSize = size * fontScale,
+        )
 
     return Typography(
         displayLarge = style(FontWeight.Normal, 57.sp),

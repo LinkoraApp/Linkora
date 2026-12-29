@@ -1,34 +1,12 @@
 package com.sakethh.linkora.data.remote.repository.sync
 
+import com.sakethh.linkora.data.remote.sync.WebSocketEvent
 import com.sakethh.linkora.domain.DeleteMultipleItemsDTO
 import com.sakethh.linkora.domain.LinkSaveConfig
 import com.sakethh.linkora.domain.LinkType
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.SyncServerRoute
-import com.sakethh.linkora.domain.dto.server.ArchiveMultipleItemsDTO
-import com.sakethh.linkora.domain.dto.server.CopyItemsSocketResponseDTO
-import com.sakethh.linkora.domain.dto.server.Correlation
-import com.sakethh.linkora.domain.dto.server.DeleteEverythingDTO
-import com.sakethh.linkora.domain.dto.server.IDBasedDTO
-import com.sakethh.linkora.domain.dto.server.MarkItemsRegularDTO
-import com.sakethh.linkora.domain.dto.server.MoveItemsDTO
-import com.sakethh.linkora.domain.dto.server.TimeStampBasedResponse
-import com.sakethh.linkora.domain.dto.server.folder.FolderDTO
-import com.sakethh.linkora.domain.dto.server.folder.MarkSelectedFoldersAsRootDTO
-import com.sakethh.linkora.domain.dto.server.folder.UpdateFolderNameDTO
-import com.sakethh.linkora.domain.dto.server.folder.UpdateFolderNoteDTO
-import com.sakethh.linkora.domain.dto.server.link.DeleteDuplicateLinksDTO
-import com.sakethh.linkora.domain.dto.server.link.LinkDTO
-import com.sakethh.linkora.domain.dto.server.link.UpdateNoteOfALinkDTO
-import com.sakethh.linkora.domain.dto.server.link.UpdateTitleOfTheLinkDTO
-import com.sakethh.linkora.domain.dto.server.panel.DeleteAFolderFromAPanelDTO
-import com.sakethh.linkora.domain.dto.server.panel.PanelDTO
-import com.sakethh.linkora.domain.dto.server.panel.PanelFolderDTO
-import com.sakethh.linkora.domain.dto.server.panel.UpdatePanelNameDTO
-import com.sakethh.linkora.domain.dto.server.tag.RenameTagDTO
-import com.sakethh.linkora.domain.dto.server.tag.TagDTO
 import com.sakethh.linkora.domain.model.Folder
-import com.sakethh.linkora.domain.model.WebSocketEvent
 import com.sakethh.linkora.domain.model.link.Link
 import com.sakethh.linkora.domain.model.panel.Panel
 import com.sakethh.linkora.domain.model.panel.PanelFolder
@@ -41,7 +19,7 @@ import com.sakethh.linkora.domain.repository.local.LocalPanelsRepo
 import com.sakethh.linkora.domain.repository.local.LocalTagsRepo
 import com.sakethh.linkora.domain.repository.local.PreferencesRepository
 import com.sakethh.linkora.domain.repository.remote.RemoteSyncRepo
-import com.sakethh.linkora.ui.domain.model.LinkTagsPair
+import com.sakethh.linkora.ui.model.LinkTagsPair
 import com.sakethh.linkora.ui.utils.linkoraLog
 import com.sakethh.linkora.utils.Constants
 import com.sakethh.linkora.utils.Utils.json
@@ -70,7 +48,7 @@ class LocalDataUpdateService(
         }
     }
 
-    fun Correlation?.isSameAsCurrentClient(): Boolean =
+    fun com.sakethh.linkora.data.remote.dto.server.Correlation?.isSameAsCurrentClient(): Boolean =
         this?.id == preferencesRepository.getCurrentPreferencesState().correlation.id
 
     suspend fun updateLocalDBAccordingToEvent(deserializedWebSocketEvent: WebSocketEvent) {
@@ -86,7 +64,11 @@ class LocalDataUpdateService(
         when (currentRoute) {
             SyncServerRoute.UPDATE_FOLDER -> {
                 val folderDTO =
-                    json.decodeFromJsonElement<FolderDTO>(deserializedWebSocketEvent.payload)
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.folder.FolderDTO,
+                    >(
+                        deserializedWebSocketEvent.payload,
+                    )
                 if (folderDTO.correlation.isSameAsCurrentClient()) {
                     preferencesRepository.updateLastSyncedWithServerTimeStamp(
                         folderDTO.eventTimestamp,
@@ -121,7 +103,12 @@ class LocalDataUpdateService(
             }
 
             SyncServerRoute.CREATE_TAG -> {
-                val tagDto = Json.decodeFromJsonElement<TagDTO>(deserializedWebSocketEvent.payload)
+                val tagDto =
+                    Json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.tag.TagDTO,
+                    >(
+                        deserializedWebSocketEvent.payload,
+                    )
                 if (tagDto.correlation.isSameAsCurrentClient()) {
                     preferencesRepository.updateLastSyncedWithServerTimeStamp(tagDto.eventTimestamp)
                     return
@@ -141,7 +128,11 @@ class LocalDataUpdateService(
 
             SyncServerRoute.DELETE_TAG -> {
                 val iDBasedDTO =
-                    Json.decodeFromJsonElement<IDBasedDTO>(deserializedWebSocketEvent.payload)
+                    Json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                    >(
+                        deserializedWebSocketEvent.payload,
+                    )
                 if (iDBasedDTO.correlation.isSameAsCurrentClient()) {
                     preferencesRepository.updateLastSyncedWithServerTimeStamp(
                         iDBasedDTO.eventTimestamp,
@@ -158,7 +149,11 @@ class LocalDataUpdateService(
 
             SyncServerRoute.RENAME_TAG -> {
                 val renameTagDTO =
-                    Json.decodeFromJsonElement<RenameTagDTO>(deserializedWebSocketEvent.payload)
+                    Json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.tag.RenameTagDTO,
+                    >(
+                        deserializedWebSocketEvent.payload,
+                    )
                 if (renameTagDTO.correlation.isSameAsCurrentClient()) {
                     preferencesRepository.updateLastSyncedWithServerTimeStamp(
                         renameTagDTO.eventTimestamp,
@@ -176,7 +171,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.COPY_EXISTING_ITEMS -> {
                 val copyItemsSocketResponseDTO =
-                    Json.decodeFromJsonElement<CopyItemsSocketResponseDTO>(
+                    Json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.CopyItemsSocketResponseDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
                 if (copyItemsSocketResponseDTO.correlation.isSameAsCurrentClient()) {
@@ -194,7 +191,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.UNARCHIVE_MULTIPLE_ITEMS -> {
                 val markItemsRegularDTO =
-                    Json.decodeFromJsonElement<MarkItemsRegularDTO>(
+                    Json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.MarkItemsRegularDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
                 if (markItemsRegularDTO.correlation.isSameAsCurrentClient()) {
@@ -220,7 +219,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.DELETE_EVERYTHING -> {
                 val deleteEverythingDTO =
-                    Json.decodeFromJsonElement<DeleteEverythingDTO>(
+                    Json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.DeleteEverythingDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
                 if (deleteEverythingDTO.correlation.isSameAsCurrentClient()) {
@@ -266,7 +267,11 @@ class LocalDataUpdateService(
 
             SyncServerRoute.MOVE_EXISTING_ITEMS -> {
                 val moveItemsDTO =
-                    Json.decodeFromJsonElement<MoveItemsDTO>(deserializedWebSocketEvent.payload)
+                    Json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.MoveItemsDTO,
+                    >(
+                        deserializedWebSocketEvent.payload,
+                    )
 
                 if (moveItemsDTO.correlation.isSameAsCurrentClient()) {
                     preferencesRepository.updateLastSyncedWithServerTimeStamp(
@@ -296,7 +301,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.ARCHIVE_MULTIPLE_ITEMS -> {
                 val archiveMoveItemsDTO =
-                    Json.decodeFromJsonElement<ArchiveMultipleItemsDTO>(
+                    Json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.ArchiveMultipleItemsDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -324,7 +331,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.MARK_FOLDERS_AS_ROOT -> {
                 val markSelectedFoldersAsRootDTO =
-                    Json.decodeFromJsonElement<MarkSelectedFoldersAsRootDTO>(
+                    Json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.folder.MarkSelectedFoldersAsRootDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
                 if (markSelectedFoldersAsRootDTO.correlation.isSameAsCurrentClient()) {
@@ -346,7 +355,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.DELETE_DUPLICATE_LINKS -> {
                 val deleteDuplicateLinksDTO =
-                    Json.decodeFromJsonElement<DeleteDuplicateLinksDTO>(
+                    Json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.link.DeleteDuplicateLinksDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -370,7 +381,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.CREATE_FOLDER -> {
                 val folderDto =
-                    json.decodeFromJsonElement<FolderDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.folder.FolderDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
                 if (folderDto.correlation.isSameAsCurrentClient()) {
@@ -404,7 +417,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.DELETE_FOLDER -> {
                 val idBasedDTO =
-                    json.decodeFromJsonElement<IDBasedDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
                 if (idBasedDTO.correlation.isSameAsCurrentClient()) {
@@ -424,7 +439,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.MARK_FOLDER_AS_ARCHIVE -> {
                 val idBasedDTO =
-                    json.decodeFromJsonElement<IDBasedDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
                 if (idBasedDTO.correlation.isSameAsCurrentClient()) {
@@ -447,7 +464,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.MARK_AS_REGULAR_FOLDER -> {
                 val idBasedDTO =
-                    json.decodeFromJsonElement<IDBasedDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
                 if (idBasedDTO.correlation.isSameAsCurrentClient()) {
@@ -470,7 +489,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.UPDATE_FOLDER_NAME -> {
                 val updateFolderNameDTO =
-                    json.decodeFromJsonElement<UpdateFolderNameDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.folder.UpdateFolderNameDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
                 if (updateFolderNameDTO.correlation.isSameAsCurrentClient()) {
@@ -503,7 +524,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.UPDATE_FOLDER_NOTE -> {
                 val updateFolderNoteDTO =
-                    json.decodeFromJsonElement<UpdateFolderNoteDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.folder.UpdateFolderNoteDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
                 if (updateFolderNoteDTO.correlation.isSameAsCurrentClient()) {
@@ -536,7 +559,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.DELETE_FOLDER_NOTE -> {
                 val idBasedDTO =
-                    json.decodeFromJsonElement<IDBasedDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
                 if (idBasedDTO.correlation.isSameAsCurrentClient()) {
@@ -568,7 +593,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.UPDATE_LINK_TITLE -> {
                 val updateTitleOfTheLinkDTO =
-                    json.decodeFromJsonElement<UpdateTitleOfTheLinkDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.link.UpdateTitleOfTheLinkDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -593,7 +620,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.UPDATE_LINK_NOTE -> {
                 val updateNoteOfALinkDTO =
-                    json.decodeFromJsonElement<UpdateNoteOfALinkDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.link.UpdateNoteOfALinkDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -618,7 +647,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.DELETE_A_LINK -> {
                 val idBasedDTO =
-                    json.decodeFromJsonElement<IDBasedDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -639,7 +670,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.ARCHIVE_LINK -> {
                 val idBasedDTO =
-                    json.decodeFromJsonElement<IDBasedDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -660,7 +693,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.UNARCHIVE_LINK -> {
                 val idBasedDTO =
-                    json.decodeFromJsonElement<IDBasedDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -686,7 +721,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.MARK_AS_IMP -> {
                 val idBasedDTO =
-                    json.decodeFromJsonElement<IDBasedDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -713,7 +750,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.UNMARK_AS_IMP -> {
                 val idBasedDTO =
-                    json.decodeFromJsonElement<IDBasedDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -737,7 +776,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.UPDATE_LINK -> {
                 val linkDTO =
-                    json.decodeFromJsonElement<LinkDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.link.LinkDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -789,7 +830,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.CREATE_A_NEW_LINK -> {
                 val linkDTO =
-                    json.decodeFromJsonElement<LinkDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.link.LinkDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
                 linkoraLog("Received ${linkDTO.linkTags}")
@@ -834,7 +877,11 @@ class LocalDataUpdateService(
 
             SyncServerRoute.ADD_A_NEW_PANEL -> {
                 val panelDTO =
-                    json.decodeFromJsonElement<PanelDTO>(deserializedWebSocketEvent.payload)
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.panel.PanelDTO,
+                    >(
+                        deserializedWebSocketEvent.payload,
+                    )
 
                 if (panelDTO.correlation.isSameAsCurrentClient()) {
                     preferencesRepository.updateLastSyncedWithServerTimeStamp(
@@ -857,7 +904,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.ADD_A_NEW_FOLDER_IN_A_PANEL -> {
                 val panelFolderDTO =
-                    json.decodeFromJsonElement<PanelFolderDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.panel.PanelFolderDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -889,7 +938,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.DELETE_A_PANEL -> {
                 val idBasedDTO =
-                    json.decodeFromJsonElement<IDBasedDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -912,7 +963,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.UPDATE_A_PANEL_NAME -> {
                 val updatePanelNameDTO =
-                    json.decodeFromJsonElement<UpdatePanelNameDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.panel.UpdatePanelNameDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -937,7 +990,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.DELETE_A_FOLDER_FROM_ALL_PANELS -> {
                 val idBasedDTO =
-                    json.decodeFromJsonElement<IDBasedDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -959,7 +1014,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.DELETE_A_FOLDER_FROM_A_PANEL -> {
                 val deleteAFolderFromAPanelDTO =
-                    json.decodeFromJsonElement<DeleteAFolderFromAPanelDTO>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.panel.DeleteAFolderFromAPanelDTO,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
 
@@ -1003,7 +1060,9 @@ class LocalDataUpdateService(
 
             SyncServerRoute.FORCE_SET_DEFAULT_FOLDER_TO_INTERNAL_IDS -> {
                 val timeStampBasedResponse =
-                    json.decodeFromJsonElement<TimeStampBasedResponse>(
+                    json.decodeFromJsonElement<
+                        com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse,
+                    >(
                         deserializedWebSocketEvent.payload,
                     )
                 localLinksRepo

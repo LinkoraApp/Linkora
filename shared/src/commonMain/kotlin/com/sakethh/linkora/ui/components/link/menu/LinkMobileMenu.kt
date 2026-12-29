@@ -40,8 +40,8 @@ import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.CoilImage
 import com.sakethh.linkora.ui.components.link.TagsRow
 import com.sakethh.linkora.ui.components.menu.MenuNonImageHeader
-import com.sakethh.linkora.ui.domain.Layout
-import com.sakethh.linkora.ui.domain.model.LinkTagsPair
+import com.sakethh.linkora.ui.config.Layout
+import com.sakethh.linkora.ui.model.LinkTagsPair
 import com.sakethh.linkora.ui.screens.collections.components.ItemDivider
 import com.sakethh.linkora.ui.utils.EdgeType
 import com.sakethh.linkora.ui.utils.UIEvent

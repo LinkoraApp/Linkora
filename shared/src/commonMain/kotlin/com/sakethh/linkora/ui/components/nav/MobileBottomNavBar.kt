@@ -36,8 +36,8 @@ import com.sakethh.linkora.ui.LocalNavController
 import com.sakethh.linkora.ui.navigation.Navigation
 import com.sakethh.linkora.ui.screens.collections.CollectionsScreenVM
 import com.sakethh.linkora.utils.Constants
-import com.sakethh.linkora.utils.asLocalizedString
-import com.sakethh.linkora.utils.supportsWideDisplay
+import com.sakethh.linkora.ui.utils.asLocalizedString
+import com.sakethh.linkora.ui.utils.supportsWideDisplay
 import kotlin.time.Clock
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

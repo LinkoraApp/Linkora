@@ -58,16 +58,16 @@ import com.sakethh.linkora.shared.generated.resources.twitter
 import com.sakethh.linkora.ui.LocalFabController
 import com.sakethh.linkora.ui.LocalNavController
 import com.sakethh.linkora.ui.LocalizedStrings
-import com.sakethh.linkora.ui.domain.CurrentFABContext
-import com.sakethh.linkora.ui.domain.FABContext
+import com.sakethh.linkora.ui.config.CurrentFABContext
+import com.sakethh.linkora.ui.config.FABContext
 import com.sakethh.linkora.ui.navigation.Navigation
 import com.sakethh.linkora.ui.screens.collections.components.ItemDivider
 import com.sakethh.linkora.ui.theme.wordmarkStyle
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.utils.Constants
-import com.sakethh.linkora.utils.addEdgeToEdgeScaffoldPadding
-import com.sakethh.linkora.utils.highlightOnFocused
-import com.sakethh.linkora.utils.openUriOrNotify
+import com.sakethh.linkora.ui.utils.addEdgeToEdgeScaffoldPadding
+import com.sakethh.linkora.ui.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.openUriOrNotify
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 

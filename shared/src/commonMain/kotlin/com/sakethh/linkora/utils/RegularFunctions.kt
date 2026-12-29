@@ -1,19 +1,12 @@
 package com.sakethh.linkora.utils
 
 import LocalizedStrings
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.platform.UriHandler
-import androidx.compose.ui.unit.dp
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.Preference
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.model.Folder
-import com.sakethh.linkora.domain.model.Quadruple
 import com.sakethh.linkora.domain.onFailure
 import com.sakethh.linkora.domain.onSuccess
-import com.sakethh.linkora.ui.utils.UIEvent
 import io.ktor.client.HttpClient
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
@@ -254,20 +247,3 @@ fun floatPreference(
     readFromCurrentState: (AppPreferences) -> Float,
     writeToCurrentState: (AppPreferences, Float) -> AppPreferences,
 ) = Preference.FloatKey(key, readFromCurrentState, writeToCurrentState)
-
-@Composable
-fun supportsWideDisplay(): Boolean =
-    with(LocalDensity.current) {
-        LocalWindowInfo.current.containerSize.width.toDp() >= 840.dp
-    }
-
-suspend fun UriHandler.openUriOrNotify(uri: String, localizedStrings: LocalizedStrings) {
-    try {
-        openUri(uri)
-    } catch (e: Exception) {
-        e.printStackTrace()
-        UIEvent.pushUIEvent(
-            UIEvent.Type.ShowSnackbar(localizedStrings.CouldntOpenLinkInBrowser),
-        )
-    }
-}

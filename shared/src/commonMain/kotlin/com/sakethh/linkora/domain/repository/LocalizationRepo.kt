@@ -1,8 +1,8 @@
 package com.sakethh.linkora.domain.repository
 
 import LocalizedStrings
+import com.sakethh.linkora.data.remote.dto.localization.LocalizationInfoDTO
 import com.sakethh.linkora.domain.Result
-import com.sakethh.linkora.domain.dto.localization.LocalizationInfoDTO
 import com.sakethh.linkora.domain.model.localization.LocalizedLanguage
 import com.sakethh.linkora.domain.model.localization.LocalizedString
 import kotlinx.coroutines.flow.Flow
@@ -10,7 +10,8 @@ import kotlinx.coroutines.flow.StateFlow
 
 interface LocalizationRepo {
     interface Remote {
-        fun getLanguagesFromServer(): Flow<Result<LocalizationInfoDTO>>
+        fun getLanguagesFromServer():
+            Flow<Result<com.sakethh.linkora.data.remote.dto.localization.LocalizationInfoDTO>>
 
         suspend fun getLanguagePackFromServer(
             languageCode: String,

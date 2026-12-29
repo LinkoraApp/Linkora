@@ -7,9 +7,9 @@ import com.sakethh.linkora.domain.model.FlatChildFolderData
 import com.sakethh.linkora.domain.model.Folder
 import com.sakethh.linkora.ui.LastSeenId
 import com.sakethh.linkora.ui.LastSeenString
-import com.sakethh.linkora.ui.domain.PaginationState
-import com.sakethh.linkora.ui.domain.model.CollectionDetailPaneInfo
-import com.sakethh.linkora.ui.domain.model.LinkTagsPair
+import com.sakethh.linkora.ui.state.PaginationState
+import com.sakethh.linkora.ui.model.CollectionDetailPaneInfo
+import com.sakethh.linkora.ui.model.LinkTagsPair
 import kotlinx.coroutines.flow.StateFlow
 
 @Stable

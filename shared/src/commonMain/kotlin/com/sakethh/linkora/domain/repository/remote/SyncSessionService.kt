@@ -1,6 +1,6 @@
 package com.sakethh.linkora.domain.repository.remote
 
-import com.sakethh.linkora.domain.dto.server.Correlation
+import com.sakethh.linkora.data.remote.dto.server.Correlation
 import com.sakethh.linkora.domain.model.ServerConnection
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -29,7 +29,7 @@ interface SyncSessionService {
      */
     suspend fun start(
         lastSynced: Long,
-        correlation: Correlation,
+        correlation: com.sakethh.linkora.data.remote.dto.server.Correlation,
         serverConnection: ServerConnection,
         bypassCertCheck: Boolean,
     ): Flow<SyncState>

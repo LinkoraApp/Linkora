@@ -22,9 +22,9 @@ import com.sakethh.linkora.domain.repository.local.PreferencesRepository
 import com.sakethh.linkora.ui.LastSeenId
 import com.sakethh.linkora.ui.LastSeenString
 import com.sakethh.linkora.ui.Paginator
-import com.sakethh.linkora.ui.domain.PaginationState
+import com.sakethh.linkora.ui.state.PaginationState
 import com.sakethh.linkora.utils.Constants
-import com.sakethh.linkora.utils.asStateInWhileSubscribed
+import com.sakethh.linkora.ui.utils.asStateInWhileSubscribed
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 import kotlinx.coroutines.Dispatchers

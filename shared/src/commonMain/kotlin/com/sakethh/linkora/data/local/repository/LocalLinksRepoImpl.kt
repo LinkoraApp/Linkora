@@ -2,36 +2,29 @@ package com.sakethh.linkora.data.local.repository
 
 import com.fleeksoft.ksoup.parser.Parser
 import com.fleeksoft.ksoup.parser.StreamParser
+import com.sakethh.linkora.data.asAddLinkDTO
+import com.sakethh.linkora.data.asLinkDTO
 import com.sakethh.linkora.data.local.dao.FoldersDao
 import com.sakethh.linkora.data.local.dao.LinksDao
 import com.sakethh.linkora.data.local.dao.TagsDao
+import com.sakethh.linkora.data.mapToResultFlow
 import com.sakethh.linkora.domain.LinkSaveConfig
 import com.sakethh.linkora.domain.LinkType
 import com.sakethh.linkora.domain.MediaType
 import com.sakethh.linkora.domain.RefreshLinkType
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.SyncServerRoute
-import com.sakethh.linkora.domain.asAddLinkDTO
-import com.sakethh.linkora.domain.asLinkDTO
-import com.sakethh.linkora.domain.dto.server.IDBasedDTO
-import com.sakethh.linkora.domain.dto.server.ProxyInfoDTO
-import com.sakethh.linkora.domain.dto.server.link.DeleteDuplicateLinksDTO
-import com.sakethh.linkora.domain.dto.server.link.UpdateNoteOfALinkDTO
-import com.sakethh.linkora.domain.dto.server.link.UpdateTitleOfTheLinkDTO
-import com.sakethh.linkora.domain.dto.twitter.TwitterMetaDataDTO
-import com.sakethh.linkora.domain.mapToResultFlow
 import com.sakethh.linkora.domain.model.PendingSyncQueue
 import com.sakethh.linkora.domain.model.ScrapedLinkInfo
 import com.sakethh.linkora.domain.model.link.Link
 import com.sakethh.linkora.domain.model.tag.LinkTag
-import com.sakethh.linkora.domain.model.tag.LinkTagDTO
 import com.sakethh.linkora.domain.repository.local.LocalLinksRepo
 import com.sakethh.linkora.domain.repository.local.PendingSyncQueueRepo
 import com.sakethh.linkora.domain.repository.local.PreferencesRepository
 import com.sakethh.linkora.domain.repository.remote.RemoteLinksRepo
 import com.sakethh.linkora.platform.NativeUtils
 import com.sakethh.linkora.platform.PlatformIODispatcher
-import com.sakethh.linkora.ui.domain.model.LinkTagsPair
+import com.sakethh.linkora.ui.model.LinkTagsPair
 import com.sakethh.linkora.utils.Constants
 import com.sakethh.linkora.utils.Sorting
 import com.sakethh.linkora.utils.canPushToServer
@@ -388,7 +381,7 @@ class LocalLinksRepoImpl(
                     parameter("url", url)
                     userAgent(primaryUserAgent())
                 }
-                .body<ProxyInfoDTO>()
+                .body<com.sakethh.linkora.data.remote.dto.server.ProxyInfoDTO>()
         return ScrapedLinkInfo(
             title = proxyResponse.title ?: "",
             imgUrl = proxyResponse.image ?: "",
@@ -400,7 +393,7 @@ class LocalLinksRepoImpl(
         val vxTwitterResponseBody =
             standardClient
                 .get("https://api.vxtwitter.com/${tweetURL.substringAfter(".com/")}")
-                .body<TwitterMetaDataDTO>()
+                .body<com.sakethh.linkora.data.remote.dto.twitter.TwitterMetaDataDTO>()
         return ScrapedLinkInfo(
             title = vxTwitterResponseBody.text,
             imgUrl =
@@ -522,12 +515,13 @@ class LocalLinksRepoImpl(
             remoteOperation = {
                 require(remoteId != null)
                 remoteLinksRepo.updateALinkNote(
-                    UpdateNoteOfALinkDTO(
-                        linkId,
-                        "",
-                        eventTimestamp,
-                        preferences.correlation,
-                    ),
+                    com.sakethh.linkora.data.remote.dto.server.link
+                        .UpdateNoteOfALinkDTO(
+                            linkId,
+                            "",
+                            eventTimestamp,
+                            preferences.correlation,
+                        ),
                 )
             },
             remoteOperationOnSuccess = {
@@ -540,12 +534,13 @@ class LocalLinksRepoImpl(
                         operation = SyncServerRoute.UPDATE_LINK_NOTE.name,
                         payload =
                             Json.encodeToString(
-                                UpdateNoteOfALinkDTO(
-                                    linkId,
-                                    newNote = "",
-                                    eventTimestamp = eventTimestamp,
-                                    preferences.correlation,
-                                ),
+                                com.sakethh.linkora.data.remote.dto.server.link
+                                    .UpdateNoteOfALinkDTO(
+                                        linkId,
+                                        newNote = "",
+                                        eventTimestamp = eventTimestamp,
+                                        preferences.correlation,
+                                    ),
                             ),
                     ),
                 )
@@ -571,7 +566,7 @@ class LocalLinksRepoImpl(
             remoteOperation = {
                 require(remoteId != null)
                 remoteLinksRepo.deleteALink(
-                    IDBasedDTO(
+                    com.sakethh.linkora.data.remote.dto.server.IDBasedDTO(
                         remoteId,
                         eventTimestamp,
                         correlation = preferences.correlation,
@@ -588,11 +583,12 @@ class LocalLinksRepoImpl(
                             operation = SyncServerRoute.DELETE_A_LINK.name,
                             payload =
                                 Json.encodeToString(
-                                    IDBasedDTO(
-                                        remoteId,
-                                        getSystemEpochSeconds(),
-                                        preferences.correlation,
-                                    ),
+                                    com.sakethh.linkora.data.remote.dto.server
+                                        .IDBasedDTO(
+                                            remoteId,
+                                            getSystemEpochSeconds(),
+                                            preferences.correlation,
+                                        ),
                                 ),
                         ),
                     )
@@ -625,7 +621,7 @@ class LocalLinksRepoImpl(
             remoteOperation = {
                 require(remoteId != null)
                 remoteLinksRepo.archiveALink(
-                    IDBasedDTO(
+                    com.sakethh.linkora.data.remote.dto.server.IDBasedDTO(
                         remoteId,
                         eventTimestamp,
                         preferences.correlation,
@@ -642,11 +638,12 @@ class LocalLinksRepoImpl(
                         operation = SyncServerRoute.ARCHIVE_LINK.name,
                         payload =
                             Json.encodeToString(
-                                IDBasedDTO(
-                                    linkId,
-                                    eventTimestamp,
-                                    preferences.correlation,
-                                ),
+                                com.sakethh.linkora.data.remote.dto.server
+                                    .IDBasedDTO(
+                                        linkId,
+                                        eventTimestamp,
+                                        preferences.correlation,
+                                    ),
                             ),
                     ),
                 )
@@ -673,12 +670,13 @@ class LocalLinksRepoImpl(
             remoteOperation = {
                 require(remoteId != null)
                 remoteLinksRepo.updateALinkNote(
-                    UpdateNoteOfALinkDTO(
-                        remoteId,
-                        newNote,
-                        eventTimestamp,
-                        preferences.correlation,
-                    ),
+                    com.sakethh.linkora.data.remote.dto.server.link
+                        .UpdateNoteOfALinkDTO(
+                            remoteId,
+                            newNote,
+                            eventTimestamp,
+                            preferences.correlation,
+                        ),
                 )
             },
             remoteOperationOnSuccess = {
@@ -691,12 +689,13 @@ class LocalLinksRepoImpl(
                         operation = SyncServerRoute.UPDATE_LINK_NOTE.name,
                         payload =
                             Json.encodeToString(
-                                UpdateNoteOfALinkDTO(
-                                    linkId = linkId,
-                                    newNote = newNote,
-                                    eventTimestamp = eventTimestamp,
-                                    preferences.correlation,
-                                ),
+                                com.sakethh.linkora.data.remote.dto.server.link
+                                    .UpdateNoteOfALinkDTO(
+                                        linkId = linkId,
+                                        newNote = newNote,
+                                        eventTimestamp = eventTimestamp,
+                                        preferences.correlation,
+                                    ),
                             ),
                     ),
                 )
@@ -723,12 +722,13 @@ class LocalLinksRepoImpl(
             remoteOperation = {
                 require(remoteId != null)
                 remoteLinksRepo.updateLinkTitle(
-                    UpdateTitleOfTheLinkDTO(
-                        remoteId,
-                        newTitle,
-                        eventTimestamp,
-                        preferences.correlation,
-                    ),
+                    com.sakethh.linkora.data.remote.dto.server.link
+                        .UpdateTitleOfTheLinkDTO(
+                            remoteId,
+                            newTitle,
+                            eventTimestamp,
+                            preferences.correlation,
+                        ),
                 )
             },
             remoteOperationOnSuccess = {
@@ -741,12 +741,13 @@ class LocalLinksRepoImpl(
                         operation = SyncServerRoute.UPDATE_LINK_TITLE.name,
                         payload =
                             Json.encodeToString(
-                                UpdateTitleOfTheLinkDTO(
-                                    linkId,
-                                    newTitle,
-                                    eventTimestamp,
-                                    preferences.correlation,
-                                ),
+                                com.sakethh.linkora.data.remote.dto.server.link
+                                    .UpdateTitleOfTheLinkDTO(
+                                        linkId,
+                                        newTitle,
+                                        eventTimestamp,
+                                        preferences.correlation,
+                                    ),
                             ),
                     ),
                 )
@@ -781,7 +782,10 @@ class LocalLinksRepoImpl(
         val remoteLinkTagDTOs =
             if (link.remoteId != null) {
                 updatedLinkTagsPair?.tags?.map {
-                    LinkTagDTO(linkId = link.remoteId, tagId = it.remoteId ?: -54545)
+                    com.sakethh.linkora.domain.model.tag.LinkTagDTO(
+                        linkId = link.remoteId,
+                        tagId = it.remoteId ?: -54545,
+                    )
                 }
             } else {
                 null
@@ -869,7 +873,10 @@ class LocalLinksRepoImpl(
         val remoteLinkTagDTOs =
             if (link.remoteId != null) {
                 tagsDao.getTags(link.localId).map {
-                    LinkTagDTO(linkId = link.remoteId, tagId = it.remoteId ?: -54545)
+                    com.sakethh.linkora.domain.model.tag.LinkTagDTO(
+                        linkId = link.remoteId,
+                        tagId = it.remoteId ?: -54545,
+                    )
                 }
             } else {
                 null
@@ -1004,16 +1011,17 @@ class LocalLinksRepoImpl(
             performRemoteOperation = !viaSocket,
             remoteOperation = {
                 remoteLinksRepo.deleteDuplicateLinks(
-                    DeleteDuplicateLinksDTO(
-                        linkIds =
-                            linksToBeDeleted
-                                .filter {
-                                    it.remoteId != null
-                                }
-                                .map { it.remoteId!! },
-                        eventTimestamp = eventTimestamp,
-                        correlation = preferences.correlation,
-                    ),
+                    com.sakethh.linkora.data.remote.dto.server.link
+                        .DeleteDuplicateLinksDTO(
+                            linkIds =
+                                linksToBeDeleted
+                                    .filter {
+                                        it.remoteId != null
+                                    }
+                                    .map { it.remoteId!! },
+                            eventTimestamp = eventTimestamp,
+                            correlation = preferences.correlation,
+                        ),
                 )
             },
             onRemoteOperationFailure = {
@@ -1022,18 +1030,19 @@ class LocalLinksRepoImpl(
                         operation = SyncServerRoute.DELETE_DUPLICATE_LINKS.name,
                         payload =
                             Json.encodeToString(
-                                DeleteDuplicateLinksDTO(
-                                    linkIds =
-                                        linksToBeDeleted
-                                            .filterNot {
-                                                it.remoteId == null
-                                            }
-                                            .map {
-                                                it.remoteId!!
-                                            },
-                                    eventTimestamp = eventTimestamp,
-                                    correlation = preferences.correlation,
-                                ),
+                                com.sakethh.linkora.data.remote.dto.server.link
+                                    .DeleteDuplicateLinksDTO(
+                                        linkIds =
+                                            linksToBeDeleted
+                                                .filterNot {
+                                                    it.remoteId == null
+                                                }
+                                                .map {
+                                                    it.remoteId!!
+                                                },
+                                        eventTimestamp = eventTimestamp,
+                                        correlation = preferences.correlation,
+                                    ),
                             ),
                     ),
                 )

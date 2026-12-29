@@ -2,13 +2,13 @@ package com.sakethh.linkora.data.local.repository
 
 import com.sakethh.linkora.data.local.dao.FoldersDao
 import com.sakethh.linkora.data.local.dao.PanelsDao
+import com.sakethh.linkora.data.remote.dto.server.IDBasedDTO
+import com.sakethh.linkora.data.remote.dto.server.panel.AddANewPanelDTO
+import com.sakethh.linkora.data.remote.dto.server.panel.AddANewPanelFolderDTO
+import com.sakethh.linkora.data.remote.dto.server.panel.DeleteAFolderFromAPanelDTO
+import com.sakethh.linkora.data.remote.dto.server.panel.UpdatePanelNameDTO
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.SyncServerRoute
-import com.sakethh.linkora.domain.dto.server.IDBasedDTO
-import com.sakethh.linkora.domain.dto.server.panel.AddANewPanelDTO
-import com.sakethh.linkora.domain.dto.server.panel.AddANewPanelFolderDTO
-import com.sakethh.linkora.domain.dto.server.panel.DeleteAFolderFromAPanelDTO
-import com.sakethh.linkora.domain.dto.server.panel.UpdatePanelNameDTO
 import com.sakethh.linkora.domain.model.PendingSyncQueue
 import com.sakethh.linkora.domain.model.panel.Panel
 import com.sakethh.linkora.domain.model.panel.PanelFolder
@@ -47,11 +47,12 @@ class LocalPanelsRepoImpl(
                 if (newPanelId == null) return@performLocalOperationWithRemoteSyncFlow emptyFlow()
 
                 remotePanelsRepo.addANewPanel(
-                    AddANewPanelDTO(
-                        panel.panelName,
-                        eventTimestamp = eventTimestamp,
-                        correlation = preferences.correlation,
-                    ),
+                    com.sakethh.linkora.data.remote.dto.server.panel
+                        .AddANewPanelDTO(
+                            panel.panelName,
+                            eventTimestamp = eventTimestamp,
+                            correlation = preferences.correlation,
+                        ),
                 )
             },
             remoteOperationOnSuccess = {
@@ -77,12 +78,13 @@ class LocalPanelsRepoImpl(
                         operation = SyncServerRoute.ADD_A_NEW_PANEL.name,
                         payload =
                             Json.encodeToString(
-                                AddANewPanelDTO(
-                                    panel.panelName,
-                                    offlineSyncItemId = newPanelId!!,
-                                    eventTimestamp = eventTimestamp,
-                                    correlation = preferences.correlation,
-                                ),
+                                com.sakethh.linkora.data.remote.dto.server.panel
+                                    .AddANewPanelDTO(
+                                        panel.panelName,
+                                        offlineSyncItemId = newPanelId!!,
+                                        eventTimestamp = eventTimestamp,
+                                        correlation = preferences.correlation,
+                                    ),
                             ),
                     ),
                 )
@@ -111,7 +113,7 @@ class LocalPanelsRepoImpl(
             remoteOperation = {
                 require(remotePanelId != null)
                 remotePanelsRepo.deleteAPanel(
-                    IDBasedDTO(
+                    com.sakethh.linkora.data.remote.dto.server.IDBasedDTO(
                         id = remotePanelId,
                         eventTimestamp = getSystemEpochSeconds(),
                         correlation = preferences.correlation,
@@ -128,11 +130,12 @@ class LocalPanelsRepoImpl(
                             operation = SyncServerRoute.DELETE_A_PANEL.name,
                             payload =
                                 Json.encodeToString(
-                                    IDBasedDTO(
-                                        id = remotePanelId,
-                                        eventTimestamp = eventTimestamp,
-                                        correlation = preferences.correlation,
-                                    ),
+                                    com.sakethh.linkora.data.remote.dto.server
+                                        .IDBasedDTO(
+                                            id = remotePanelId,
+                                            eventTimestamp = eventTimestamp,
+                                            correlation = preferences.correlation,
+                                        ),
                                 ),
                         ),
                     )
@@ -160,12 +163,13 @@ class LocalPanelsRepoImpl(
             remoteOperation = {
                 require(remotePanelId != null)
                 remotePanelsRepo.updateAPanelName(
-                    UpdatePanelNameDTO(
-                        newName,
-                        remotePanelId,
-                        eventTimestamp = eventTimestamp,
-                        correlation = preferences.correlation,
-                    ),
+                    com.sakethh.linkora.data.remote.dto.server.panel
+                        .UpdatePanelNameDTO(
+                            newName,
+                            remotePanelId,
+                            eventTimestamp = eventTimestamp,
+                            correlation = preferences.correlation,
+                        ),
                 )
             },
             remoteOperationOnSuccess = {
@@ -178,12 +182,13 @@ class LocalPanelsRepoImpl(
                         operation = SyncServerRoute.UPDATE_A_PANEL_NAME.name,
                         payload =
                             Json.encodeToString(
-                                UpdatePanelNameDTO(
-                                    newName,
-                                    panelId,
-                                    eventTimestamp = eventTimestamp,
-                                    correlation = preferences.correlation,
-                                ),
+                                com.sakethh.linkora.data.remote.dto.server.panel
+                                    .UpdatePanelNameDTO(
+                                        newName,
+                                        panelId,
+                                        eventTimestamp = eventTimestamp,
+                                        correlation = preferences.correlation,
+                                    ),
                             ),
                     ),
                 )
@@ -221,14 +226,15 @@ class LocalPanelsRepoImpl(
                     return@performLocalOperationWithRemoteSyncFlow emptyFlow()
                 require(remoteIdOfFolder != null && remoteIdOfConnectedPanel != null)
                 remotePanelsRepo.addANewFolderInAPanel(
-                    AddANewPanelFolderDTO(
-                        folderId = remoteIdOfFolder,
-                        panelPosition = panelFolder.panelPosition,
-                        folderName = panelFolder.folderName,
-                        connectedPanelId = remoteIdOfConnectedPanel,
-                        eventTimestamp = eventTimestamp,
-                        correlation = preferences.correlation,
-                    ),
+                    com.sakethh.linkora.data.remote.dto.server.panel
+                        .AddANewPanelFolderDTO(
+                            folderId = remoteIdOfFolder,
+                            panelPosition = panelFolder.panelPosition,
+                            folderName = panelFolder.folderName,
+                            connectedPanelId = remoteIdOfConnectedPanel,
+                            eventTimestamp = eventTimestamp,
+                            correlation = preferences.correlation,
+                        ),
                 )
             },
             remoteOperationOnSuccess = {
@@ -254,15 +260,16 @@ class LocalPanelsRepoImpl(
                         operation = SyncServerRoute.ADD_A_NEW_FOLDER_IN_A_PANEL.name,
                         payload =
                             Json.encodeToString(
-                                AddANewPanelFolderDTO(
-                                    folderId = panelFolder.folderId,
-                                    panelPosition = panelFolder.panelPosition,
-                                    folderName = panelFolder.folderName,
-                                    connectedPanelId = panelFolder.connectedPanelId,
-                                    offlineSyncItemId = newPanelFolderId!!,
-                                    eventTimestamp = eventTimestamp,
-                                    correlation = preferences.correlation,
-                                ),
+                                com.sakethh.linkora.data.remote.dto.server.panel
+                                    .AddANewPanelFolderDTO(
+                                        folderId = panelFolder.folderId,
+                                        panelPosition = panelFolder.panelPosition,
+                                        folderName = panelFolder.folderName,
+                                        connectedPanelId = panelFolder.connectedPanelId,
+                                        offlineSyncItemId = newPanelFolderId!!,
+                                        eventTimestamp = eventTimestamp,
+                                        correlation = preferences.correlation,
+                                    ),
                             ),
                     ),
                 )
@@ -303,12 +310,13 @@ class LocalPanelsRepoImpl(
             remoteOperation = {
                 require(remotePanelId != null && remoteFolderId != null)
                 remotePanelsRepo.deleteAFolderFromAPanel(
-                    DeleteAFolderFromAPanelDTO(
-                        panelId = remotePanelId,
-                        folderID = remoteFolderId,
-                        eventTimestamp = eventTimestamp,
-                        correlation = preferences.correlation,
-                    ),
+                    com.sakethh.linkora.data.remote.dto.server.panel
+                        .DeleteAFolderFromAPanelDTO(
+                            panelId = remotePanelId,
+                            folderID = remoteFolderId,
+                            eventTimestamp = eventTimestamp,
+                            correlation = preferences.correlation,
+                        ),
                 )
             },
             remoteOperationOnSuccess = {
@@ -321,12 +329,14 @@ class LocalPanelsRepoImpl(
                             operation = SyncServerRoute.DELETE_A_FOLDER_FROM_A_PANEL.name,
                             payload =
                                 Json.encodeToString(
-                                    DeleteAFolderFromAPanelDTO(
-                                        panelId = remotePanelId,
-                                        folderID = remoteFolderId,
-                                        eventTimestamp = eventTimestamp,
-                                        correlation = preferences.correlation,
-                                    ),
+                                    com.sakethh.linkora.data.remote.dto.server
+                                        .panel
+                                        .DeleteAFolderFromAPanelDTO(
+                                            panelId = remotePanelId,
+                                            folderID = remoteFolderId,
+                                            eventTimestamp = eventTimestamp,
+                                            correlation = preferences.correlation,
+                                        ),
                                 ),
                         ),
                     )

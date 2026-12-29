@@ -40,9 +40,9 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sakethh.linkora.data.remote.dto.github.GitHubReleaseDTOItem
 import com.sakethh.linkora.di.linkoraViewModel
 import com.sakethh.linkora.domain.LinkType
-import com.sakethh.linkora.domain.dto.github.GitHubReleaseDTOItem
 import com.sakethh.linkora.domain.model.link.Link
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.screens.settings.AppVersionLabel
@@ -50,8 +50,8 @@ import com.sakethh.linkora.ui.screens.settings.SettingsScreenViewModel
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingsSectionScaffold
 import com.sakethh.linkora.ui.utils.rememberDeserializableMutableObject
 import com.sakethh.linkora.utils.Constants
-import com.sakethh.linkora.utils.addEdgeToEdgeScaffoldPadding
-import com.sakethh.linkora.utils.openUriOrNotify
+import com.sakethh.linkora.ui.utils.addEdgeToEdgeScaffoldPadding
+import com.sakethh.linkora.ui.utils.openUriOrNotify
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -72,7 +72,7 @@ fun AboutScreen() {
     val aboutSettingsScreenVM: AboutSettingsScreenVM = linkoraViewModel()
     val retrievedAppVersionData = rememberDeserializableMutableObject {
         mutableStateOf(
-            GitHubReleaseDTOItem(
+            com.sakethh.linkora.data.remote.dto.github.GitHubReleaseDTOItem(
                 assets = listOf(),
                 body = "",
                 createdAt = "",
@@ -115,14 +115,16 @@ fun AboutScreen() {
                                 onCompletion = { githubReleaseDTO ->
                                     if (githubReleaseDTO == null) {
                                         retrievedAppVersionData.value =
-                                            GitHubReleaseDTOItem(
-                                                assets = listOf(),
-                                                body = "",
-                                                createdAt = "",
-                                                releasePageURL = "",
-                                                releaseName = "",
-                                                tagName = "",
-                                            )
+                                            com.sakethh.linkora.data.remote.dto
+                                                .github
+                                                .GitHubReleaseDTOItem(
+                                                    assets = listOf(),
+                                                    body = "",
+                                                    createdAt = "",
+                                                    releasePageURL = "",
+                                                    releaseName = "",
+                                                    tagName = "",
+                                                )
                                         isOnLatestUpdate = false
                                     } else {
                                         retrievedAppVersionData.value = githubReleaseDTO

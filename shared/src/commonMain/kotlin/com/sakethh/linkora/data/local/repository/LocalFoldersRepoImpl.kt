@@ -2,14 +2,12 @@ package com.sakethh.linkora.data.local.repository
 
 import androidx.room3.Transactor
 import androidx.room3.immediateTransaction
+import com.sakethh.linkora.data.asAddFolderDTO
+import com.sakethh.linkora.data.asFolderDTO
 import com.sakethh.linkora.data.local.dao.FoldersDao
+import com.sakethh.linkora.data.mapToResultFlow
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.SyncServerRoute
-import com.sakethh.linkora.domain.asAddFolderDTO
-import com.sakethh.linkora.domain.asFolderDTO
-import com.sakethh.linkora.domain.dto.server.IDBasedDTO
-import com.sakethh.linkora.domain.dto.server.folder.MarkSelectedFoldersAsRootDTO
-import com.sakethh.linkora.domain.mapToResultFlow
 import com.sakethh.linkora.domain.model.Folder
 import com.sakethh.linkora.domain.model.PendingSyncQueue
 import com.sakethh.linkora.domain.repository.local.LocalFoldersRepo
@@ -234,7 +232,7 @@ class LocalFoldersRepoImpl(
                 val remoteId = getRemoteIdOfAFolder(folderID)
                 require(remoteId != null)
                 remoteFoldersRepo.markAsArchive(
-                    IDBasedDTO(
+                    com.sakethh.linkora.data.remote.dto.server.IDBasedDTO(
                         remoteId,
                         eventTimestamp,
                         preferences.correlation,
@@ -251,11 +249,12 @@ class LocalFoldersRepoImpl(
                         operation = SyncServerRoute.MARK_FOLDER_AS_ARCHIVE.name,
                         payload =
                             Json.encodeToString(
-                                IDBasedDTO(
-                                    folderID,
-                                    eventTimestamp,
-                                    preferences.correlation,
-                                ),
+                                com.sakethh.linkora.data.remote.dto.server
+                                    .IDBasedDTO(
+                                        folderID,
+                                        eventTimestamp,
+                                        preferences.correlation,
+                                    ),
                             ),
                     ),
                 )
@@ -281,7 +280,7 @@ class LocalFoldersRepoImpl(
                 val remoteFolderId = getRemoteIdOfAFolder(folderID)
                 require(remoteFolderId != null)
                 remoteFoldersRepo.markAsRegularFolder(
-                    IDBasedDTO(
+                    com.sakethh.linkora.data.remote.dto.server.IDBasedDTO(
                         remoteFolderId,
                         eventTimestamp,
                         preferences.correlation,
@@ -299,11 +298,12 @@ class LocalFoldersRepoImpl(
                         payload =
                             Json.encodeToString(
                                 value =
-                                    IDBasedDTO(
-                                        folderID,
-                                        eventTimestamp,
-                                        preferences.correlation,
-                                    ),
+                                    com.sakethh.linkora.data.remote.dto.server
+                                        .IDBasedDTO(
+                                            folderID,
+                                            eventTimestamp,
+                                            preferences.correlation,
+                                        ),
                             ),
                     ),
                 )
@@ -390,7 +390,7 @@ class LocalFoldersRepoImpl(
             remoteOperation = {
                 require(remoteId != null)
                 remoteFoldersRepo.deleteFolderNote(
-                    IDBasedDTO(
+                    com.sakethh.linkora.data.remote.dto.server.IDBasedDTO(
                         remoteId,
                         eventTimestamp,
                         preferences.correlation,
@@ -407,11 +407,12 @@ class LocalFoldersRepoImpl(
                         payload =
                             Json.encodeToString(
                                 value =
-                                    IDBasedDTO(
-                                        folderID,
-                                        eventTimestamp,
-                                        preferences.correlation,
-                                    ),
+                                    com.sakethh.linkora.data.remote.dto.server
+                                        .IDBasedDTO(
+                                            folderID,
+                                            eventTimestamp,
+                                            preferences.correlation,
+                                        ),
                             ),
                     ),
                 )
@@ -439,7 +440,7 @@ class LocalFoldersRepoImpl(
             remoteOperation = {
                 require(remoteFolderId != null)
                 remoteFoldersRepo.deleteFolder(
-                    IDBasedDTO(
+                    com.sakethh.linkora.data.remote.dto.server.IDBasedDTO(
                         remoteFolderId,
                         eventTimestamp,
                         preferences.correlation,
@@ -456,11 +457,12 @@ class LocalFoldersRepoImpl(
                         payload =
                             Json.encodeToString(
                                 value =
-                                    IDBasedDTO(
-                                        folderID,
-                                        eventTimestamp,
-                                        preferences.correlation,
-                                    ),
+                                    com.sakethh.linkora.data.remote.dto.server
+                                        .IDBasedDTO(
+                                            folderID,
+                                            eventTimestamp,
+                                            preferences.correlation,
+                                        ),
                             ),
                     ),
                 )
@@ -525,11 +527,12 @@ class LocalFoldersRepoImpl(
                 val remoteFolderIds = foldersDao.getRemoteIds(folderIDs)
                 require(remoteFolderIds != null)
                 remoteFoldersRepo.markSelectedFoldersAsRoot(
-                    MarkSelectedFoldersAsRootDTO(
-                        folderIds = remoteFolderIds,
-                        eventTimestamp = eventTimestamp,
-                        correlation = preferences.correlation,
-                    ),
+                    com.sakethh.linkora.data.remote.dto.server.folder
+                        .MarkSelectedFoldersAsRootDTO(
+                            folderIds = remoteFolderIds,
+                            eventTimestamp = eventTimestamp,
+                            correlation = preferences.correlation,
+                        ),
                 )
             },
             remoteOperationOnSuccess = {
@@ -541,11 +544,12 @@ class LocalFoldersRepoImpl(
                         operation = SyncServerRoute.MARK_FOLDERS_AS_ROOT.name,
                         payload =
                             Json.encodeToString(
-                                MarkSelectedFoldersAsRootDTO(
-                                    folderIds = folderIDs,
-                                    eventTimestamp = eventTimestamp,
-                                    correlation = preferences.correlation,
-                                ),
+                                com.sakethh.linkora.data.remote.dto.server.folder
+                                    .MarkSelectedFoldersAsRootDTO(
+                                        folderIds = folderIDs,
+                                        eventTimestamp = eventTimestamp,
+                                        correlation = preferences.correlation,
+                                    ),
                             ),
                     ),
                 )

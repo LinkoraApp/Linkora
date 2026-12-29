@@ -2,8 +2,8 @@ package com.sakethh.linkora.data
 
 import LocalizedStrings
 import com.sakethh.linkora.data.local.dao.LocalizationDao
+import com.sakethh.linkora.data.remote.dto.localization.LocalizationInfoDTO
 import com.sakethh.linkora.domain.Result
-import com.sakethh.linkora.domain.dto.localization.LocalizationInfoDTO
 import com.sakethh.linkora.domain.model.localization.LocalizedLanguage
 import com.sakethh.linkora.domain.model.localization.LocalizedString
 import com.sakethh.linkora.domain.repository.LocalizationRepo
@@ -26,10 +26,19 @@ class LocalizationRepoImpl(
     private val localizationServerURL: suspend () -> String,
     private val localizationDao: LocalizationDao,
 ) : LocalizationRepo.Remote, LocalizationRepo.Local {
-    override fun getLanguagesFromServer(): Flow<Result<LocalizationInfoDTO>> = flow {
+    override fun getLanguagesFromServer():
+        Flow<Result<com.sakethh.linkora.data.remote.dto.localization.LocalizationInfoDTO>> = flow {
         emit(Result.Loading())
         standardClient.get(localizationServerURL() + "info").bodyAsText().let {
-            emit(Result.Success(Json.decodeFromString<LocalizationInfoDTO>(it)))
+            emit(
+                Result.Success(
+                    Json.decodeFromString<
+                        com.sakethh.linkora.data.remote.dto.localization.LocalizationInfoDTO,
+                    >(
+                        it,
+                    ),
+                ),
+            )
         }
     }
         .catchAsExceptionAndEmitFailure()

@@ -1,25 +1,17 @@
 package com.sakethh.linkora.data.remote.repository.sync
 
+import com.sakethh.linkora.data.asAddFolderDTO
+import com.sakethh.linkora.data.asAddLinkDTO
 import com.sakethh.linkora.data.local.dao.FoldersDao
 import com.sakethh.linkora.data.local.dao.LinksDao
 import com.sakethh.linkora.data.local.dao.TagsDao
+import com.sakethh.linkora.data.remote.dto.server.panel.UpdatePanelNameDTO
+import com.sakethh.linkora.data.remote.sync.WebSocketEvent
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.SyncServerRoute
-import com.sakethh.linkora.domain.asAddFolderDTO
-import com.sakethh.linkora.domain.asAddLinkDTO
-import com.sakethh.linkora.domain.dto.server.Correlation
-import com.sakethh.linkora.domain.dto.server.DeleteEverythingDTO
-import com.sakethh.linkora.domain.dto.server.ServerDataDTO
-import com.sakethh.linkora.domain.dto.server.TombstoneDTO
-import com.sakethh.linkora.domain.dto.server.folder.FolderDTO
-import com.sakethh.linkora.domain.dto.server.panel.AddANewPanelDTO
-import com.sakethh.linkora.domain.dto.server.panel.AddANewPanelFolderDTO
-import com.sakethh.linkora.domain.dto.server.panel.UpdatePanelNameDTO
-import com.sakethh.linkora.domain.dto.server.tag.CreateTagDTO
 import com.sakethh.linkora.domain.model.Folder
 import com.sakethh.linkora.domain.model.PendingSyncQueue
-import com.sakethh.linkora.domain.model.WebSocketEvent
 import com.sakethh.linkora.domain.model.tag.Tag
 import com.sakethh.linkora.domain.onSuccess
 import com.sakethh.linkora.domain.repository.local.LocalDatabaseUtilsRepo
@@ -116,7 +108,9 @@ class RemoteSyncRepoImpl(
             this,
         )
 
-    override suspend fun readSocketEvents(currentCorrelation: Correlation) {
+    override suspend fun readSocketEvents(
+        currentCorrelation: com.sakethh.linkora.data.remote.dto.server.Correlation,
+    ) {
         val authToken = authToken()
         network.getSyncServerClient().webSocket(
             urlString = run {
@@ -176,7 +170,7 @@ class RemoteSyncRepoImpl(
          * and that's why `randomCorrelation` exists.
          */
         val randomCorrelation =
-            Correlation(
+            com.sakethh.linkora.data.remote.dto.server.Correlation(
                 id = Uuid.random().toString(),
                 clientName = "🤨📸",
             )
@@ -190,7 +184,7 @@ class RemoteSyncRepoImpl(
                     contentType(ContentType.Application.Json)
                     parameter("eventTimestamp", timeStampAfter)
                 }
-                .body<ServerDataDTO>()
+                .body<com.sakethh.linkora.data.remote.dto.server.ServerDataDTO>()
                 .let { remoteResponse ->
                     send(Result.Loading("Received updates from server. Processing folders..."))
 
@@ -372,7 +366,9 @@ class RemoteSyncRepoImpl(
      * folders first. also, the server returns from oldest to newest, so we get the advantage of
      * knowing that root folders/parent folders are always inserted first.
      */
-    private suspend fun applyFolderUpdates(folderDTO: FolderDTO) {
+    private suspend fun applyFolderUpdates(
+        folderDTO: com.sakethh.linkora.data.remote.dto.server.folder.FolderDTO,
+    ) {
         val localIdOfCurrentFolder = localFoldersRepo.getLocalIdOfAFolder(folderDTO.id)
         if (localIdOfCurrentFolder != null) {
             localFoldersRepo
@@ -426,7 +422,7 @@ class RemoteSyncRepoImpl(
                 contentType(ContentType.Application.Json)
                 parameter("eventTimestamp", timeStampAfter)
             }
-            .body<List<TombstoneDTO>>()
+            .body<List<com.sakethh.linkora.data.remote.dto.server.TombstoneDTO>>()
             .map {
                 WebSocketEvent(
                     operation = it.operation,
@@ -488,13 +484,16 @@ class RemoteSyncRepoImpl(
                     operation = SyncServerRoute.CREATE_TAG.name,
                     payload =
                         Json.encodeToString(
-                            CreateTagDTO(
-                                name = currentTag.name,
-                                eventTimestamp = currentTag.lastModified,
-                                offlineSyncItemId = currentTag.localId,
-                                correlation =
-                                    preferencesRepository.getCurrentPreferencesState().correlation,
-                            ),
+                            com.sakethh.linkora.data.remote.dto.server.tag
+                                .CreateTagDTO(
+                                    name = currentTag.name,
+                                    eventTimestamp = currentTag.lastModified,
+                                    offlineSyncItemId = currentTag.localId,
+                                    correlation =
+                                        preferencesRepository
+                                            .getCurrentPreferencesState()
+                                            .correlation,
+                                ),
                         ),
                 ),
             )
@@ -549,13 +548,16 @@ class RemoteSyncRepoImpl(
                     operation = SyncServerRoute.ADD_A_NEW_PANEL.name,
                     payload =
                         Json.encodeToString(
-                            AddANewPanelDTO(
-                                panelName = currentPanel.panelName,
-                                offlineSyncItemId = currentPanel.localId,
-                                eventTimestamp = currentPanel.lastModified,
-                                correlation =
-                                    preferencesRepository.getCurrentPreferencesState().correlation,
-                            ),
+                            com.sakethh.linkora.data.remote.dto.server.panel
+                                .AddANewPanelDTO(
+                                    panelName = currentPanel.panelName,
+                                    offlineSyncItemId = currentPanel.localId,
+                                    eventTimestamp = currentPanel.lastModified,
+                                    correlation =
+                                        preferencesRepository
+                                            .getCurrentPreferencesState()
+                                            .correlation,
+                                ),
                         ),
                 ),
             )
@@ -579,16 +581,19 @@ class RemoteSyncRepoImpl(
                     operation = SyncServerRoute.ADD_A_NEW_FOLDER_IN_A_PANEL.name,
                     payload =
                         Json.encodeToString(
-                            AddANewPanelFolderDTO(
-                                folderId = currentPanelFolder.folderId,
-                                panelPosition = currentPanelFolder.panelPosition,
-                                folderName = currentPanelFolder.folderName,
-                                connectedPanelId = currentPanelFolder.connectedPanelId,
-                                offlineSyncItemId = currentPanelFolder.localId,
-                                eventTimestamp = currentPanelFolder.lastModified,
-                                correlation =
-                                    preferencesRepository.getCurrentPreferencesState().correlation,
-                            ),
+                            com.sakethh.linkora.data.remote.dto.server.panel
+                                .AddANewPanelFolderDTO(
+                                    folderId = currentPanelFolder.folderId,
+                                    panelPosition = currentPanelFolder.panelPosition,
+                                    folderName = currentPanelFolder.folderName,
+                                    connectedPanelId = currentPanelFolder.connectedPanelId,
+                                    offlineSyncItemId = currentPanelFolder.localId,
+                                    eventTimestamp = currentPanelFolder.lastModified,
+                                    correlation =
+                                        preferencesRepository
+                                            .getCurrentPreferencesState()
+                                            .correlation,
+                                ),
                         ),
                 ),
             )
@@ -605,7 +610,10 @@ class RemoteSyncRepoImpl(
     }
 
     override suspend fun deleteEverything(deleteOnRemote: Boolean): Flow<Result<Unit>> =
-        performLocalOperationWithRemoteSyncFlow<Unit, DeleteEverythingDTO>(
+        performLocalOperationWithRemoteSyncFlow<
+            Unit,
+            com.sakethh.linkora.data.remote.dto.server.DeleteEverythingDTO,
+        >(
             canPushToServer = {
                 preferencesRepository.getCurrentPreferencesState().canPushToServer()
             },
@@ -617,10 +625,11 @@ class RemoteSyncRepoImpl(
                     authToken = authToken,
                     endPoint = SyncServerRoute.DELETE_EVERYTHING.name,
                     outgoingBody =
-                        DeleteEverythingDTO(
-                            correlation =
-                                preferencesRepository.getCurrentPreferencesState().correlation,
-                        ),
+                        com.sakethh.linkora.data.remote.dto.server
+                            .DeleteEverythingDTO(
+                                correlation =
+                                    preferencesRepository.getCurrentPreferencesState().correlation,
+                            ),
                 )
             },
             remoteOperationOnSuccess = {

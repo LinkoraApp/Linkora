@@ -27,7 +27,7 @@ import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.CoilImage
 import com.sakethh.linkora.ui.components.HorizontalInfoCard
 import com.sakethh.linkora.ui.components.link.TagsRow
-import com.sakethh.linkora.ui.domain.model.LinkTagsPair
+import com.sakethh.linkora.ui.model.LinkTagsPair
 
 @Composable
 fun LinkNonMobileMenu(

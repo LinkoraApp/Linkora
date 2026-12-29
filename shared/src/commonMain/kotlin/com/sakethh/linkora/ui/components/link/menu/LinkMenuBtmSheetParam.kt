@@ -6,7 +6,7 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
 import com.sakethh.linkora.domain.RefreshLinkType
 import com.sakethh.linkora.domain.model.tag.Tag
-import com.sakethh.linkora.ui.domain.model.LinkTagsPair
+import com.sakethh.linkora.ui.model.LinkTagsPair
 
 @Stable
 data class LinkMenuBtmSheetParam

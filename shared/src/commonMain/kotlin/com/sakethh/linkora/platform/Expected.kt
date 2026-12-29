@@ -3,6 +3,7 @@ package com.sakethh.linkora.platform
 import androidx.compose.runtime.Composable
 import androidx.room3.RoomDatabaseConstructor
 import com.sakethh.linkora.KaptureOptions
+import com.sakethh.linkora.data.export.JSONExportSchema
 import com.sakethh.linkora.data.local.LocalDatabase
 import com.sakethh.linkora.data.local.WebCaptureDatabaseManager
 import com.sakethh.linkora.domain.AppPreferences
@@ -12,7 +13,6 @@ import com.sakethh.linkora.domain.PermissionStatus
 import com.sakethh.linkora.domain.Preference
 import com.sakethh.linkora.domain.RawExportString
 import com.sakethh.linkora.domain.Result
-import com.sakethh.linkora.domain.model.JSONExportSchema
 import com.sakethh.linkora.domain.repository.local.LocalLinksRepo
 import com.sakethh.linkora.domain.repository.local.PreferencesRepository
 import com.sakethh.linkora.domain.repository.local.RefreshLinksRepo

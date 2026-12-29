@@ -5,9 +5,9 @@ import androidx.room3.useWriterConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.sakethh.linkora.data.local.dao.FoldersDao
 import com.sakethh.linkora.data.local.repository.LocalFoldersRepoImpl
+import com.sakethh.linkora.data.remote.dto.server.Correlation
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.Result
-import com.sakethh.linkora.domain.dto.server.Correlation
 import com.sakethh.linkora.domain.model.Folder
 import com.sakethh.linkora.domain.onFailure
 import com.sakethh.linkora.domain.repository.local.LocalFoldersRepo
@@ -71,7 +71,7 @@ class LocalFoldersRepoImplTest {
                 every { serverBaseUrl } returns "https://server.linkora.com"
                 every { serverSecurityToken } returns "mock-auth-token"
                 every { correlation } returns
-                    Correlation(
+                    com.sakethh.linkora.data.remote.dto.server.Correlation(
                         id = "test-correlation-id",
                         clientName = "test-correlation-client",
                     )

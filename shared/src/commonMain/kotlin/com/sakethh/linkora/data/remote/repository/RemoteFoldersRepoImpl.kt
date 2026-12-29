@@ -1,16 +1,16 @@
 package com.sakethh.linkora.data.remote.repository
 
+import com.sakethh.linkora.data.remote.dto.server.IDBasedDTO
+import com.sakethh.linkora.data.remote.dto.server.NewItemResponseDTO
+import com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse
+import com.sakethh.linkora.data.remote.dto.server.folder.AddFolderDTO
+import com.sakethh.linkora.data.remote.dto.server.folder.ChangeParentFolderDTO
+import com.sakethh.linkora.data.remote.dto.server.folder.FolderDTO
+import com.sakethh.linkora.data.remote.dto.server.folder.MarkSelectedFoldersAsRootDTO
+import com.sakethh.linkora.data.remote.dto.server.folder.UpdateFolderNameDTO
+import com.sakethh.linkora.data.remote.dto.server.folder.UpdateFolderNoteDTO
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.SyncServerRoute
-import com.sakethh.linkora.domain.dto.server.IDBasedDTO
-import com.sakethh.linkora.domain.dto.server.NewItemResponseDTO
-import com.sakethh.linkora.domain.dto.server.TimeStampBasedResponse
-import com.sakethh.linkora.domain.dto.server.folder.AddFolderDTO
-import com.sakethh.linkora.domain.dto.server.folder.ChangeParentFolderDTO
-import com.sakethh.linkora.domain.dto.server.folder.FolderDTO
-import com.sakethh.linkora.domain.dto.server.folder.MarkSelectedFoldersAsRootDTO
-import com.sakethh.linkora.domain.dto.server.folder.UpdateFolderNameDTO
-import com.sakethh.linkora.domain.dto.server.folder.UpdateFolderNoteDTO
 import com.sakethh.linkora.domain.repository.remote.RemoteFoldersRepo
 import com.sakethh.linkora.utils.postFlow
 import io.ktor.client.HttpClient
@@ -22,9 +22,12 @@ class RemoteFoldersRepoImpl(
     private val authToken: suspend () -> String,
 ) : RemoteFoldersRepo {
     override suspend fun createFolder(
-        addFolderDTO: AddFolderDTO,
-    ): Flow<Result<NewItemResponseDTO>> =
-        postFlow<AddFolderDTO, NewItemResponseDTO>(
+        addFolderDTO: com.sakethh.linkora.data.remote.dto.server.folder.AddFolderDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.NewItemResponseDTO>> =
+        postFlow<
+            com.sakethh.linkora.data.remote.dto.server.folder.AddFolderDTO,
+            com.sakethh.linkora.data.remote.dto.server.NewItemResponseDTO,
+        >(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
             authToken = authToken,
@@ -32,7 +35,9 @@ class RemoteFoldersRepoImpl(
             outgoingBody = addFolderDTO,
         )
 
-    override suspend fun updateFolder(folderDTO: FolderDTO): Flow<Result<TimeStampBasedResponse>> =
+    override suspend fun updateFolder(
+        folderDTO: com.sakethh.linkora.data.remote.dto.server.folder.FolderDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -42,8 +47,8 @@ class RemoteFoldersRepoImpl(
         )
 
     override suspend fun deleteFolder(
-        idBasedDTO: IDBasedDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        idBasedDTO: com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -53,8 +58,8 @@ class RemoteFoldersRepoImpl(
         )
 
     override suspend fun markAsArchive(
-        idBasedDTO: IDBasedDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        idBasedDTO: com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -64,8 +69,8 @@ class RemoteFoldersRepoImpl(
         )
 
     override suspend fun markAsRegularFolder(
-        idBasedDTO: IDBasedDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        idBasedDTO: com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -75,8 +80,9 @@ class RemoteFoldersRepoImpl(
         )
 
     override suspend fun changeParentFolder(
-        changeParentFolderDTO: ChangeParentFolderDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        changeParentFolderDTO:
+            com.sakethh.linkora.data.remote.dto.server.folder.ChangeParentFolderDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -86,8 +92,8 @@ class RemoteFoldersRepoImpl(
         )
 
     override suspend fun updateFolderName(
-        updateFolderNameDTO: UpdateFolderNameDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        updateFolderNameDTO: com.sakethh.linkora.data.remote.dto.server.folder.UpdateFolderNameDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -97,8 +103,8 @@ class RemoteFoldersRepoImpl(
         )
 
     override suspend fun updateFolderNote(
-        updateFolderNoteDTO: UpdateFolderNoteDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        updateFolderNoteDTO: com.sakethh.linkora.data.remote.dto.server.folder.UpdateFolderNoteDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -108,8 +114,8 @@ class RemoteFoldersRepoImpl(
         )
 
     override suspend fun deleteFolderNote(
-        idBasedDTO: IDBasedDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        idBasedDTO: com.sakethh.linkora.data.remote.dto.server.IDBasedDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,
@@ -119,8 +125,9 @@ class RemoteFoldersRepoImpl(
         )
 
     override suspend fun markSelectedFoldersAsRoot(
-        markSelectedFoldersAsRootDTO: MarkSelectedFoldersAsRootDTO,
-    ): Flow<Result<TimeStampBasedResponse>> =
+        markSelectedFoldersAsRootDTO:
+            com.sakethh.linkora.data.remote.dto.server.folder.MarkSelectedFoldersAsRootDTO,
+    ): Flow<Result<com.sakethh.linkora.data.remote.dto.server.TimeStampBasedResponse>> =
         postFlow(
             syncServerClient = syncServerClient,
             baseUrl = baseUrl,

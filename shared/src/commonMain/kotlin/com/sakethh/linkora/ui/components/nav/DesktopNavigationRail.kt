@@ -40,9 +40,9 @@ import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.Platform
 import com.sakethh.linkora.ui.LocalNavController
 import com.sakethh.linkora.ui.LocalPlatform
-import com.sakethh.linkora.ui.domain.AppAction
+import com.sakethh.linkora.ui.action.AppAction
 import com.sakethh.linkora.ui.navigation.Navigation
-import com.sakethh.linkora.utils.asLocalizedString
+import com.sakethh.linkora.ui.utils.asLocalizedString
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

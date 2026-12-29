@@ -4,7 +4,9 @@ import LocalizedStrings
 import RefreshAllLinksService
 import androidx.compose.runtime.Composable
 import com.sakethh.linkora.KaptureOptions
+import com.sakethh.linkora.data.export.JSONExportSchema
 import com.sakethh.linkora.data.local.WebCaptureDatabaseManager
+import com.sakethh.linkora.data.remote.dto.server.Correlation
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.ExportFileType
 import com.sakethh.linkora.domain.HostOS
@@ -14,16 +16,14 @@ import com.sakethh.linkora.domain.RawExportString
 import com.sakethh.linkora.domain.RefreshLinkType
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.SyncType
-import com.sakethh.linkora.domain.dto.server.Correlation
-import com.sakethh.linkora.domain.model.JSONExportSchema
 import com.sakethh.linkora.domain.repository.local.LocalLinksRepo
 import com.sakethh.linkora.domain.repository.local.PreferencesRepository
 import com.sakethh.linkora.domain.repository.local.RefreshLinksRepo
 import com.sakethh.linkora.domain.repository.local.WebCaptureRepo
-import com.sakethh.linkora.ui.domain.AppIconCode
-import com.sakethh.linkora.ui.domain.Font
-import com.sakethh.linkora.ui.domain.Layout
-import com.sakethh.linkora.ui.domain.SortingType
+import com.sakethh.linkora.ui.config.AppIconCode
+import com.sakethh.linkora.ui.theme.Font
+import com.sakethh.linkora.ui.config.Layout
+import com.sakethh.linkora.ui.config.SortingType
 import com.sakethh.linkora.ui.screens.settings.section.data.ExportLocationType
 import com.sakethh.linkora.ui.utils.linkoraLog
 import com.sakethh.linkora.utils.Constants
@@ -47,7 +47,6 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
-import org.w3c.dom.get
 import org.w3c.dom.set
 
 actual val showFollowSystemThemeOption: Boolean = true
@@ -65,7 +64,8 @@ actual fun platformSpecificLogging(string: String) {
     println(string)
 }
 
-@Composable actual fun PlatformSpecificBackHandler(init: () -> Unit) = Unit
+@Composable
+actual fun PlatformSpecificBackHandler(init: () -> Unit) = Unit
 
 actual class FileManager {
     actual suspend fun writeRawExportStringToFile(
@@ -266,7 +266,7 @@ actual object PlatformPreference {
             is Preference.IntKey -> rawValue.toIntOrNull()
             is Preference.FloatKey -> rawValue.toFloatOrNull()
         }
-            as T?
+                as T?
     }
 
     actual suspend fun readAllPreferencesFromDisk(): AppPreferences =

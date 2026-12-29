@@ -40,10 +40,10 @@ import androidx.compose.ui.unit.dp
 import com.sakethh.linkora.domain.Platform
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.link.FoldersRow
-import com.sakethh.linkora.ui.domain.model.FolderComponentParam
+import com.sakethh.linkora.ui.model.FolderComponentParam
 import com.sakethh.linkora.ui.screens.collections.components.ItemDivider
 import com.sakethh.linkora.ui.utils.pressScaleEffect
-import com.sakethh.linkora.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.highlightOnFocused
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

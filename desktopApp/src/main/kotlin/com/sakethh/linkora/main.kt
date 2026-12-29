@@ -51,12 +51,12 @@ import com.sakethh.linkora.ui.LocalNavController
 import com.sakethh.linkora.ui.LocalPlatform
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.theme.DarkColors
+import com.sakethh.linkora.ui.theme.Icons
 import com.sakethh.linkora.ui.theme.LightColors
 import com.sakethh.linkora.ui.theme.LinkoraTheme
 import com.sakethh.linkora.ui.theme.wordmarkStyle
 import com.sakethh.linkora.ui.utils.linkoraLog
-import com.sakethh.linkora.utils.Icons
-import com.sakethh.linkora.utils.collectIndefinitelyAndReportToUI
+import com.sakethh.linkora.ui.utils.collectIndefinitelyAndReportToUI
 import com.sakethh.linkora.utils.currentSavedServerConfig
 import com.sakethh.linkora.utils.isServerConfigured
 import java.awt.Dimension
@@ -250,7 +250,7 @@ private fun ApplicationScope.TopDecorator(
                 Text(
                     text = localizedStrings.Linkora,
                     style = MaterialTheme.wordmarkStyle,
-                    fontSize = 16.sp
+                    fontSize = 16.sp,
                 )
             }
             Row(verticalAlignment = Alignment.CenterVertically) {

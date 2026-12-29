@@ -39,9 +39,9 @@ import com.sakethh.linkora.ui.screens.settings.SettingSectionComponent
 import com.sakethh.linkora.ui.screens.settings.SettingSectionComponentParam
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingsSectionScaffold
 import com.sakethh.linkora.ui.utils.pressScaleEffect
-import com.sakethh.linkora.utils.addEdgeToEdgeScaffoldPadding
-import com.sakethh.linkora.utils.highlightOnFocused
-import com.sakethh.linkora.utils.openUriOrNotify
+import com.sakethh.linkora.ui.utils.addEdgeToEdgeScaffoldPadding
+import com.sakethh.linkora.ui.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.openUriOrNotify
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource

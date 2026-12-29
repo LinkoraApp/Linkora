@@ -3,7 +3,7 @@ package com.sakethh.linkora.domain.repository.local
 import com.sakethh.linkora.domain.LinkType
 import com.sakethh.linkora.domain.Result
 import com.sakethh.linkora.domain.model.Folder
-import com.sakethh.linkora.ui.domain.model.LinkTagsPair
+import com.sakethh.linkora.ui.model.LinkTagsPair
 import kotlinx.coroutines.flow.Flow
 
 interface LocalMultiActionRepo {

@@ -54,12 +54,12 @@ import com.sakethh.linkora.ui.LocalNavController
 import com.sakethh.linkora.ui.LocalPlatform
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.theme.DarkColors
+import com.sakethh.linkora.ui.theme.Icons
 import com.sakethh.linkora.ui.theme.LightColors
 import com.sakethh.linkora.ui.theme.LinkoraTheme
 import com.sakethh.linkora.ui.utils.linkoraLog
 import com.sakethh.linkora.ui.utils.pressScaleEffect
-import com.sakethh.linkora.utils.Icons
-import com.sakethh.linkora.utils.collectIndefinitelyAndReportToUI
+import com.sakethh.linkora.ui.utils.collectIndefinitelyAndReportToUI
 import com.sakethh.linkora.utils.isServerConfigured
 import kotlinx.browser.localStorage
 import kotlinx.coroutines.CoroutineScope

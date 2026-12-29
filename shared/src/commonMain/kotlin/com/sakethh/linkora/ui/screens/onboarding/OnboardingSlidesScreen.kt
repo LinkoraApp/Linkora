@@ -75,15 +75,15 @@ import com.sakethh.linkora.ui.LocalPlatform
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.folder.FolderComponent
 import com.sakethh.linkora.ui.components.link.ListViewLinkComponent
-import com.sakethh.linkora.ui.domain.CurrentFABContext
-import com.sakethh.linkora.ui.domain.FABContext
-import com.sakethh.linkora.ui.domain.model.FolderComponentParam
-import com.sakethh.linkora.ui.domain.model.LinkComponentParam
+import com.sakethh.linkora.ui.config.CurrentFABContext
+import com.sakethh.linkora.ui.config.FABContext
+import com.sakethh.linkora.ui.model.FolderComponentParam
+import com.sakethh.linkora.ui.model.LinkComponentParam
 import com.sakethh.linkora.ui.navigation.Navigation
 import com.sakethh.linkora.ui.screens.collections.components.ItemDivider
 import com.sakethh.linkora.ui.screens.settings.SettingsScreenViewModel
 import com.sakethh.linkora.ui.utils.pressScaleEffect
-import com.sakethh.linkora.utils.openUriOrNotify
+import com.sakethh.linkora.ui.utils.openUriOrNotify
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 

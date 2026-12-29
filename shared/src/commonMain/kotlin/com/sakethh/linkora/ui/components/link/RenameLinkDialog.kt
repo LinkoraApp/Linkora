@@ -56,12 +56,12 @@ import com.sakethh.linkora.ui.LastSeenId
 import com.sakethh.linkora.ui.LastSeenString
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.components.tag.TagSelectionComponent
-import com.sakethh.linkora.ui.domain.PaginationState
+import com.sakethh.linkora.ui.state.PaginationState
 import com.sakethh.linkora.ui.utils.UIEvent
 import com.sakethh.linkora.ui.utils.UIEvent.pushUIEvent
 import com.sakethh.linkora.ui.utils.pressScaleEffect
 import com.sakethh.linkora.ui.utils.rememberDeserializableMutableObject
-import com.sakethh.linkora.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.highlightOnFocused
 
 @Stable
 data class RenameLinkDialogParam

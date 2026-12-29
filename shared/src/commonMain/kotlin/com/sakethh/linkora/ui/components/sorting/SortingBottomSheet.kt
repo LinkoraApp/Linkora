@@ -34,14 +34,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sakethh.linkora.di.linkoraViewModel
 import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.domain.ComposableContent
-import com.sakethh.linkora.domain.model.settings.SettingComponentParam
+import com.sakethh.linkora.ui.screens.settings.SettingComponentParam
 import com.sakethh.linkora.ui.LocalizedStrings
-import com.sakethh.linkora.ui.domain.SortingBtmSheetType
-import com.sakethh.linkora.ui.domain.SortingType
+import com.sakethh.linkora.ui.config.SortingBtmSheetType
+import com.sakethh.linkora.ui.config.SortingType
 import com.sakethh.linkora.ui.screens.collections.components.ItemDivider
 import com.sakethh.linkora.ui.screens.settings.common.composables.SettingComponent
 import com.sakethh.linkora.ui.utils.pressScaleEffect
-import com.sakethh.linkora.utils.highlightOnFocused
+import com.sakethh.linkora.ui.utils.highlightOnFocused
 import kotlinx.coroutines.launch
 
 @OptIn(

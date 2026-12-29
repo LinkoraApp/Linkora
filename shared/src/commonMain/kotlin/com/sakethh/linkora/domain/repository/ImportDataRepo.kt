@@ -1,7 +1,7 @@
 package com.sakethh.linkora.domain.repository
 
+import com.sakethh.linkora.data.export.JSONExportSchema
 import com.sakethh.linkora.domain.Result
-import com.sakethh.linkora.domain.model.JSONExportSchema
 import kotlinx.coroutines.flow.Flow
 
 interface ImportDataRepo {

@@ -32,9 +32,9 @@ import com.sakethh.linkora.domain.AppPreferences
 import com.sakethh.linkora.ui.LocalNavController
 import com.sakethh.linkora.ui.LocalizedStrings
 import com.sakethh.linkora.ui.navigation.Navigation
-import com.sakethh.linkora.utils.asUIString
-import com.sakethh.linkora.utils.bottomNavPaddingAcrossPlatforms
-import com.sakethh.linkora.utils.fillMaxWidthWithPadding
+import com.sakethh.linkora.ui.utils.asUIString
+import com.sakethh.linkora.ui.utils.bottomNavPaddingAcrossPlatforms
+import com.sakethh.linkora.ui.utils.fillMaxWidthWithPadding
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
